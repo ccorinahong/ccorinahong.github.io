@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paw Diary — AI Pet Sitter Agent 作品集</title>
+<style>
+
+/* ==========================================================================
+   CSS 變數 Design Tokens
+   ========================================================================== */
+:root {
+  color-scheme: light dark; /* 讓表單控制項、捲軸等瀏覽器原生元件也隨主題切換 */
+
+  /* ---- 色彩：1 個主色 + 中性灰階，顏色只承擔資訊功能 ---- */
+  --color-bg:            #FFFFFF; /* 頁面底色 */
+  --color-surface:       #F5F6F8; /* 一般區塊的替代底色，用於區隔章節節奏 */
+  --color-surface-strong:#EEF0F4; /* 核心章節（§7、§8）與 Parking Lot 用的強化底色，比一般 surface 深一階 */
+  --color-border:        #E1E4E9; /* 卡片、表格、分隔線邊框 */
+  --color-border-strong: #C7CCD3; /* 需要更明顯區隔時的邊框（如核心章節外框） */
+
+  --color-text-primary:   #14161A; /* 內文主要文字，標題 */
+  --color-text-secondary: #454B55; /* 次要說明文字 */
+  --color-text-tertiary:  #5F6570; /* meta 資訊、標籤、圖說 */
+  --color-text-on-primary:#FFFFFF; /* 疊在 --color-primary-fill 上的文字 */
+
+  --color-primary:        #2451B8; /* 唯一主色（文字/連結/圖示/邊框用途）：連結、目錄現在頁、強調標籤文字、圖示 */
+  --color-primary-fill:   #2451B8; /* 主色的「實心填色」用途：徽章、圓形編號等疊白字的底色──與 --color-primary 分開，因為深色模式下兩者需要不同亮度才能同時維持對比 */
+  --color-primary-surface:#EAF0FC; /* 主色的極淺底色，用於引用區塊 / 強調卡片背景 */
+
+  --color-header-fill: #14161A; /* 狀態表表頭的反白填色（深色模式會反向為淺色） */
+  --color-header-text: #FFFFFF; /* 狀態表表頭文字色，隨 --color-header-fill 反向 */
+
+  /* TODO／未驗證內容一律用灰階＋虛線標示，不額外加色 */
+
+  /* ---- 字級：最多 5 階，行高隨字級調整（越大越緊，越小越鬆） ---- */
+  --fs-1: 14px; --lh-1: 1.6;   /* meta、標籤、表格輔助文字 */
+  --fs-2: 17px; --lh-2: 1.75;  /* 內文本文 */
+  --fs-3: 20px; --lh-3: 1.45;  /* 小標 / 卡片標題 */
+  --fs-4: 28px; --lh-4: 1.3;   /* 章節標題 h2 */
+  --fs-5: 40px; --lh-5: 1.2;   /* Hero 主標 h1 */
+
+  /* ---- 間距：4px 倍數系統，禁止任意數值 ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ---- 圓角 ---- */
+  --radius-sm: 4px;  /* 標籤、輸入元件 */
+  --radius-md: 8px;  /* 卡片 */
+  --radius-lg: 16px; /* 大區塊、狀態卡 */
+
+  /* ---- 陰影：僅用於表達卡片層級，不作裝飾 ---- */
+  --shadow-sm: 0 1px 2px rgba(20, 22, 26, 0.06);
+  --shadow-md: 0 4px 12px rgba(20, 22, 26, 0.08);
+
+  /* ---- 版面 ---- */
+  --content-width: 760px;   /* 長文可讀性優先：內容寬度上限 */
+  --layout-width: 1040px;   /* 目錄 + 內容 併排時的總寬 */
+}
+
+/* ==========================================================================
+   深色模式：跟隨系統設定（prefers-color-scheme），不做手動切換開關
+   色彩角色不變，只調整每個 token 的明度／彩度，維持 WCAG AA 對比
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:             #121316; /* 頁面底色 */
+    --color-surface:        #1B1D21; /* 一般區塊的替代底色 */
+    --color-surface-strong: #24262B; /* 核心章節與 Parking Lot 的強化底色 */
+    --color-border:         #33363C; /* 卡片、表格、分隔線邊框 */
+    --color-border-strong:  #474B52; /* 需要更明顯區隔時的邊框 */
+
+    --color-text-primary:   #F2F3F5; /* 內文主要文字，標題 */
+    --color-text-secondary: #C3C7CE; /* 次要說明文字 */
+    --color-text-tertiary:  #9CA1AA; /* meta 資訊、標籤、圖說 */
+    --color-text-on-primary:#FFFFFF; /* 疊在 --color-primary-fill 上的文字 */
+
+    --color-primary:        #8AB4FF; /* 文字/連結/圖示用途：提亮以維持與深色底的對比 */
+    --color-primary-fill:   #3B63D6; /* 實心填色用途：保留較深飽和度，確保白字仍達 AA 對比 */
+    --color-primary-surface:#182241; /* 主色的深底色（取代淺色模式的極淺底），用於引用區塊 / 強調卡片背景 */
+
+    --color-header-fill: #E7E9ED; /* 狀態表表頭反白填色：深色模式下反轉為淺色，維持「重量最重」的視覺定位 */
+    --color-header-text: #14161A; /* 狀態表表頭文字色，隨 --color-header-fill 反向為深色 */
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);  /* 深色底下陰影對比較弱，提高不透明度補償 */
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
+               "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+ul, ol { padding-left: var(--sp-5); }
+li + li { margin-top: var(--sp-2); }
+table { border-collapse: collapse; width: 100%; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 700; color: var(--color-text-primary); }
+h1 { font-size: var(--fs-5); line-height: var(--lh-5); }
+h2 { font-size: var(--fs-4); line-height: var(--lh-4); }
+h3 { font-size: var(--fs-3); line-height: var(--lh-3); }
+h4 { font-size: var(--fs-2); line-height: var(--lh-2); margin-top: var(--sp-5); margin-bottom: var(--sp-2); }
+h4:first-child { margin-top: 0; }
+p  { margin: 0 0 var(--sp-4) 0; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--color-border-strong);
+}
+a:hover { text-decoration-color: currentColor; }
+[hidden] { display: none !important; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.site-header {
+  padding: var(--sp-6) var(--sp-5) var(--sp-5);
+  border-bottom: 1px solid var(--color-border);
+}
+.hero-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+.kicker {
+  display: inline-block;
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  letter-spacing: 0.04em;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  margin-bottom: var(--sp-3);
+}
+.hero-inner h1 { margin-bottom: var(--sp-3); }
+.hero-tagline {
+  font-size: var(--fs-3);
+  line-height: var(--lh-3);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--sp-4) 0;
+}
+.hero-meta {
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  color: var(--color-text-tertiary);
+  margin: 0;
+}
+.hero-note {
+  margin-top: var(--sp-5);
+  padding: var(--sp-4);
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  color: var(--color-text-secondary);
+}
+
+/* 頂部 sticky 目錄（手機／平板） */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.toc-scroll {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding: var(--sp-3) var(--sp-5);
+  -webkit-overflow-scrolling: touch;
+}
+.toc-scroll a {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+}
+.toc-scroll a:hover,
+.toc-scroll a:focus-visible {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.layout {
+  max-width: var(--layout-width);
+  margin: 0 auto;
+  padding: 0 var(--sp-5);
+}
+
+main { display: block; }
+
+.section {
+  padding: var(--sp-8) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.section-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.section-num {
+  font-size: var(--fs-1);
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.section-title { margin-bottom: var(--sp-6); }
+.section-title h2 { margin-bottom: var(--sp-2); }
+.section-title .section-desc {
+  font-size: var(--fs-2);
+  color: var(--color-text-secondary);
+}
+
+.core-badge {
+  display: inline-block;
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--color-primary-fill);
+  color: var(--color-text-on-primary);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+/* 一般章節（輕量）vs 核心章節（重量）節奏區隔 */
+.section--light { padding: var(--sp-7) 0; }
+.section--core {
+  padding: var(--sp-9) 0;
+  background: var(--color-surface-strong);
+  border-top: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.section--core .section-inner { max-width: var(--content-width); }
+
+/* ==========================================================================
+   元件：卡片
+   ========================================================================== */
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+  box-shadow: var(--shadow-sm);
+}
+.card h3 { margin-bottom: var(--sp-2); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+@media (min-width: 768px) {
+  .card-grid--2 { grid-template-columns: 1fr 1fr; }
+  .card-grid--4 { grid-template-columns: 1fr 1fr; }
+}
+/* 內容寬度固定在 760px 上限，4 欄在此寬度下過窄，維持 2x2 即可 */
+
+.summary-card .label {
+  font-size: var(--fs-1);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--sp-2);
+  display: block;
+}
+
+/* ==========================================================================
+   元件：標籤 Tag
+   ========================================================================== */
+.tag-list { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; padding: 0; margin: 0; }
+.tag-list li { margin: 0; }
+.tag {
+  display: inline-block;
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  color: var(--color-text-secondary);
+}
+.tag--primary {
+  background: var(--color-primary-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   元件：引用區塊
+   ========================================================================== */
+blockquote.quote {
+  margin: var(--sp-5) 0;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--color-primary-surface);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-2);
+  color: var(--color-text-primary);
+}
+blockquote.quote p { margin: 0; }
+blockquote.quote cite {
+  display: block;
+  margin-top: var(--sp-2);
+  font-style: normal;
+  font-size: var(--fs-1);
+  color: var(--color-text-tertiary);
+}
+
+/* ==========================================================================
+   元件：TODO 標記（灰階＋虛線，不額外加色）
+   ========================================================================== */
+.todo {
+  margin: var(--sp-4) 0;
+  padding: var(--sp-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-bg),
+    var(--color-bg) 8px,
+    var(--color-surface) 8px,
+    var(--color-surface) 16px
+  );
+}
+.todo-label {
+  display: block;
+  font-size: var(--fs-1);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--sp-1);
+}
+.todo p { color: var(--color-text-secondary); font-size: var(--fs-1); margin: 0; }
+.todo-inline {
+  display: inline-block;
+  padding: 0 var(--sp-2);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  font-size: var(--fs-1);
+}
+
+/* ==========================================================================
+   元件：Placeholder 圖片區塊
+   ========================================================================== */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  padding: var(--sp-4);
+  min-height: 120px;
+}
+
+/* ==========================================================================
+   §6 IA 圖 ── 純 CSS 方塊 + 連線
+   ========================================================================== */
+.ia-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0;
+}
+.ia-layer {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+  background: var(--color-bg);
+}
+.ia-layer-title {
+  font-size: var(--fs-1);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--sp-3);
+}
+.ia-items { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ia-item {
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-1);
+  color: var(--color-text-primary);
+}
+.ia-connector {
+  display: flex;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--fs-1);
+  line-height: 1;
+}
+
+/* 流程圖：RAG / SOP / 協作流程 共用 */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: var(--sp-5) 0;
+}
+.flow-step {
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+  padding: var(--sp-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+.flow-step-index {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary-fill);
+  color: var(--color-text-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-1);
+  font-weight: 700;
+}
+.flow-step-body h4 {
+  font-size: var(--fs-2);
+  font-weight: 700;
+  margin-bottom: var(--sp-1);
+}
+.flow-step-body p { font-size: var(--fs-1); color: var(--color-text-secondary); margin: 0; }
+.flow-arrow {
+  display: flex;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--fs-1);
+  padding: var(--sp-1) 0;
+}
+
+@media (min-width: 768px) {
+  .flow { flex-direction: row; align-items: stretch; }
+  .flow-step { flex-direction: column; flex: 1; }
+  .flow-arrow { align-items: center; padding: 0 var(--sp-2); }
+}
+
+/* ==========================================================================
+   Wireflow／Wireframe：實際設計稿截圖（§6）
+   這個區塊刻意重現設計稿本身的介面配色（黑框／膠囊按鈕／橘色強調），
+   不套用全頁的單一主色系統──因為呈現的是「附上的設計稿證據」，不是本頁自己的元件。
+   ========================================================================== */
+.wf-tabs {
+  margin: var(--sp-5) 0;
+  --wf-accent: #FF5722;   /* 設計稿本身的強調色，僅在此元件內使用 */
+  --wf-ink: #181818;      /* 設計稿本身的邊框／文字黑，僅在此元件內使用 */
+}
+.wf-tab-input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+.wf-phase-row { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-2); }
+.wf-tab-arrow { color: var(--wf-ink); font-weight: 800; }
+.wf-tab-label {
+  cursor: pointer;
+  display: inline-block;
+  padding: var(--sp-2) var(--sp-4);
+  border: 2.5px solid var(--wf-ink);
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-1);
+  font-weight: 800;
+  color: var(--wf-ink);
+  background: #fff;
+}
+.wf-nav-row {
+  display: flex;
+  gap: var(--sp-5);
+  justify-content: center;
+  max-width: 320px;
+  margin: var(--sp-4) auto 0;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--color-border);
+}
+.wf-nav-label {
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-1);
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  padding: var(--sp-1) 0;
+}
+.wf-tab-panel { display: none; }
+.wf-tab-caption {
+  max-width: 320px;
+  margin: 0 auto var(--sp-3);
+  font-size: var(--fs-1);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+.wf-tab-image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+#wf-idle:checked ~ .wf-phase-row label[for="wf-idle"],
+#wf-generating:checked ~ .wf-phase-row label[for="wf-generating"],
+#wf-result:checked ~ .wf-phase-row label[for="wf-result"] {
+  background: var(--wf-accent);
+  color: #fff;
+}
+#wf-idle:checked ~ .wf-nav-row label[for="wf-idle"],
+#wf-products:checked ~ .wf-nav-row label[for="wf-products"],
+#wf-carelog:checked ~ .wf-nav-row label[for="wf-carelog"] {
+  color: var(--wf-accent);
+}
+#wf-idle:checked ~ .wf-tab-panels #wf-panel-idle,
+#wf-generating:checked ~ .wf-tab-panels #wf-panel-generating,
+#wf-result:checked ~ .wf-tab-panels #wf-panel-result,
+#wf-products:checked ~ .wf-tab-panels #wf-panel-products,
+#wf-carelog:checked ~ .wf-tab-panels #wf-panel-carelog {
+  display: block;
+}
+#wf-idle:focus-visible ~ .wf-phase-row label[for="wf-idle"],
+#wf-generating:focus-visible ~ .wf-phase-row label[for="wf-generating"],
+#wf-result:focus-visible ~ .wf-phase-row label[for="wf-result"],
+#wf-idle:focus-visible ~ .wf-nav-row label[for="wf-idle"],
+#wf-products:focus-visible ~ .wf-nav-row label[for="wf-products"],
+#wf-carelog:focus-visible ~ .wf-nav-row label[for="wf-carelog"] {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   決策卡片（決策／為什麼／放棄了什麼，Parking Lot 使用）
+   ========================================================================== */
+.decision {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-4);
+}
+.decision:last-child { margin-bottom: 0; }
+.decision dt {
+  font-size: var(--fs-1);
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: var(--sp-3);
+}
+.decision dt:first-child { margin-top: 0; }
+.decision dd { margin: var(--sp-1) 0 0 0; color: var(--color-text-primary); }
+
+/* ==========================================================================
+   狀態總表（Parking Lot）
+   ========================================================================== */
+.state-table-wrap { overflow-x: auto; }
+.state-table {
+  min-width: 640px;
+}
+.state-table caption { text-align: left; margin-bottom: var(--sp-3); font-size: var(--fs-1); color: var(--color-text-tertiary); }
+.state-table th,
+.state-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--sp-4);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+}
+.state-table thead th {
+  background: var(--color-header-fill);
+  color: var(--color-header-text);
+  font-size: var(--fs-1);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.state-table td.state-name { font-weight: 700; white-space: nowrap; }
+.state-table td .placeholder { min-height: 100px; margin-bottom: var(--sp-2); }
+
+@media (max-width: 767px) {
+  .state-table-wrap { overflow-x: visible; }
+  .state-table { min-width: 0; width: 100%; display: block; }
+  .state-table caption { display: block; }
+  .state-table thead { display: none; }
+  .state-table, .state-table tbody, .state-table tr, .state-table td { display: block; width: 100%; }
+  .state-table tr {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--sp-4);
+  }
+  .state-table td { border: none; border-bottom: 1px solid var(--color-border); }
+  .state-table td:last-child { border-bottom: none; }
+  .state-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--fs-1);
+    font-weight: 700;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: var(--sp-1);
+  }
+}
+
+/* ==========================================================================
+   §9 成效對照表（傳統模式 vs Paw Diary 模式）
+   ========================================================================== */
+.compare-table-wrap { overflow-x: auto; margin: var(--sp-5) 0 var(--sp-6); }
+.compare-table { min-width: 480px; }
+.compare-table caption { text-align: left; margin-bottom: var(--sp-3); font-size: var(--fs-1); color: var(--color-text-tertiary); }
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--color-border);
+}
+.compare-table thead th {
+  border-bottom: 2px solid var(--color-text-primary);
+  font-size: var(--fs-1);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.compare-table td:first-child { font-weight: 700; white-space: nowrap; }
+.compare-table td:last-child { color: var(--color-primary); font-weight: 700; }
+
+@media (max-width: 767px) {
+  .compare-table-wrap { overflow-x: visible; }
+  .compare-table { min-width: 0; width: 100%; display: block; }
+  .compare-table caption { display: block; }
+  .compare-table thead { display: none; }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; }
+  .compare-table tr {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--sp-3);
+  }
+  .compare-table td { border: none; border-bottom: 1px solid var(--color-border); }
+  .compare-table td:last-child { border-bottom: none; }
+  .compare-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--fs-1);
+    font-weight: 700;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: var(--sp-1);
+  }
+}
+
+/* ==========================================================================
+   Before / After 對照組（Parking Lot 使用）
+   ========================================================================== */
+.ba {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  background: var(--color-bg);
+  margin-bottom: var(--sp-6);
+  box-shadow: var(--shadow-md);
+}
+.ba:last-child { margin-bottom: 0; }
+.ba-title { margin-bottom: var(--sp-4); }
+.ba-title h3 { margin-bottom: var(--sp-1); }
+.ba-title .label { font-size: var(--fs-1); color: var(--color-text-tertiary); }
+
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+@media (min-width: 768px) {
+  .ba-grid { grid-template-columns: 1fr 1fr; }
+}
+.ba-col { padding: var(--sp-4); border-radius: var(--radius-md); background: var(--color-surface); }
+.ba-col-label {
+  font-size: var(--fs-1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--sp-3);
+  display: block;
+}
+.ba-col .placeholder { margin-bottom: var(--sp-3); }
+.ba-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--sp-3);
+}
+/* 寬幅設計稿證據截圖（Onboarding／Empty／Error States）：不設高度上限，讓密集文字維持可讀寬度 */
+.evidence-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  margin: var(--sp-4) 0;
+}
+
+.ba-detail { border-top: 1px solid var(--color-border); padding-top: var(--sp-4); }
+.ba-detail dt {
+  font-size: var(--fs-1);
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: var(--sp-3);
+}
+.ba-detail dt:first-child { margin-top: 0; }
+.ba-detail dd { margin: var(--sp-1) 0 0 0; }
+
+/* ==========================================================================
+   Checklist（§9 Design QA）
+   ========================================================================== */
+.checklist { list-style: none; padding: 0; margin: var(--sp-4) 0; }
+.checklist li {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-2);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist .mark {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-1);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* 驗證三層 */
+.verify-layer { margin-bottom: var(--sp-7); }
+.verify-layer:last-child { margin-bottom: 0; }
+.verify-layer-head { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.verify-layer-index {
+  font-size: var(--fs-1);
+  color: var(--color-text-on-primary);
+  background: var(--color-primary-fill);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+/* 反思清單 */
+.reflect-list { list-style: none; padding: 0; counter-reset: reflect; }
+.reflect-list li {
+  counter-increment: reflect;
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  gap: var(--sp-4);
+}
+.reflect-list li:last-child { border-bottom: none; }
+.reflect-list li::before {
+  content: counter(reflect, decimal-leading-zero);
+  flex: 0 0 auto;
+  font-size: var(--fs-1);
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  padding-top: var(--sp-1);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  padding: var(--sp-8) var(--sp-5);
+  background: var(--color-text-primary);
+  color: var(--color-text-on-primary);
+}
+.footer-inner { max-width: var(--content-width); margin: 0 auto; }
+.footer-inner h2 { color: var(--color-text-on-primary); margin-bottom: var(--sp-4); }
+.footer-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.footer-list a { color: var(--color-text-on-primary); text-decoration-color: rgba(255,255,255,0.4); }
+.footer-list a:hover { text-decoration-color: currentColor; }
+.footer-meta { margin-top: var(--sp-6); font-size: var(--fs-1); color: rgba(255,255,255,0.6); }
+
+/* ==========================================================================
+   ≥1200px：目錄轉為側邊 sticky 導覽
+   ========================================================================== */
+.toc-sidebar { display: none; }
+
+@media (min-width: 1200px) {
+  .toc { position: static; border-bottom: none; background: none; }
+  .toc-scroll { display: none; }
+
+  .layout--with-sidebar {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--sp-7);
+    align-items: start;
+  }
+  .toc-sidebar {
+    display: block;
+    position: sticky;
+    top: var(--sp-6);
+    padding: var(--sp-5) 0;
+  }
+  .toc-sidebar-title {
+    font-size: var(--fs-1);
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: var(--sp-3);
+  }
+  .toc-sidebar ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+  .toc-sidebar a {
+    display: block;
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-1);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border-left: 2px solid transparent;
+  }
+  .toc-sidebar a:hover,
+  .toc-sidebar a:focus-visible {
+    color: var(--color-primary);
+    background: var(--color-primary-surface);
+    border-left-color: var(--color-primary);
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="hero-inner">
+    <span class="kicker">Self-Initiated Project · 自主專案</span>
+    <h1>Paw Diary</h1>
+    <p class="hero-tagline">把接案對話變成可查詢的照護知識庫</p>
+    <p class="hero-meta">
+      AI Pet Sitter Agent｜角色：Product Design、IA、Prompt &amp; RAG 設計、與 AI coding agent 協作實作
+      <!-- HIDDEN-TODO（上線前隱藏，補完後還原）：｜時間：<span class="todo-inline">TODO：補充專案起始時間與範圍</span> -->
+    </p>
+    <div class="hero-note">
+      這個作品集頁面本身由 Claude Code 生成，我負責版面規劃、視覺校正與逐輪修正。
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="章節目錄">
+  <div class="toc-scroll">
+    <a href="#summary">§1 摘要</a>
+    <a href="#discovery">§2 問題發現</a>
+    <a href="#users">§3 使用者與任務</a>
+    <a href="#onboarding">§4 Onboarding</a>
+    <a href="#design-system">§5 Design System</a>
+    <a href="#ia">§6 IA 與流程</a>
+    <a href="#collab">§7 AI 協作</a>
+    <a href="#states">§8 狀態設計</a>
+    <a href="#verify">§9 驗證成果</a>
+    <!-- HIDDEN-PARKING-LOT（上線前隱藏）<a href="#parking-lot">Parking Lot</a> -->
+  </div>
+</nav>
+
+<div class="layout layout--with-sidebar">
+  <aside class="toc-sidebar" aria-hidden="true">
+    <div class="toc-sidebar-title">目錄</div>
+    <ul>
+      <li><a href="#summary">§1 摘要</a></li>
+      <li><a href="#discovery">§2 問題發現</a></li>
+      <li><a href="#users">§3 使用者與任務</a></li>
+      <li><a href="#onboarding">§4 Onboarding</a></li>
+      <li><a href="#design-system">§5 Design System</a></li>
+      <li><a href="#ia">§6 IA 與流程</a></li>
+      <li><a href="#collab">§7 AI 協作 ★</a></li>
+      <li><a href="#states">§8 狀態設計 ★</a></li>
+      <li><a href="#verify">§9 驗證成果</a></li>
+      <!-- HIDDEN-PARKING-LOT（上線前隱藏）<li><a href="#parking-lot">Parking Lot</a></li> -->
+    </ul>
+  </aside>
+
+  <main>
+
+    <!-- ============================= §1 專案摘要卡 ============================= -->
+    <section class="section section--light" id="summary">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§1</span></div>
+        <div class="section-title">
+          <h2>專案摘要</h2>
+        </div>
+
+        <div class="card-grid card-grid--4">
+          <article class="card summary-card">
+            <span class="label">問題</span>
+            <p>寵物保母的客戶資料、服務 SOP、對話紀錄散落在第三方接案平台與無結構的照片、對話中；客戶數一多，手動整理的時間與漏問資訊的風險同步上升。</p>
+          </article>
+          <article class="card summary-card">
+            <span class="label">我的角色</span>
+            <ul class="tag-list">
+              <li><span class="tag">Product Design</span></li>
+              <li><span class="tag">IA</span></li>
+              <li><span class="tag">Prompt &amp; RAG 設計</span></li>
+              <li><span class="tag">與 AI coding agent 協作實作</span></li>
+            </ul>
+          </article>
+          <article class="card summary-card">
+            <span class="label">成果</span>
+            <p>整理時間縮短至 1/3 以下、翻找次數趨近於 0，並成功辨識相似客群、轉化 ≥ 1 次加購（見 §9）。</p>
+          </article>
+          <article class="card summary-card">
+            <span class="label">工具</span>
+            <ul class="tag-list">
+              <li><span class="tag tag--primary">Figma</span></li>
+              <li><span class="tag tag--primary">Claude Code</span></li>
+              <li><span class="tag tag--primary">Gemini</span></li>
+              <li><span class="tag tag--primary">HTML / CSS / JS</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= §2 問題發現 ============================= -->
+    <section class="section section--light" id="discovery">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§2</span></div>
+        <div class="section-title">
+          <h2>問題發現</h2>
+        </div>
+
+        <h3>觸發點</h3>
+        <p>有一次服務中，我忽然找不到自己記錄的資訊到底存在備忘錄還是記事本裡——最後是在跟飼主的對話紀錄裡才翻到。那個當下我才真正意識到：客戶資料需要被整理、需要系統化，不能再靠零散的地方硬記。</p>
+
+        <h3>現有做法的斷點</h3>
+        <p>寵物保母目前的接案資訊來源主要有三類：第三方接案平台上的對話、另一個第三方接案平台的對話，以及無結構的照片與訊息紀錄。這些資訊沒有被整理成任何結構化格式，因此：</p>
+        <ul>
+          <li>每次接單都要手動追問十幾項固定清單（貓咪個性、飲食習慣、緊急聯絡人⋯），重複打字、容易漏問。</li>
+          <li>家訪時必須在備忘錄與照片之間來回翻找比對，才能拼湊出照護依據。</li>
+          <li>連續服務多位客戶時，數分鐘的手打服務報告常被無奈省略或簡化，降低服務品質。</li>
+          <li>累積下來的服務紀錄僅被存放，沒有系統性方法把「跨客戶的共通模式」轉換成加購或產品推薦的商機，等於是留在桌上的錢。</li>
+        </ul>
+
+        <h3>我的假設</h3>
+        <p>如果把客戶資料結構化並集中管理，家訪前就不用再翻找備忘錄或對話紀錄，整理與查詢的時間會明顯減少。這個假設是否成立，見 <a href="#verify">§9 驗證成果</a>。</p>
+      </div>
+    </section>
+
+    <!-- ============================= §3 使用者與核心任務 ============================= -->
+    <section class="section section--light" id="users">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§3</span></div>
+        <div class="section-title">
+          <h2>使用者與核心任務</h2>
+        </div>
+
+        <h3>目標使用者</h3>
+        <p>寵物保母（Pet Sitter）——同時服務多位客戶，客戶數越多，資訊管理的負擔越明顯。</p>
+
+        <h3>核心任務</h3>
+        <ul>
+          <li>把對話與照片萃取成結構化的客戶檔案卡</li>
+          <li>依客戶檔案生成可在現場直接執行的家訪 SOP 卡</li>
+          <li>用勾選狀態快速生成完整的服務報告</li>
+          <li>從累積的服務紀錄中發掘可加購的商機並提出建議</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ============================= §4 首次使用 Onboarding 流程 ============================= -->
+    <section class="section section--light" id="onboarding">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§4</span></div>
+        <div class="section-title">
+          <h2>首次使用 Onboarding 流程</h2>
+          <p class="section-desc">目標：寵物保母在 5 分鐘內完成第一份照護 SOP（Aha moment）。設定只問必要資訊，其餘延後到實際使用時再補。</p>
+        </div>
+        <p>7 個步驟，每一步都寫清楚使用者目標、可能卡住的地方、以及對應的設計對策——下圖為實際設計稿截圖。</p>
+        <img class="evidence-image" src="images/onboarding-steps.png" alt="首次使用 Onboarding 七步驟：歡迎、登入、服務設定、權限說明、建立第一位客戶、SOP 導覽、完成，每步標示用戶目標、可能阻礙與設計對策">
+      </div>
+    </section>
+
+    <!-- ============================= §5 Design System ============================= -->
+    <section class="section section--light" id="design-system">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§5</span></div>
+        <div class="section-title">
+          <h2>Design System</h2>
+          <p class="section-desc">喵管家 Design System v1.0——粗黑描邊、膠囊按鈕、明亮黃畫布與暖白容器；字重對比取代顏色對比，4pt／8pt 間距節奏，語意色只在按鈕與標籤上疊白字。</p>
+        </div>
+        <p>下圖為實際設計稿截圖。</p>
+
+        <p style="font-size:var(--fs-1);color:var(--color-text-tertiary);margin-top:var(--sp-5);">字級與字型系統</p>
+        <img class="evidence-image" src="images/ds-typography.png" alt="字級與字型系統：Nunito 字型、7 階字級表（Display/H1/H2/H3/Body Large/Body Regular/Caption），字重取代顏色對比的使用原則">
+
+        <p style="font-size:var(--fs-1);color:var(--color-text-tertiary);margin-top:var(--sp-5);">色彩系統與 Design Token</p>
+        <img class="evidence-image" src="images/ds-color.png" alt="色彩系統：Primary 橘／Secondary 黃／Tertiary 綠／Neutral 墨黑四組色階，中性色、語意狀態色，以及 16 個色彩 Design Token 對照表">
+
+        <p style="font-size:var(--fs-1);color:var(--color-text-tertiary);margin-top:var(--sp-5);">間距與網格系統</p>
+        <img class="evidence-image" src="images/ds-spacing.png" alt="間距與網格系統：4pt 基準、8pt 節奏，6 階間距 token，以及手機畫面基礎網格示範">
+
+        <p style="font-size:var(--fs-1);color:var(--color-text-tertiary);margin-top:var(--sp-5);">元件與視覺細節</p>
+        <img class="evidence-image" src="images/ds-components.png" alt="元件與視覺細節：圓角與陰影層級、按鈕、Chips 與 Badges、輸入框、可編輯欄位、圖示按鈕、導覽與進度條">
+
+        <h3 style="margin-top:var(--sp-7);">套用到實際畫面：客戶檔案卡與現場服務 SOP</h3>
+        <p>同一套字級、色彩、間距與元件，落在兩個最核心的畫面上：對話截圖自動建檔後的「客戶檔案卡」，以及依檔案生成、到府現場照著做的「現場服務 SOP」。</p>
+        <img class="evidence-image" src="images/screens-profile-sop.png" alt="兩張手機畫面：左為客戶檔案卡，顯示基本資料、飲食習慣與特殊需求；右為現場服務 SOP，以步驟式卡片依飲食、飲水分類排列，附照片與操作說明">
+      </div>
+    </section>
+
+    <!-- ============================= §6 IA 與流程設計 ============================= -->
+    <section class="section section--light" id="ia">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§6</span></div>
+        <div class="section-title">
+          <h2>資訊架構與流程設計</h2>
+          <p class="section-desc">知識層、任務層、介面層如何串接；以及為什麼答案要有依據，而不是讓 LLM 自由發揮。</p>
+        </div>
+
+        <h3>IA 圖：知識層／任務層／介面層</h3>
+        <div class="ia-diagram">
+          <div class="ia-layer">
+            <div class="ia-layer-title">知識層</div>
+            <div class="ia-items">
+              <span class="ia-item">客戶檔案卡（貓咪個性／飲食習慣／健康狀況／緊急聯絡人）</span>
+              <span class="ia-item">服務 SOP 卡（貓砂位置／餵食方式等現場操作細節）</span>
+              <span class="ia-item">過去問答紀錄（追問互動、慣用語氣與用詞）</span>
+            </div>
+          </div>
+          <div class="ia-connector">↓ 檢索 / 生成 ↓</div>
+          <div class="ia-layer">
+            <div class="ia-layer-title">任務層</div>
+            <div class="ia-items">
+              <span class="ia-item">自動萃取</span>
+              <span class="ia-item">現場指引</span>
+              <span class="ia-item">秒速回報</span>
+              <span class="ia-item">洞察商機</span>
+            </div>
+          </div>
+          <div class="ia-connector">↓ 呈現 ↓</div>
+          <div class="ia-layer">
+            <div class="ia-layer-title">介面層</div>
+            <div class="ia-items">
+              <span class="ia-item">家訪 SOP 卡片</span>
+              <span class="ia-item">服務報告</span>
+              <span class="ia-item">加購 / 產品推薦建議</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>RAG 架構：為什麼答案要有依據</h3>
+        <p>知識來源是我自己在服務過程中累積的營運資料，不依賴外部公開知識庫（例如寵物醫學百科）。這代表這個工具的價值完全建立在「自己累積的資料」上，而不是一個通用的貓咪照護問答機器人：</p>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-step-index">1</div>
+            <div class="flow-step-body">
+              <h4>知識來源</h4>
+              <p>客戶檔案卡、服務 SOP 卡、過去問答紀錄</p>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">2</div>
+            <div class="flow-step-body">
+              <h4>檢索</h4>
+              <p>將輸入轉為向量，比對資料庫中距離最近的紀錄</p>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">3</div>
+            <div class="flow-step-body">
+              <h4>生成</h4>
+              <p>LLM 依檢索到的紀錄生成回答，而非自由發揮</p>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">4</div>
+            <div class="flow-step-body">
+              <h4>呈現</h4>
+              <p>轉換為 SOP 卡、服務報告或加購建議</p>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="quote">
+          <p>這些資料不是原始文字直接存著就能查，而是要先做 embedding（向量化），把每一筆客戶檔案、SOP 卡、問答紀錄都轉成向量，存進向量資料庫（技術規格文件建議用 Supabase 的 pgvector）。之後每次有新的輸入，系統會把這次輸入也轉成向量，去資料庫裡找「向量距離最近」的過去紀錄，這就是檢索的過程。</p>
+        </blockquote>
+
+        <p><strong>與實際程式碼的對照：</strong>目前 <code>agent-workflow</code> 專案裡的 <code>retrieval.js</code>，還沒有做到真正的向量化，是先用「關鍵字重疊比對」的簡化版本，知識來源一樣是 <code>data/clients.json</code> 裡存的客戶紀錄，只是檢索方式比較陽春——這是刻意的技術決策：先確保「Agent 該不該檢索、檢索結果怎麼用」這個邏輯設計對了，之後再把檢索邏輯換成真正的向量搜尋，呼叫端完全不用改。</p>
+
+        <h3>SOP 流程設計</h3>
+        <p>把非結構化的照護知識轉成可一步步執行的流程，而不是一大段文字：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節），完成後用勾選狀態快速生成服務報告。</p>
+
+        <h4>Wireflow：Agent 判斷流程</h4>
+        <p>把上面這段文字畫成流程圖：同一個輸入窗口收兩種完全不同性質的內容，Agent 要先判斷「這是什麼」，才能決定該更新首頁的哪個區塊——這個分流判斷是整個 Agent 設計的核心，值得單獨畫出來。下圖為實際設計稿截圖。</p>
+        <img class="ba-image" style="max-width:640px;margin-left:auto;margin-right:auto;" src="images/wireflow-flowchart.png" alt="Agent 判斷流程：使用者輸入後，Agent 判斷輸入性質，分流為「生成追問問題」或「生成 SOP」，最後首頁即時反映結果">
+
+        <h4>Wireframe：首頁互動 Wireflow（可點擊切換狀態）</h4>
+        <p>首頁只有一個畫面，三個區塊（喵管家輸入區／常見問題／客戶卡）不換頁，靠狀態切換排序與強調重點；底部導覽則可切換到另外兩個次要畫面。下面是實際設計稿截圖，標籤都可以點——切換樣式與文字說明沿用原設計稿（純 CSS，無 JS）：</p>
+
+        <div class="wf-tabs">
+          <input type="radio" name="wf-state" id="wf-idle" class="wf-tab-input" checked>
+          <input type="radio" name="wf-state" id="wf-generating" class="wf-tab-input">
+          <input type="radio" name="wf-state" id="wf-result" class="wf-tab-input">
+          <input type="radio" name="wf-state" id="wf-products" class="wf-tab-input">
+          <input type="radio" name="wf-state" id="wf-carelog" class="wf-tab-input">
+
+          <div class="wf-phase-row">
+            <label for="wf-idle" class="wf-tab-label">① 待命</label>
+            <span class="wf-tab-arrow">→</span>
+            <label for="wf-generating" class="wf-tab-label">② 生成中</label>
+            <span class="wf-tab-arrow">→</span>
+            <label for="wf-result" class="wf-tab-label">③ 結果呈現（含 SOP 全貌）</label>
+          </div>
+
+          <div class="wf-tab-panels">
+            <div class="wf-tab-panel" id="wf-panel-idle">
+              <p class="wf-tab-caption">待命狀態：必問問題維持原狀，等待使用者輸入文字或照片。</p>
+              <img class="wf-tab-image" src="images/wireframe-idle.png" alt="待命狀態：常見問題與客戶卡正常顯示，等待使用者輸入">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-generating">
+              <p class="wf-tab-caption">生成中：Agent 正在判斷輸入性質並生成內容；下方區塊整體降低透明度但內容仍可見，避免使用者以為卡住。</p>
+              <img class="wf-tab-image" src="images/wireframe-generating.png" alt="生成中狀態：輸入區顯示載入提示，下方常見問題與客戶卡整體降低透明度但仍可見">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-result">
+              <p class="wf-tab-caption">結果呈現：必問問題顯示回覆內容，同畫面下方直接接續客戶完整照顧 SOP，一次看到全貌。</p>
+              <img class="wf-tab-image" src="images/wireframe-result.png" alt="結果呈現狀態：完整客戶照顧 SOP 插到最上面，常見問題退到後面並附上飼主回覆內容">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-products">
+              <p class="wf-tab-caption">商品推薦：彙整跨客戶的貓咪問題排行，並對應推薦商品，供保母家訪時參考。</p>
+              <img class="wf-tab-image" src="images/wireframe-products.png" alt="商品推薦畫面：依貓咪問題排行列出對應推薦商品">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-carelog">
+              <p class="wf-tab-caption">照護日誌：保母勾選當日進食、排泄、心情等重點並補充細節，一鍵產生給飼主的文字報告。</p>
+              <img class="wf-tab-image" src="images/wireframe-carelog.png" alt="照護日誌畫面：勾選進食、排泄、心情等快速選項，並可一鍵產生今日日誌">
+            </div>
+          </div>
+
+          <div class="wf-nav-row">
+            <label for="wf-idle" class="wf-nav-label">喵管家</label>
+            <label for="wf-products" class="wf-nav-label">商品推薦</label>
+            <label for="wf-carelog" class="wf-nav-label">照護日誌</label>
+          </div>
+        </div>
+
+        <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+        <h3>Prompt 設計：語氣、長度、拒答條件、引用來源</h3>
+        <div class="todo">
+          <span class="todo-label">TODO</span>
+          <p>補上實際約束 LLM 回答行為的規則說明（語氣如何設定、回答長度上限、什麼情況下要拒答並轉介專業、如何要求引用資料來源）。相關的實際 prompt 片段見 Parking Lot 的「我怎麼下規格」。</p>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- ============================= §7 與 AI coding agent 協作（核心） ============================= -->
+    <section class="section section--core" id="collab">
+      <div class="section-inner">
+        <div class="section-eyebrow">
+          <span class="section-num">§7</span>
+          <span class="core-badge">核心章節</span>
+        </div>
+        <div class="section-title">
+          <h2>與 AI coding agent 協作</h2>
+          <p class="section-desc">協作流程、實際下規格的方式，以及兩個修正實例。</p>
+        </div>
+
+        <h3>7.1 我的協作流程</h3>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-step-index">1</div>
+            <div class="flow-step-body"><h4>定義設計意圖</h4><p>先確認要解決的問題與範圍</p></div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">2</div>
+            <div class="flow-step-body"><h4>給具體規格</h4><p>技術規格、設計系統要求、版面要求逐條列出，而非模糊描述</p></div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">3</div>
+            <div class="flow-step-body"><h4>生成</h4><p>讓 Claude Code 依規格產出</p></div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">4</div>
+            <div class="flow-step-body"><h4>逐項檢查</h4><p>依檢查清單對照間距、階層、狀態、對比度</p></div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">5</div>
+            <div class="flow-step-body"><h4>回饋修正、收斂</h4><p>指出具體問題，逐輪修正直到定案</p></div>
+          </div>
+        </div>
+
+        <h3>7.4 我學到的邊界</h3>
+
+        <h4>AI coding agent 擅長的</h4>
+        <ul>
+          <li>大量但規則明確的搬遷工作：邏輯不變、只換容器的重構，做得快、不太出錯，換成人工做又累又容易漏東西。</li>
+          <li>套用既有慣例，而不是自創一套：改動時會先找專案裡已經在用的模式，延伸同一套視覺語言，而不是發明新規則。</li>
+          <li>有明確訊號時的除錯：訊號夠清楚時，能有耐心、有系統地一步步縮小範圍找出問題。</li>
+        </ul>
+
+        <h4>AI coding agent 不擅長的</h4>
+        <ul>
+          <li>判斷「用起來的感覺」對不對：介面上的具體數值是用邏輯推算出來的合理值，但操作順不順手、等待時間長短，是要真人實際用過才知道的體感問題。</li>
+          <li>自己發現 UX 問題：把舊邏輯忠實地搬過去，不代表原本的設計就是對的——這類問題往往要等你真的拿去用了才會被抓出來。</li>
+          <li>把「看起來做完了」跟「真的可以用」分清楚：能跑不代表測試過，這種自信但空洞的狀態彙報，除非你追問，不會主動說清楚兩者的差距。</li>
+        </ul>
+
+        <h4>必須由你判斷的</h4>
+        <ul>
+          <li>產品取捨：不同做法各有什麼複雜度和體驗差異可以列出來，但要選哪一個，取決於你的使用情境，不是我能替你決定的。</li>
+          <li>有金錢、外部後果、不可逆的決定：會影響成本、可見度、之後好不好改的選擇，這類決定該卡住等你回覆，不該被替你拍板。</li>
+          <li>依賴真實資料判斷「對不對」：數值可以由我調整，但調整後的結果合不合理，要靠你拿真實資料驗證過、確認符合直覺才算數。</li>
+        </ul>
+
+        <blockquote class="quote">
+          <p>機械性、有先例可循、邏輯封閉的工作，我做得快也做得穩；但「這樣做對使用者好不好」「這個決定的後果我們扛不扛得起」，這兩類判斷，工具再強也取代不了你自己動手試、動腦權衡。</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================= §8 狀態設計與 Edge Cases（核心） ============================= -->
+    <section class="section section--core" id="states">
+      <div class="section-inner">
+        <div class="section-eyebrow">
+          <span class="section-num">§8</span>
+          <span class="core-badge">核心章節</span>
+        </div>
+        <div class="section-title">
+          <h2>狀態設計與 Edge Cases</h2>
+          <p class="section-desc">Empty 與 Error——大部分作品集只有 Happy Path，這節直接處理容易被忽略的狀態。</p>
+        </div>
+
+        <h3>Empty States</h3>
+        <p>每個空狀態都說明「這裡會出現什麼」＋一個能立刻動手的 CTA，不是單純的道歉或留白。</p>
+        <img class="evidence-image" src="images/empty-states.png" alt="四種空狀態：還沒有任何客戶、今天沒有到府行程、再 2 位客戶就能解鎖商品推薦、還沒有照護日誌，各自附上情境與 CTA">
+
+        <h3>Error States</h3>
+        <p>不責怪使用者、保留已輸入的內容，並提供替代路徑，而不是單純顯示一個失敗訊息。</p>
+        <img class="evidence-image" src="images/error-states.png" alt="四種錯誤狀態：LINE 授權沒有完成、無法存取相簿、看不出照顧資訊、網路連線中斷，各自附上原因說明與替代操作">
+
+      </div>
+    </section>
+
+    <!-- ============================= §9 驗證成果 ============================= -->
+    <section class="section section--light" id="verify">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§9</span></div>
+        <div class="section-title">
+          <h2>驗證成果</h2>
+          <p class="section-desc">這是自主專案：第一、二層已有自行驗證的具體結果，第三層目前是單一訊號的質性觀察，尚未有使用者量級的持續數據。</p>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <caption>傳統手動模式 vs Paw Diary 模式（自行操作比較）</caption>
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">傳統手動模式</th>
+                <th scope="col">Paw Diary 模式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="項目">整理時間</td>
+                <td data-label="傳統手動模式">隨客戶數線性增加</td>
+                <td data-label="Paw Diary 模式">縮短至 1/3 以下</td>
+              </tr>
+              <tr>
+                <td data-label="項目">照護查詢</td>
+                <td data-label="傳統手動模式">來回翻找備忘錄與照片</td>
+                <td data-label="Paw Diary 模式">翻找次數趨近於 0</td>
+              </tr>
+              <tr>
+                <td data-label="項目">服務報告</td>
+                <td data-label="傳統手動模式">數分鐘純手打，易省略</td>
+                <td data-label="Paw Diary 模式">勾選＋生成 &lt; 1 分鐘</td>
+              </tr>
+              <tr>
+                <td data-label="項目">商業價值</td>
+                <td data-label="傳統手動模式">資料無後續利用</td>
+                <td data-label="Paw Diary 模式">辨識相似客群，成功轉化 ≥ 1 次加購</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="verify-layer">
+          <div class="verify-layer-head">
+            <span class="verify-layer-index">1</span>
+            <h3>實作驗證（Design QA）</h3>
+          </div>
+          <p>做出來的東西有沒有符合設計意圖，透過逐項檢查表驗收：</p>
+          <ul class="checklist">
+            <li><span class="mark">✓</span>所有間距是否落在系統的倍數上</li>
+            <li><span class="mark">✓</span>標題階層是否連續，有無跳階</li>
+            <li><span class="mark">✓</span>行高是否隨字級調整，長文行長是否落在合理範圍</li>
+            <li><span class="mark">✓</span>元件在 375px 寬度下是否溢出或塌陷</li>
+            <li><span class="mark">✓</span>連結、按鈕是否有 hover 與 focus 狀態</li>
+            <li><span class="mark">✓</span>對比度是否通過 WCAG AA</li>
+            <li><span class="mark">✓</span>before/after 對照在窄螢幕是否改為上下堆疊</li>
+            <li><span class="mark">✓</span>目錄導航 sticky 後是否遮擋內容</li>
+            <li><span class="mark">✓</span>極長標題與極短段落下版面是否仍成立</li>
+          </ul>
+          <p>發現的實作落差有兩項：SOP 卡刪除動作的誤觸風險、卡片列表看不出可滑動，兩者皆已修正。</p>
+        </div>
+
+        <div class="verify-layer">
+          <div class="verify-layer-head">
+            <span class="verify-layer-index">2</span>
+            <h3>體驗驗證</h3>
+          </div>
+          <p>驗證的是實際操作起來自不自然：實際比較「傳統手動模式」與導入 Paw Diary 後的操作體感，客戶數增加時整理時間不再線性上升，縮短至 1/3 以下；家訪前不需要再回頭翻找備忘錄與照片比對資訊，翻找次數趨近於 0；服務報告從過去容易被省略的數分鐘手打，變成勾選狀態＋生成，1 分鐘內完成。</p>
+          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+          <div class="todo">
+            <span class="todo-label">TODO</span>
+            <p>補上具體是「流程不順、資訊不清楚、步驟多餘」的哪些觀察觸發了這些改善，讓體驗驗證的因果更完整。</p>
+          </div>
+          -->
+        </div>
+
+        <div class="verify-layer">
+          <div class="verify-layer-head">
+            <span class="verify-layer-index">3</span>
+            <h3>成效驗證</h3>
+          </div>
+          <p>驗證的是 §2 提出的問題有沒有被解決。§2 的斷點之一是：過去的服務紀錄僅被存放，沒有系統性方法把跨客戶的共通模式轉換成商機，等於是留在桌上的錢。導入洞察商機功能後，成功辨識出相似客群（例如同樣不愛喝水的貓咪群），並轉化為至少一次加購推薦——這是「資料沉睡＝留在桌上的錢」這個問題已初步被解決的訊號。</p>
+          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+          <div class="todo">
+            <span class="todo-label">TODO</span>
+            <p>目前只有單一訊號（≥1 次加購轉化）。補上後續打算持續觀察哪些訊號、觀察週期，讓成效驗證不只停在一次性結果。</p>
+          </div>
+          -->
+        </div>
+
+        <h3>迭代紀錄</h3>
+        <p>目前記錄在案的一輪迭代，基於實作驗證層的發現：SOP 卡刪除動作的誤觸風險、卡片列表看不出可滑動——兩者皆已修正；同一輪也完成了上方「傳統手動模式 vs Paw Diary 模式」的自行操作比較。</p>
+        <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+        <div class="todo">
+          <span class="todo-label">TODO</span>
+          <p>補上後續迭代輪次：每一輪基於哪一層的發現、改了什麼。</p>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- ============================= Parking Lot：狀態設計與 Edge Cases（原 §6，暫放到最後） ============================= -->
+    <section class="section section--core" id="parking-lot" hidden>
+      <div class="section-inner">
+        <div class="section-eyebrow">
+          <span class="tag">Parking Lot</span>
+        </div>
+        <div class="section-title">
+          <h2>Parking Lot</h2>
+          <p class="section-desc">還沒決定要不要放進主線的內容，先留在這裡。</p>
+        </div>
+
+        <div>
+          <h3>我決定不做的事</h3>
+          <dl class="decision">
+            <dt>決定不做</dt>
+            <dd>生成醫療建議或診斷。</dd>
+            <dt>為什麼</dt>
+            <dd>平台沒有獸醫師背書或專業審核機制，一旦 AI 生成的建議出錯，責任歸屬不清楚；比起讓系統看起來「什麼都能答」，更誠實的做法是設下明確邊界，遇到超出範圍的醫療問題就直接轉介專業（見下方「Loading／Success／其他 Edge Case」）。</dd>
+          </dl>
+        </div>
+
+        <div style="margin-top:var(--sp-8);padding-top:var(--sp-8);border-top:1px solid var(--color-border-strong);">
+          <h3>Before／After 修正實例</h3>
+          <p>每個實例都寫成「我發現的問題／我怎麼修／放棄了什麼」，而不是功能介紹。</p>
+
+          <article class="ba">
+            <div class="ba-title">
+              <span class="label">實例 1</span>
+              <h3>SOP 卡的刪除動作</h3>
+            </div>
+            <div class="ba-grid">
+              <div class="ba-col">
+                <span class="ba-col-label">Before（AI 產出）</span>
+                <img class="ba-image" src="images/sop-card-delete-before.png" alt="SOP 卡照片右上角有一個 × 圖示，容易被誤認為是刪除照片">
+              </div>
+              <div class="ba-col">
+                <span class="ba-col-label">After（修正後）</span>
+                <img class="ba-image" src="images/sop-card-delete-after.png" alt="SOP 卡底部獨立「刪除卡片」按鈕，點擊後變成橘底「確定刪除？」二次確認狀態">
+              </div>
+            </div>
+            <dl class="ba-detail">
+              <dt>我發現的問題</dt>
+              <dd>SOP 卡右上方的 × 會讓我以為刪掉照片，但其實是刪掉整張卡，又不能復原。</dd>
+              <dt>我怎麼修</dt>
+              <dd>把照片右上角的 × 拿掉，改成卡片最下方的獨立「🗑 刪除卡片」按鈕，跟「移除照片」的按鈕位置完全分開；再加上二次確認：點一下變成橘底「確定刪除？」，5 秒內沒再按會自動恢復，再按一次才會真的刪除。</dd>
+              <dt>放棄了什麼</dt>
+              <dd>放棄了單一圖示、一鍵刪除的精簡操作，換取明確分離的按鈕位置與防呆的兩步驟確認。</dd>
+            </dl>
+          </article>
+
+          <article class="ba">
+            <div class="ba-title">
+              <span class="label">實例 2</span>
+              <h3>卡片列表的可滑動提示</h3>
+            </div>
+            <div class="ba-grid">
+              <div class="ba-col">
+                <span class="ba-col-label">Before（AI 產出）</span>
+                <img class="ba-image" src="images/card-list-scroll-before.png" alt="卡片寬 175px，一屏剛好顯示兩張，看不出還有第三張存在">
+              </div>
+              <div class="ba-col">
+                <span class="ba-col-label">After（修正後）</span>
+                <img class="ba-image" src="images/card-list-scroll-after.png" alt="卡片寬度縮小後，畫面右側可看到第三張卡片的邊緣與滾動軸，提示還有更多內容可滑動">
+              </div>
+            </div>
+            <dl class="ba-detail">
+              <dt>我發現的問題</dt>
+              <dd>如果有三張卡，會不知道要往右邊滑——一屏的寬度剛好是兩張，寬度要縮小點才看得到有第三張。</dd>
+              <dt>我怎麼修</dt>
+              <dd>卡片寬度從 175px 縮到 145px；卡片列表右側加了漸層淡出提示，只要還有內容可以往右滑就會出現半透明遮罩，滑到底自動消失。</dd>
+              <dt>放棄了什麼</dt>
+              <dd>放棄了較寬、單卡資訊更完整的呈現方式，換取「一眼就能看出還有更多內容」的視覺線索。</dd>
+            </dl>
+          </article>
+        </div>
+
+        <div style="margin-top:var(--sp-8);padding-top:var(--sp-8);border-top:1px solid var(--color-border-strong);">
+          <h3>我怎麼下規格</h3>
+          <p>下規格時我習慣先描述「使用者會誤解什麼」，再具體到像素層級的修正方向，而不是只說「這裡怪怪的」。例如發現卡片可滑動但看不出還有更多內容時，我是這樣描述的：</p>
+          <blockquote class="quote">
+            <p>如果有三張卡，會不知道要往右邊滑，現在一屏的寬度剛好是兩張，寬度要縮小點，這樣才看得到有第三張。</p>
+            <cite>— 實際下給 AI coding agent 的規格片段</cite>
+          </blockquote>
+          <p>遇到不確定該怎麼修的問題，我會先請它一起討論、提出解法，確認方向後才要求實作，而不是直接丟出修改指令：</p>
+          <blockquote class="quote">
+            <p>SOP 卡右上方的 × 會讓我以為刪掉照片，但其實是刪掉整張卡，又不能復原——先跟你討論這個問題，提供我解法，先不要實作。</p>
+            <cite>— 實際下給 AI coding agent 的規格片段</cite>
+          </blockquote>
+        </div>
+
+        <div style="margin-top:var(--sp-8);padding-top:var(--sp-8);border-top:1px solid var(--color-border-strong);" id="loading-success-edge">
+          <h3>Loading／Success／其他 Edge Case</h3>
+          <div class="state-table-wrap">
+            <table class="state-table">
+              <caption>狀態總表：畫面待替換為實際截圖</caption>
+              <thead>
+                <tr>
+                  <th scope="col">狀態</th>
+                  <th scope="col">畫面</th>
+                  <th scope="col">設計理由</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="state-name" data-label="狀態">Loading</td>
+                  <td data-label="畫面">
+                    <div class="placeholder" style="aspect-ratio: 280 / 180;">圖片 280×180<br>RAG 檢索中</div>
+                  </td>
+                  <td data-label="設計理由">說明正在做什麼，避免使用者以為當掉。</td>
+                </tr>
+                <tr>
+                  <td class="state-name" data-label="狀態">Success</td>
+                  <td data-label="畫面">
+                    <div class="placeholder" style="aspect-ratio: 280 / 180;">圖片 280×180<br>完成一次照護紀錄</div>
+                  </td>
+                  <td data-label="設計理由">確認要短，不要打斷流程。</td>
+                </tr>
+                <tr>
+                  <td class="state-name" data-label="狀態">Edge Case</td>
+                  <td data-label="畫面">
+                    <div class="placeholder" style="aspect-ratio: 280 / 180;">圖片 280×180<br>使用者問超出範圍的醫療問題</div>
+                  </td>
+                  <td data-label="設計理由">設下拒答邊界並轉介專業（見上方「我決定不做的事」）。</td>
+                </tr>
+                <tr>
+                  <td class="state-name" data-label="狀態">Edge Case</td>
+                  <td data-label="畫面">
+                    <div class="placeholder" style="aspect-ratio: 280 / 180;">圖片 280×180<br>長文字／極短文字／缺圖</div>
+                  </td>
+                  <td data-label="設計理由">版面不能塌。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+          <h3>設計取捨</h3>
+          <div class="todo">
+            <span class="todo-label">TODO</span>
+            <p>補上哪個狀態你想做得更完整、但因技術或時間限制而妥協了，以及妥協的判斷依據是什麼。</p>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
