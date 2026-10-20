@@ -1075,7 +1075,7 @@ blockquote.quote cite {
         <div class="section-eyebrow"><span class="section-num">§6</span></div>
         <div class="section-title">
           <h2>資訊架構與流程設計</h2>
-          <p class="section-desc">知識層、任務層、介面層如何串接；以及為什麼答案要有依據，而不是讓 LLM 自由發揮。</p>
+          <p class="section-desc">知識層、任務層、介面層如何串接</p>
         </div>
 
         <h3>IA 圖：知識層／任務層／介面層</h3>
@@ -1109,8 +1109,7 @@ blockquote.quote cite {
           </div>
         </div>
 
-        <h3>RAG 架構：為什麼答案要有依據</h3>
-        <p>知識來源是我自己在服務過程中累積的營運資料，不依賴外部公開知識庫（例如寵物醫學百科）。這代表這個工具的價值完全建立在「自己累積的資料」上，而不是一個通用的貓咪照護問答機器人：</p>
+        <h3>RAG 架構</h3>
         <div class="flow">
           <div class="flow-step">
             <div class="flow-step-index">1</div>
@@ -1146,20 +1145,17 @@ blockquote.quote cite {
         </div>
 
         <blockquote class="quote">
-          <p>這些資料不是原始文字直接存著就能查，而是要先做 embedding（向量化），把每一筆客戶檔案、SOP 卡、問答紀錄都轉成向量，存進向量資料庫（技術規格文件建議用 Supabase 的 pgvector）。之後每次有新的輸入，系統會把這次輸入也轉成向量，去資料庫裡找「向量距離最近」的過去紀錄，這就是檢索的過程。</p>
+          <p>檢索過程:這些資料不是原始文字直接存著就能查，而是要先做 embedding（向量化），把每一筆客戶檔案、SOP 卡、問答紀錄都轉成向量，存進向量資料庫（技術規格文件用 Supabase 的 pgvector）。之後每次有新的輸入，系統會把這次輸入也轉成向量，去資料庫裡找「向量距離最近」的過去紀錄。</p>
         </blockquote>
-
-        <p><strong>與實際程式碼的對照：</strong>目前 <code>agent-workflow</code> 專案裡的 <code>retrieval.js</code>，還沒有做到真正的向量化，是先用「關鍵字重疊比對」的簡化版本，知識來源一樣是 <code>data/clients.json</code> 裡存的客戶紀錄，只是檢索方式比較陽春——這是刻意的技術決策：先確保「Agent 該不該檢索、檢索結果怎麼用」這個邏輯設計對了，之後再把檢索邏輯換成真正的向量搜尋，呼叫端完全不用改。</p>
 
         <h3>SOP 流程設計</h3>
         <p>把非結構化的照護知識轉成可一步步執行的流程，而不是一大段文字：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節），完成後用勾選狀態快速生成服務報告。</p>
 
         <h4>Wireflow：Agent 判斷流程</h4>
-        <p>把上面這段文字畫成流程圖：同一個輸入窗口收兩種完全不同性質的內容，Agent 要先判斷「這是什麼」，才能決定該更新首頁的哪個區塊——這個分流判斷是整個 Agent 設計的核心，值得單獨畫出來。下圖為實際設計稿截圖。</p>
         <img class="ba-image" style="max-width:640px;margin-left:auto;margin-right:auto;" src="wireflow-flowchart.png" alt="Agent 判斷流程：使用者輸入後，Agent 判斷輸入性質，分流為「生成追問問題」或「生成 SOP」，最後首頁即時反映結果">
 
         <h4>Wireframe：首頁互動 Wireflow（可點擊切換狀態）</h4>
-        <p>首頁只有一個畫面，三個區塊（喵管家輸入區／常見問題／客戶卡）不換頁，靠狀態切換排序與強調重點；底部導覽則可切換到另外兩個次要畫面。下面是實際設計稿截圖，標籤都可以點——切換樣式與文字說明沿用原設計稿（純 CSS，無 JS）：</p>
+        <p>首頁只有一個畫面，三個區塊（喵管家輸入區／常見問題／客戶卡）不換頁，靠狀態切換排序與強調重點；底部導覽則可切換到另外兩個次要畫面。下面是實際設計稿截圖，標籤都可以點——切換樣式與文字說明沿用原設計稿：</p>
 
         <div class="wf-tabs">
           <input type="radio" name="wf-state" id="wf-idle" class="wf-tab-input" checked>
