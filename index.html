@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paw Diary — AI Pet Sitter Agent 作品集</title>
+<title>AI Petsitter Agent 作品集</title>
 <style>
 
 /* ==========================================================================
@@ -15,7 +15,7 @@
   /* ---- 色彩：1 個主色 + 中性灰階，顏色只承擔資訊功能 ---- */
   --color-bg:            #FFFFFF; /* 頁面底色 */
   --color-surface:       #F5F6F8; /* 一般區塊的替代底色，用於區隔章節節奏 */
-  --color-surface-strong:#EEF0F4; /* 核心章節（§7、§8）與 Parking Lot 用的強化底色，比一般 surface 深一階 */
+  --color-surface-strong:#EEF0F4; /* Parking Lot 用的強化底色，比一般 surface 深一階 */
   --color-border:        #E1E4E9; /* 卡片、表格、分隔線邊框 */
   --color-border-strong: #C7CCD3; /* 需要更明顯區隔時的邊框（如核心章節外框） */
 
@@ -654,7 +654,7 @@ blockquote.quote cite {
 }
 
 /* ==========================================================================
-   §9 成效對照表（傳統模式 vs Paw Diary 模式）
+   §8 成效對照表（傳統模式 vs AI Petsitter Agent 模式）
    ========================================================================== */
 .compare-table-wrap { overflow-x: auto; margin: var(--sp-5) 0 var(--sp-6); }
 .compare-table { min-width: 480px; }
@@ -771,7 +771,7 @@ blockquote.quote cite {
 .ba-detail dd { margin: var(--sp-1) 0 0 0; }
 
 /* ==========================================================================
-   Checklist（§9 Design QA）
+   Checklist（§8 Design QA）
    ========================================================================== */
 .checklist { list-style: none; padding: 0; margin: var(--sp-4) 0; }
 .checklist li {
@@ -896,15 +896,13 @@ blockquote.quote cite {
 <header class="site-header">
   <div class="hero-inner">
     <span class="kicker">Self-Initiated Project · 自主專案</span>
-    <h1>Paw Diary</h1>
-    <p class="hero-tagline">把接案對話變成可查詢的照護知識庫</p>
+    <h1>AI Petsitter Agent</h1>
+    <p class="hero-tagline">從接單到加購，把散落對話變成照護SOP與發現隱藏商機</p>
     <p class="hero-meta">
-      AI Pet Sitter Agent｜角色：Product Design、IA、Prompt &amp; RAG 設計、與 AI coding agent 協作實作
+      角色：Product Design、IA、Prompt &amp; RAG 設計、與 AI coding agent 協作實作
       <!-- HIDDEN-TODO（上線前隱藏，補完後還原）：｜時間：<span class="todo-inline">TODO：補充專案起始時間與範圍</span> -->
     </p>
-    <div class="hero-note">
-      這個作品集頁面本身由 Claude Code 生成，我負責版面規劃、視覺校正與逐輪修正。
-    </div>
+    
   </div>
 </header>
 
@@ -916,9 +914,8 @@ blockquote.quote cite {
     <a href="#onboarding">§4 Onboarding</a>
     <a href="#design-system">§5 Design System</a>
     <a href="#ia">§6 IA 與流程</a>
-    <a href="#collab">§7 AI 協作</a>
-    <a href="#states">§8 狀態設計</a>
-    <a href="#verify">§9 驗證成果</a>
+    <a href="#states">§7 狀態設計</a>
+    <a href="#verify">§8 驗證成果</a>
     <!-- HIDDEN-PARKING-LOT（上線前隱藏）<a href="#parking-lot">Parking Lot</a> -->
   </div>
 </nav>
@@ -933,9 +930,8 @@ blockquote.quote cite {
       <li><a href="#onboarding">§4 Onboarding</a></li>
       <li><a href="#design-system">§5 Design System</a></li>
       <li><a href="#ia">§6 IA 與流程</a></li>
-      <li><a href="#collab">§7 AI 協作 ★</a></li>
-      <li><a href="#states">§8 狀態設計 ★</a></li>
-      <li><a href="#verify">§9 驗證成果</a></li>
+      <li><a href="#states">§7 狀態設計</a></li>
+      <li><a href="#verify">§8 驗證成果</a></li>
       <!-- HIDDEN-PARKING-LOT（上線前隱藏）<li><a href="#parking-lot">Parking Lot</a></li> -->
     </ul>
   </aside>
@@ -966,7 +962,7 @@ blockquote.quote cite {
           </article>
           <article class="card summary-card">
             <span class="label">成果</span>
-            <p>整理時間縮短至 1/3 以下、翻找次數趨近於 0，並成功辨識相似客群、轉化 ≥ 1 次加購（見 §9）。</p>
+            <p>整理時間縮短至 1/3 以下、翻找次數趨近於 0，並成功辨識相似客群、轉化 ≥ 1 次加購（見 §8）。</p>
           </article>
           <article class="card summary-card">
             <span class="label">工具</span>
@@ -992,17 +988,24 @@ blockquote.quote cite {
         <h3>觸發點</h3>
         <p>有一次服務中，我忽然找不到自己記錄的資訊到底存在備忘錄還是記事本裡——最後是在跟飼主的對話紀錄裡才翻到。那個當下我才真正意識到：客戶資料需要被整理、需要系統化，不能再靠零散的地方硬記。</p>
 
+        <h3>三個痛點</h3>
+        <img class="evidence-image" src="pain-01-fragmented.webp" alt="痛點 01 資訊破碎，手動整理成惡夢：每次接單需手動追問十幾項固定清單，家訪時必須在備忘錄與照片間來回翻找比對">
+        <img class="evidence-image" src="pain-02-scale.webp" alt="痛點 02 客戶越多，風險與時間成本越高：手動整理時間與壓力隨客戶數量上升，出現漏問過敏資訊、漏問緊急聯絡人、沒時間打服務報告">
+        <img class="evidence-image" src="pain-03-dormant-data.webp" alt="痛點 03 沉睡的資料等於錯失的商機：資料僅被存放，沒有系統性方法把跨客戶共通模式轉換為加購服務或產品推薦">
+
+        <!-- HIDDEN-OLD（原「現有做法的斷點」文字版，已由上方三張痛點圖取代，需要時還原）
         <h3>現有做法的斷點</h3>
         <p>寵物保母目前的接案資訊來源主要有三類：第三方接案平台上的對話、另一個第三方接案平台的對話，以及無結構的照片與訊息紀錄。這些資訊沒有被整理成任何結構化格式，因此：</p>
         <ul>
           <li>每次接單都要手動追問十幾項固定清單（貓咪個性、飲食習慣、緊急聯絡人⋯），重複打字、容易漏問。</li>
           <li>家訪時必須在備忘錄與照片之間來回翻找比對，才能拼湊出照護依據。</li>
           <li>連續服務多位客戶時，數分鐘的手打服務報告常被無奈省略或簡化，降低服務品質。</li>
-          <li>累積下來的服務紀錄僅被存放，沒有系統性方法把「跨客戶的共通模式」轉換成加購或產品推薦的商機，等於是留在桌上的錢。</li>
+          <li>累積下來的服務紀錄僅被存放，沒有系統性方法把「跨客戶的共通模式」轉換成加購或產品推薦的商機，等於是錯失的潛在利潤。</li>
         </ul>
+        -->
 
         <h3>我的假設</h3>
-        <p>如果把客戶資料結構化並集中管理，家訪前就不用再翻找備忘錄或對話紀錄，整理與查詢的時間會明顯減少。這個假設是否成立，見 <a href="#verify">§9 驗證成果</a>。</p>
+        <p>如果把客戶資料結構化並集中管理，家訪前就不用再翻找備忘錄或對話紀錄，整理與查詢的時間會明顯減少。這個假設是否成立，見 <a href="#verify">§8 驗證成果</a>。</p>
       </div>
     </section>
 
@@ -1034,8 +1037,13 @@ blockquote.quote cite {
         <div class="section-eyebrow"><span class="section-num">§4</span></div>
         <div class="section-title">
           <h2>首次使用 Onboarding 流程</h2>
-          <p class="section-desc">目標：寵物保母在 5 分鐘內完成第一份照護 SOP（Aha moment）。設定只問必要資訊，其餘延後到實際使用時再補。</p>
         </div>
+        <h3>什麼是 AI Petsitter Agent</h3>
+        <p>寵物保母每天面對散落各處的資料：兩個第三方接案平台的對話，加上無結構的照片與訊息。AI Petsitter Agent 把這些輸入整理成三種可直接使用的成果：結構化客戶檔案、現場服務 SOP，以及 AI 推薦分析與報告。</p>
+        <img class="evidence-image" src="what-is-agent.webp" alt="AI Petsitter Agent 概念圖：左側為兩個第三方接案平台與無結構照片與對話三種輸入，中間由 Agent 處理，右側輸出結構化客戶檔案、現場服務 SOP、AI 推薦分析與報告">
+
+        <h3>首次使用的 7 個步驟</h3>
+        <p>目標：寵物保母在 5 分鐘內完成第一份照護 SOP（Aha moment）。設定只問必要資訊，其餘延後到實際使用時再補。</p>
         <p>7 個步驟，每一步都寫清楚使用者目標、可能卡住的地方、以及對應的設計對策——下圖為實際設計稿截圖。</p>
         <img class="evidence-image" src="onboarding-steps.png" alt="首次使用 Onboarding 七步驟：歡迎、登入、服務設定、權限說明、建立第一位客戶、SOP 導覽、完成，每步標示用戶目標、可能阻礙與設計對策">
       </div>
@@ -1212,19 +1220,149 @@ blockquote.quote cite {
       </div>
     </section>
 
-    <!-- ============================= §7 與 AI coding agent 協作（核心） ============================= -->
-    <section class="section section--core" id="collab">
+    <!-- ============================= §7 狀態設計與 Edge Cases ============================= -->
+    <section class="section section--light" id="states">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§7</span></div>
+        <div class="section-title">
+          <h2>狀態設計與 Edge Cases</h2>
+          <p class="section-desc">Empty 與 Error——大部分作品集只有 Happy Path，這節直接處理容易被忽略的狀態。</p>
+        </div>
+
+        <h3>Empty States</h3>
+        <p>每個空狀態都說明「這裡會出現什麼」＋一個能立刻動手的 CTA，不是單純的道歉或留白。</p>
+        <img class="evidence-image" src="empty-states.png" alt="四種空狀態：還沒有任何客戶、今天沒有到府行程、再 2 位客戶就能解鎖商品推薦、還沒有照護日誌，各自附上情境與 CTA">
+
+        <h3>Error States</h3>
+        <p>不責怪使用者、保留已輸入的內容，並提供替代路徑，而不是單純顯示一個失敗訊息。</p>
+        <img class="evidence-image" src="error-states.png" alt="四種錯誤狀態：LINE 授權沒有完成、無法存取相簿、看不出照顧資訊、網路連線中斷，各自附上原因說明與替代操作">
+
+      </div>
+    </section>
+
+    <!-- ============================= §8 驗證成果 ============================= -->
+    <section class="section section--light" id="verify">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§8</span></div>
+        <div class="section-title">
+          <h2>驗證成果</h2>
+          
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <caption>傳統手動模式 vs AI Petsitter Agent 模式（自行操作比較）</caption>
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">傳統手動模式</th>
+                <th scope="col">AI Petsitter Agent 模式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="項目">整理時間</td>
+                <td data-label="傳統手動模式">隨客戶數線性增加</td>
+                <td data-label="AI Petsitter Agent 模式">縮短至 1/3 以下</td>
+              </tr>
+              <tr>
+                <td data-label="項目">照護查詢</td>
+                <td data-label="傳統手動模式">來回翻找備忘錄與照片</td>
+                <td data-label="AI Petsitter Agent 模式">翻找次數趨近於 0</td>
+              </tr>
+              <tr>
+                <td data-label="項目">服務報告</td>
+                <td data-label="傳統手動模式">數分鐘純手打，易省略</td>
+                <td data-label="AI Petsitter Agent 模式">勾選＋生成 &lt; 1 分鐘</td>
+              </tr>
+              <tr>
+                <td data-label="項目">商業價值</td>
+                <td data-label="傳統手動模式">資料無後續利用</td>
+                <td data-label="AI Petsitter Agent 模式">辨識相似客群，成功轉化 ≥ 1 次加購</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="verify-layer">
+          <div class="verify-layer-head">
+            <span class="verify-layer-index">1</span>
+            <h3>實作驗證（Design QA）</h3>
+          </div>
+          
+          <ul class="checklist">
+            <li><span class="mark">✓</span>所有間距是否落在系統的倍數上</li>
+            <li><span class="mark">✓</span>標題階層是否連續，有無跳階</li>
+            <li><span class="mark">✓</span>行高是否隨字級調整，長文行長是否落在合理範圍</li>
+            <li><span class="mark">✓</span>元件在 375px 寬度下是否溢出或塌陷</li>
+            <li><span class="mark">✓</span>連結、按鈕是否有 hover 與 focus 狀態</li>
+            <li><span class="mark">✓</span>對比度是否通過 WCAG AA</li>
+            <li><span class="mark">✓</span>before/after 對照在窄螢幕是否改為上下堆疊</li>
+            <li><span class="mark">✓</span>目錄導航 sticky 後是否遮擋內容</li>
+            <li><span class="mark">✓</span>極長標題與極短段落下版面是否仍成立</li>
+          </ul>
+          
+        </div>
+
+        <div class="verify-layer">
+          <div class="verify-layer-head">
+            <span class="verify-layer-index">2</span>
+            <h3>體驗驗證</h3>
+          </div>
+          <p>驗證的是實際操作起來自不自然：實際比較「傳統手動模式」與導入 AI Petsitter Agent 後的操作體感，客戶數增加時整理時間不再線性上升，縮短至 1/3 以下；家訪前不需要再回頭翻找備忘錄與照片比對資訊，翻找次數趨近於 0；服務報告從過去容易被省略的數分鐘手打，變成勾選狀態＋生成，1 分鐘內完成。</p>
+          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+          <div class="todo">
+            <span class="todo-label">TODO</span>
+            <p>補上具體是「流程不順、資訊不清楚、步驟多餘」的哪些觀察觸發了這些改善，讓體驗驗證的因果更完整。</p>
+          </div>
+          -->
+        </div>
+
+        <div class="verify-layer">
+          <div class="verify-layer-head">
+            <span class="verify-layer-index">3</span>
+            <h3>成效驗證</h3>
+          </div>
+          <p>驗證的是 §2 提出的問題有沒有被解決。§2 的斷點之一是：過去的服務紀錄僅被存放，沒有系統性方法把跨客戶的共通模式轉換成商機，等於是錯失的潛在利潤。導入洞察商機功能後，成功辨識出相似客群（例如同樣不愛喝水的貓咪群），並轉化為至少一次加購推薦——這是「資料沉睡＝錯失的潛在利潤」這個問題已初步被解決的訊號。</p>
+          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+          <div class="todo">
+            <span class="todo-label">TODO</span>
+            <p>目前只有單一訊號（≥1 次加購轉化）。補上後續打算持續觀察哪些訊號、觀察週期，讓成效驗證不只停在一次性結果。</p>
+          </div>
+          -->
+        </div>
+
+        
+    
+        <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+        <div class="todo">
+          <span class="todo-label">TODO</span>
+          <p>補上後續迭代輪次：每一輪基於哪一層的發現、改了什麼。</p>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- ============================= Parking Lot：狀態設計與 Edge Cases（原 §6，暫放到最後） ============================= -->
+    <section class="section section--core" id="parking-lot" hidden>
       <div class="section-inner">
         <div class="section-eyebrow">
-          <span class="section-num">§7</span>
-          <span class="core-badge">核心章節</span>
+          <span class="tag">Parking Lot</span>
         </div>
         <div class="section-title">
-          <h2>與 AI coding agent 協作</h2>
+          <h2>Parking Lot</h2>
+          <p class="section-desc">還沒決定要不要放進主線的內容，先留在這裡。</p>
+        </div>
+
+        <!-- 原 §7「與 AI coding agent 協作」，上線前暫放此處隱藏 -->
+    <section class="section section--light" id="collab">
+      <div class="section-inner">
+        <div class="section-title">
+          <h3>與 AI coding agent 協作</h3>
           <p class="section-desc">協作流程、實際下規格的方式，以及兩個修正實例。</p>
         </div>
 
-        <h3>7.1 我的協作流程</h3>
+        <h4>我的協作流程</h4>
         <div class="flow">
           <div class="flow-step">
             <div class="flow-step-index">1</div>
@@ -1252,7 +1390,7 @@ blockquote.quote cite {
           </div>
         </div>
 
-        <h3>7.4 我學到的邊界</h3>
+        <h4>我學到的邊界</h4>
 
         <h4>AI coding agent 擅長的</h4>
         <ul>
@@ -1280,143 +1418,6 @@ blockquote.quote cite {
         </blockquote>
       </div>
     </section>
-
-    <!-- ============================= §8 狀態設計與 Edge Cases（核心） ============================= -->
-    <section class="section section--core" id="states">
-      <div class="section-inner">
-        <div class="section-eyebrow">
-          <span class="section-num">§8</span>
-          <span class="core-badge">核心章節</span>
-        </div>
-        <div class="section-title">
-          <h2>狀態設計與 Edge Cases</h2>
-          <p class="section-desc">Empty 與 Error——大部分作品集只有 Happy Path，這節直接處理容易被忽略的狀態。</p>
-        </div>
-
-        <h3>Empty States</h3>
-        <p>每個空狀態都說明「這裡會出現什麼」＋一個能立刻動手的 CTA，不是單純的道歉或留白。</p>
-        <img class="evidence-image" src="empty-states.png" alt="四種空狀態：還沒有任何客戶、今天沒有到府行程、再 2 位客戶就能解鎖商品推薦、還沒有照護日誌，各自附上情境與 CTA">
-
-        <h3>Error States</h3>
-        <p>不責怪使用者、保留已輸入的內容，並提供替代路徑，而不是單純顯示一個失敗訊息。</p>
-        <img class="evidence-image" src="error-states.png" alt="四種錯誤狀態：LINE 授權沒有完成、無法存取相簿、看不出照顧資訊、網路連線中斷，各自附上原因說明與替代操作">
-
-      </div>
-    </section>
-
-    <!-- ============================= §9 驗證成果 ============================= -->
-    <section class="section section--light" id="verify">
-      <div class="section-inner">
-        <div class="section-eyebrow"><span class="section-num">§9</span></div>
-        <div class="section-title">
-          <h2>驗證成果</h2>
-          <p class="section-desc">這是自主專案：第一、二層已有自行驗證的具體結果，第三層目前是單一訊號的質性觀察，尚未有使用者量級的持續數據。</p>
-        </div>
-
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <caption>傳統手動模式 vs Paw Diary 模式（自行操作比較）</caption>
-            <thead>
-              <tr>
-                <th scope="col">項目</th>
-                <th scope="col">傳統手動模式</th>
-                <th scope="col">Paw Diary 模式</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="項目">整理時間</td>
-                <td data-label="傳統手動模式">隨客戶數線性增加</td>
-                <td data-label="Paw Diary 模式">縮短至 1/3 以下</td>
-              </tr>
-              <tr>
-                <td data-label="項目">照護查詢</td>
-                <td data-label="傳統手動模式">來回翻找備忘錄與照片</td>
-                <td data-label="Paw Diary 模式">翻找次數趨近於 0</td>
-              </tr>
-              <tr>
-                <td data-label="項目">服務報告</td>
-                <td data-label="傳統手動模式">數分鐘純手打，易省略</td>
-                <td data-label="Paw Diary 模式">勾選＋生成 &lt; 1 分鐘</td>
-              </tr>
-              <tr>
-                <td data-label="項目">商業價值</td>
-                <td data-label="傳統手動模式">資料無後續利用</td>
-                <td data-label="Paw Diary 模式">辨識相似客群，成功轉化 ≥ 1 次加購</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="verify-layer">
-          <div class="verify-layer-head">
-            <span class="verify-layer-index">1</span>
-            <h3>實作驗證（Design QA）</h3>
-          </div>
-          <p>做出來的東西有沒有符合設計意圖，透過逐項檢查表驗收：</p>
-          <ul class="checklist">
-            <li><span class="mark">✓</span>所有間距是否落在系統的倍數上</li>
-            <li><span class="mark">✓</span>標題階層是否連續，有無跳階</li>
-            <li><span class="mark">✓</span>行高是否隨字級調整，長文行長是否落在合理範圍</li>
-            <li><span class="mark">✓</span>元件在 375px 寬度下是否溢出或塌陷</li>
-            <li><span class="mark">✓</span>連結、按鈕是否有 hover 與 focus 狀態</li>
-            <li><span class="mark">✓</span>對比度是否通過 WCAG AA</li>
-            <li><span class="mark">✓</span>before/after 對照在窄螢幕是否改為上下堆疊</li>
-            <li><span class="mark">✓</span>目錄導航 sticky 後是否遮擋內容</li>
-            <li><span class="mark">✓</span>極長標題與極短段落下版面是否仍成立</li>
-          </ul>
-          <p>發現的實作落差有兩項：SOP 卡刪除動作的誤觸風險、卡片列表看不出可滑動，兩者皆已修正。</p>
-        </div>
-
-        <div class="verify-layer">
-          <div class="verify-layer-head">
-            <span class="verify-layer-index">2</span>
-            <h3>體驗驗證</h3>
-          </div>
-          <p>驗證的是實際操作起來自不自然：實際比較「傳統手動模式」與導入 Paw Diary 後的操作體感，客戶數增加時整理時間不再線性上升，縮短至 1/3 以下；家訪前不需要再回頭翻找備忘錄與照片比對資訊，翻找次數趨近於 0；服務報告從過去容易被省略的數分鐘手打，變成勾選狀態＋生成，1 分鐘內完成。</p>
-          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
-          <div class="todo">
-            <span class="todo-label">TODO</span>
-            <p>補上具體是「流程不順、資訊不清楚、步驟多餘」的哪些觀察觸發了這些改善，讓體驗驗證的因果更完整。</p>
-          </div>
-          -->
-        </div>
-
-        <div class="verify-layer">
-          <div class="verify-layer-head">
-            <span class="verify-layer-index">3</span>
-            <h3>成效驗證</h3>
-          </div>
-          <p>驗證的是 §2 提出的問題有沒有被解決。§2 的斷點之一是：過去的服務紀錄僅被存放，沒有系統性方法把跨客戶的共通模式轉換成商機，等於是留在桌上的錢。導入洞察商機功能後，成功辨識出相似客群（例如同樣不愛喝水的貓咪群），並轉化為至少一次加購推薦——這是「資料沉睡＝留在桌上的錢」這個問題已初步被解決的訊號。</p>
-          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
-          <div class="todo">
-            <span class="todo-label">TODO</span>
-            <p>目前只有單一訊號（≥1 次加購轉化）。補上後續打算持續觀察哪些訊號、觀察週期，讓成效驗證不只停在一次性結果。</p>
-          </div>
-          -->
-        </div>
-
-        <h3>迭代紀錄</h3>
-        <p>目前記錄在案的一輪迭代，基於實作驗證層的發現：SOP 卡刪除動作的誤觸風險、卡片列表看不出可滑動——兩者皆已修正；同一輪也完成了上方「傳統手動模式 vs Paw Diary 模式」的自行操作比較。</p>
-        <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
-        <div class="todo">
-          <span class="todo-label">TODO</span>
-          <p>補上後續迭代輪次：每一輪基於哪一層的發現、改了什麼。</p>
-        </div>
-        -->
-      </div>
-    </section>
-
-    <!-- ============================= Parking Lot：狀態設計與 Edge Cases（原 §6，暫放到最後） ============================= -->
-    <section class="section section--core" id="parking-lot" hidden>
-      <div class="section-inner">
-        <div class="section-eyebrow">
-          <span class="tag">Parking Lot</span>
-        </div>
-        <div class="section-title">
-          <h2>Parking Lot</h2>
-          <p class="section-desc">還沒決定要不要放進主線的內容，先留在這裡。</p>
-        </div>
 
         <div>
           <h3>我決定不做的事</h3>
