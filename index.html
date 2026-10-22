@@ -911,7 +911,7 @@ blockquote.quote cite {
     <a href="#summary">§1 摘要</a>
     <a href="#discovery">§2 問題發現</a>
     <a href="#users">§3 使用者與任務</a>
-    <a href="#onboarding">§4 Onboarding</a>
+    <a href="#solution">§4 Solution</a>
     <a href="#design-system">§5 Design System</a>
     <a href="#ia">§6 IA 與流程</a>
     <a href="#states">§7 狀態設計</a>
@@ -927,7 +927,7 @@ blockquote.quote cite {
       <li><a href="#summary">§1 摘要</a></li>
       <li><a href="#discovery">§2 問題發現</a></li>
       <li><a href="#users">§3 使用者與任務</a></li>
-      <li><a href="#onboarding">§4 Onboarding</a></li>
+      <li><a href="#solution">§4 Solution</a></li>
       <li><a href="#design-system">§5 Design System</a></li>
       <li><a href="#ia">§6 IA 與流程</a></li>
       <li><a href="#states">§7 狀態設計</a></li>
@@ -1003,9 +1003,6 @@ blockquote.quote cite {
           <li>累積下來的服務紀錄僅被存放，沒有系統性方法把「跨客戶的共通模式」轉換成加購或產品推薦的商機，等於是錯失的潛在利潤。</li>
         </ul>
         -->
-
-        <h3>我的假設</h3>
-        <p>如果把客戶資料結構化並集中管理，家訪前就不用再翻找備忘錄或對話紀錄，整理與查詢的時間會明顯減少。這個假設是否成立，見 <a href="#verify">§8 驗證成果</a>。</p>
       </div>
     </section>
 
@@ -1031,21 +1028,77 @@ blockquote.quote cite {
       </div>
     </section>
 
-    <!-- ============================= §4 首次使用 Onboarding 流程 ============================= -->
-    <section class="section section--light" id="onboarding">
+    <!-- ============================= §4 Solution ============================= -->
+    <section class="section section--light" id="solution">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§4</span></div>
         <div class="section-title">
-          <h2>首次使用 Onboarding 流程</h2>
+          <h2>Solution</h2>
         </div>
         <h3>什麼是 AI Petsitter Agent</h3>
-        <p>寵物保母每天面對散落各處的資料：兩個第三方接案平台的對話，加上無結構的照片與訊息。AI Petsitter Agent 把這些輸入整理成三種可直接使用的成果：結構化客戶檔案、現場服務 SOP，以及 AI 推薦分析與報告。</p>
+        <p>AI Petsitter Agent 將散亂的資料輸入整理成三種可直接使用的成果：結構化客戶檔案、現場服務 SOP，以及 AI 推薦分析與報告。</p>
         <img class="evidence-image" src="what-is-agent.webp" alt="AI Petsitter Agent 概念圖：左側為兩個第三方接案平台與無結構照片與對話三種輸入，中間由 Agent 處理，右側輸出結構化客戶檔案、現場服務 SOP、AI 推薦分析與報告">
 
+        <h3>SOP 流程設計</h3>
+        <p>把非結構化的照護知識轉成可一步步執行的流程，而不是一大段文字：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節），完成後用勾選狀態快速生成服務報告。</p>
+
+        <h4>Wireflow：Agent 判斷流程</h4>
+        <img class="evidence-image" src="agent-flow.png" alt="Agent 判斷流程：使用者輸入客戶名稱與文字、截圖或照片後，Agent 迴圈先查詢舊客戶紀錄，再判斷輸入是客戶背景資訊或現場操作細節；背景資訊走萃取檔案卡，缺漏欄位時生成追問草稿，現場操作走生成現場 SOP，兩條路徑最後寫回資料庫，由 AI 寫 2 到 3 句口語總結並呈現畫面">
+
+        <h4>Wireframe：首頁互動 Wireflow（可點擊切換狀態）</h4>
+        
+
+        <div class="wf-tabs">
+          <input type="radio" name="wf-state" id="wf-idle" class="wf-tab-input" checked>
+          <input type="radio" name="wf-state" id="wf-generating" class="wf-tab-input">
+          <input type="radio" name="wf-state" id="wf-result" class="wf-tab-input">
+          <input type="radio" name="wf-state" id="wf-products" class="wf-tab-input">
+          <input type="radio" name="wf-state" id="wf-carelog" class="wf-tab-input">
+
+          <div class="wf-phase-row">
+            <label for="wf-idle" class="wf-tab-label">① 待命</label>
+            <span class="wf-tab-arrow">→</span>
+            <label for="wf-generating" class="wf-tab-label">② 生成中</label>
+            <span class="wf-tab-arrow">→</span>
+            <label for="wf-result" class="wf-tab-label">③ 結果呈現（含 SOP 全貌）</label>
+          </div>
+
+          <div class="wf-tab-panels">
+            <div class="wf-tab-panel" id="wf-panel-idle">
+              <p class="wf-tab-caption">待命狀態：必問問題維持原狀，等待使用者輸入文字或照片。</p>
+              <img class="wf-tab-image" src="wireframe-idle.png" alt="待命狀態：常見問題與客戶卡正常顯示，等待使用者輸入">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-generating">
+              <p class="wf-tab-caption">生成中：Agent 正在判斷輸入性質並生成內容；下方區塊整體降低透明度但內容仍可見，避免使用者以為卡住。</p>
+              <img class="wf-tab-image" src="wireframe-generating.png" alt="生成中狀態：輸入區顯示載入提示，下方常見問題與客戶卡整體降低透明度但仍可見">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-result">
+              <p class="wf-tab-caption">結果呈現：必問問題顯示回覆內容，同畫面下方直接接續客戶完整照顧 SOP，一次看到全貌。</p>
+              <img class="wf-tab-image" src="wireframe-result.png" alt="結果呈現狀態：完整客戶照顧 SOP 插到最上面，常見問題退到後面並附上飼主回覆內容">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-products">
+              <p class="wf-tab-caption">商品推薦：彙整跨客戶的貓咪問題排行，並對應推薦商品，供保母家訪時參考。</p>
+              <img class="wf-tab-image" src="wireframe-products.png" alt="商品推薦畫面：依貓咪問題排行列出對應推薦商品">
+            </div>
+            <div class="wf-tab-panel" id="wf-panel-carelog">
+              <p class="wf-tab-caption">照護日誌：保母勾選當日進食、排泄、心情等重點並補充細節，一鍵產生給飼主的文字報告。</p>
+              <img class="wf-tab-image" src="wireframe-carelog.png" alt="照護日誌畫面：勾選進食、排泄、心情等快速選項，並可一鍵產生今日日誌">
+            </div>
+          </div>
+
+          <div class="wf-nav-row">
+            <label for="wf-idle" class="wf-nav-label">喵管家</label>
+            <label for="wf-products" class="wf-nav-label">商品推薦</label>
+            <label for="wf-carelog" class="wf-nav-label">照護日誌</label>
+          </div>
+        </div>
+
+        <!-- HIDDEN-OLD（原「首次使用 Onboarding 流程」七步驟，已由 SOP 流程設計取代，需要時還原）
         <h3>首次使用的 7 個步驟</h3>
         <p>目標：寵物保母在 5 分鐘內完成第一份照護 SOP（Aha moment）。設定只問必要資訊，其餘延後到實際使用時再補。</p>
         <p>7 個步驟，每一步都寫清楚使用者目標、可能卡住的地方、以及對應的設計對策——下圖為實際設計稿截圖。</p>
         <img class="evidence-image" src="onboarding-steps.png" alt="首次使用 Onboarding 七步驟：歡迎、登入、服務設定、權限說明、建立第一位客戶、SOP 導覽、完成，每步標示用戶目標、可能阻礙與設計對策">
+        -->
       </div>
     </section>
 
@@ -1155,60 +1208,6 @@ blockquote.quote cite {
         <blockquote class="quote">
           <p>檢索過程:這些資料不是原始文字直接存著就能查，而是要先做 embedding（向量化），把每一筆客戶檔案、SOP 卡、問答紀錄都轉成向量，存進向量資料庫（技術規格文件用 Supabase 的 pgvector）。之後每次有新的輸入，系統會把這次輸入也轉成向量，去資料庫裡找「向量距離最近」的過去紀錄。</p>
         </blockquote>
-
-        <h3>SOP 流程設計</h3>
-        <p>把非結構化的照護知識轉成可一步步執行的流程，而不是一大段文字：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節），完成後用勾選狀態快速生成服務報告。</p>
-
-        <h4>Wireflow：Agent 判斷流程</h4>
-        <img class="ba-image" style="max-width:640px;margin-left:auto;margin-right:auto;" src="wireflow-flowchart.png" alt="Agent 判斷流程：使用者輸入後，Agent 判斷輸入性質，分流為「生成追問問題」或「生成 SOP」，最後首頁即時反映結果">
-
-        <h4>Wireframe：首頁互動 Wireflow（可點擊切換狀態）</h4>
-        <p>首頁只有一個畫面，三個區塊（喵管家輸入區／常見問題／客戶卡）不換頁，靠狀態切換排序與強調重點；底部導覽則可切換到另外兩個次要畫面。下面是實際設計稿截圖，標籤都可以點——切換樣式與文字說明沿用原設計稿：</p>
-
-        <div class="wf-tabs">
-          <input type="radio" name="wf-state" id="wf-idle" class="wf-tab-input" checked>
-          <input type="radio" name="wf-state" id="wf-generating" class="wf-tab-input">
-          <input type="radio" name="wf-state" id="wf-result" class="wf-tab-input">
-          <input type="radio" name="wf-state" id="wf-products" class="wf-tab-input">
-          <input type="radio" name="wf-state" id="wf-carelog" class="wf-tab-input">
-
-          <div class="wf-phase-row">
-            <label for="wf-idle" class="wf-tab-label">① 待命</label>
-            <span class="wf-tab-arrow">→</span>
-            <label for="wf-generating" class="wf-tab-label">② 生成中</label>
-            <span class="wf-tab-arrow">→</span>
-            <label for="wf-result" class="wf-tab-label">③ 結果呈現（含 SOP 全貌）</label>
-          </div>
-
-          <div class="wf-tab-panels">
-            <div class="wf-tab-panel" id="wf-panel-idle">
-              <p class="wf-tab-caption">待命狀態：必問問題維持原狀，等待使用者輸入文字或照片。</p>
-              <img class="wf-tab-image" src="wireframe-idle.png" alt="待命狀態：常見問題與客戶卡正常顯示，等待使用者輸入">
-            </div>
-            <div class="wf-tab-panel" id="wf-panel-generating">
-              <p class="wf-tab-caption">生成中：Agent 正在判斷輸入性質並生成內容；下方區塊整體降低透明度但內容仍可見，避免使用者以為卡住。</p>
-              <img class="wf-tab-image" src="wireframe-generating.png" alt="生成中狀態：輸入區顯示載入提示，下方常見問題與客戶卡整體降低透明度但仍可見">
-            </div>
-            <div class="wf-tab-panel" id="wf-panel-result">
-              <p class="wf-tab-caption">結果呈現：必問問題顯示回覆內容，同畫面下方直接接續客戶完整照顧 SOP，一次看到全貌。</p>
-              <img class="wf-tab-image" src="wireframe-result.png" alt="結果呈現狀態：完整客戶照顧 SOP 插到最上面，常見問題退到後面並附上飼主回覆內容">
-            </div>
-            <div class="wf-tab-panel" id="wf-panel-products">
-              <p class="wf-tab-caption">商品推薦：彙整跨客戶的貓咪問題排行，並對應推薦商品，供保母家訪時參考。</p>
-              <img class="wf-tab-image" src="wireframe-products.png" alt="商品推薦畫面：依貓咪問題排行列出對應推薦商品">
-            </div>
-            <div class="wf-tab-panel" id="wf-panel-carelog">
-              <p class="wf-tab-caption">照護日誌：保母勾選當日進食、排泄、心情等重點並補充細節，一鍵產生給飼主的文字報告。</p>
-              <img class="wf-tab-image" src="wireframe-carelog.png" alt="照護日誌畫面：勾選進食、排泄、心情等快速選項，並可一鍵產生今日日誌">
-            </div>
-          </div>
-
-          <div class="wf-nav-row">
-            <label for="wf-idle" class="wf-nav-label">喵管家</label>
-            <label for="wf-products" class="wf-nav-label">商品推薦</label>
-            <label for="wf-carelog" class="wf-nav-label">照護日誌</label>
-          </div>
-        </div>
 
         <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
         <h3>Prompt 設計：語氣、長度、拒答條件、引用來源</h3>
