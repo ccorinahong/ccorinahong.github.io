@@ -10,23 +10,23 @@
    CSS 變數 Design Tokens
    ========================================================================== */
 :root {
-  color-scheme: light dark; /* 讓表單控制項、捲軸等瀏覽器原生元件也隨主題切換 */
+  color-scheme: light; /* 固定淺色：表單控制項、捲軸等瀏覽器原生元件也維持淺色 */
 
   /* ---- 色彩：1 個主色 + 中性灰階，顏色只承擔資訊功能 ---- */
-  --color-bg:            #FFFFFF; /* 頁面底色 */
-  --color-surface:       #F5F6F8; /* 一般區塊的替代底色，用於區隔章節節奏 */
-  --color-surface-strong:#EEF0F4; /* Parking Lot 用的強化底色，比一般 surface 深一階 */
-  --color-border:        #E1E4E9; /* 卡片、表格、分隔線邊框 */
-  --color-border-strong: #C7CCD3; /* 需要更明顯區隔時的邊框（如核心章節外框） */
+  --color-bg:            #F8F4EB; /* 頁面底色：柔和的暖米色，減少純白的刺眼感 */
+  --color-surface:       #F1ECE0; /* 一般區塊的替代底色，用於區隔章節節奏 */
+  --color-surface-strong:#EAE4D6; /* Parking Lot 用的強化底色，比一般 surface 深一階 */
+  --color-border:        #E2DBCC; /* 卡片、表格、分隔線邊框 */
+  --color-border-strong: #CFC6B4; /* 需要更明顯區隔時的邊框（如核心章節外框） */
 
-  --color-text-primary:   #14161A; /* 內文主要文字，標題 */
-  --color-text-secondary: #454B55; /* 次要說明文字 */
-  --color-text-tertiary:  #5F6570; /* meta 資訊、標籤、圖說 */
+  --color-text-primary:   #2A2520; /* 內文主要文字，標題 */
+  --color-text-secondary: #4F483F; /* 次要說明文字 */
+  --color-text-tertiary:  #665E53; /* meta 資訊、標籤、圖說 */
   --color-text-on-primary:#FFFFFF; /* 疊在 --color-primary-fill 上的文字 */
 
   --color-primary:        #2451B8; /* 唯一主色（文字/連結/圖示/邊框用途）：連結、目錄現在頁、強調標籤文字、圖示 */
   --color-primary-fill:   #2451B8; /* 主色的「實心填色」用途：徽章、圓形編號等疊白字的底色──與 --color-primary 分開，因為深色模式下兩者需要不同亮度才能同時維持對比 */
-  --color-primary-surface:#EAF0FC; /* 主色的極淺底色，用於引用區塊 / 強調卡片背景 */
+  --color-primary-surface:#E8EAF0; /* 主色的極淺底色，用於引用區塊 / 強調卡片背景 */
 
   --color-header-fill: #14161A; /* 狀態表表頭的反白填色（深色模式會反向為淺色） */
   --color-header-text: #FFFFFF; /* 狀態表表頭文字色，隨 --color-header-fill 反向 */
@@ -65,34 +65,7 @@
   --layout-width: 1040px;   /* 目錄 + 內容 併排時的總寬 */
 }
 
-/* ==========================================================================
-   深色模式：跟隨系統設定（prefers-color-scheme），不做手動切換開關
-   色彩角色不變，只調整每個 token 的明度／彩度，維持 WCAG AA 對比
-   ========================================================================== */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg:             #121316; /* 頁面底色 */
-    --color-surface:        #1B1D21; /* 一般區塊的替代底色 */
-    --color-surface-strong: #24262B; /* 核心章節與 Parking Lot 的強化底色 */
-    --color-border:         #33363C; /* 卡片、表格、分隔線邊框 */
-    --color-border-strong:  #474B52; /* 需要更明顯區隔時的邊框 */
-
-    --color-text-primary:   #F2F3F5; /* 內文主要文字，標題 */
-    --color-text-secondary: #C3C7CE; /* 次要說明文字 */
-    --color-text-tertiary:  #9CA1AA; /* meta 資訊、標籤、圖說 */
-    --color-text-on-primary:#FFFFFF; /* 疊在 --color-primary-fill 上的文字 */
-
-    --color-primary:        #8AB4FF; /* 文字/連結/圖示用途：提亮以維持與深色底的對比 */
-    --color-primary-fill:   #3B63D6; /* 實心填色用途：保留較深飽和度，確保白字仍達 AA 對比 */
-    --color-primary-surface:#182241; /* 主色的深底色（取代淺色模式的極淺底），用於引用區塊 / 強調卡片背景 */
-
-    --color-header-fill: #E7E9ED; /* 狀態表表頭反白填色：深色模式下反轉為淺色，維持「重量最重」的視覺定位 */
-    --color-header-text: #14161A; /* 狀態表表頭文字色，隨 --color-header-fill 反向為深色 */
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);  /* 深色底下陰影對比較弱，提高不透明度補償 */
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  }
-}
+/* 固定使用淺色模式（不跟隨系統深色設定，也不提供切換開關） */
 
 /* ==========================================================================
    Reset & Base
@@ -171,6 +144,52 @@ button:focus-visible {
   line-height: var(--lh-1);
   color: var(--color-text-tertiary);
   margin: 0;
+}
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--color-primary-surface);
+  border-radius: var(--radius-lg);
+}
+.hero-cta-link {
+  display: inline-block;
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--color-primary-fill);
+  color: var(--color-text-on-primary);
+  font-size: var(--fs-2);
+  line-height: var(--lh-1);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.hero-cta-note {
+  margin: var(--sp-3) 0 0 0;
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  color: var(--color-text-secondary);
+}
+.hero-cta-qr {
+  flex: none;
+  width: 96px;
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  color: var(--color-text-secondary);
+}
+.hero-cta-qr svg { display: block; width: 96px; height: 96px; border-radius: var(--radius-sm); }
+.hero-cta-qr figcaption { margin-top: var(--sp-1); white-space: nowrap; }
+/* 手機上已經是最佳體驗，不需要掃碼；按鈕滿版方便點擊 */
+@media (max-width: 767px) {
+  .hero-cta { display: block; padding: var(--sp-4); }
+  .hero-cta-link { display: block; text-align: center; }
+  .hero-cta-note { text-align: center; }
+  .hero-cta-qr { display: none; }
 }
 .hero-note {
   margin-top: var(--sp-5);
@@ -654,7 +673,7 @@ blockquote.quote cite {
 }
 
 /* ==========================================================================
-   §8 成效對照表（傳統模式 vs AI Petsitter Agent 模式）
+   §7 成效對照表（傳統模式 vs AI Petsitter Agent 模式）
    ========================================================================== */
 .compare-table-wrap { overflow-x: auto; margin: var(--sp-5) 0 var(--sp-6); }
 .compare-table { min-width: 480px; }
@@ -771,7 +790,7 @@ blockquote.quote cite {
 .ba-detail dd { margin: var(--sp-1) 0 0 0; }
 
 /* ==========================================================================
-   Checklist（§8 Design QA）
+   Checklist（§7 Design QA）
    ========================================================================== */
 .checklist { list-style: none; padding: 0; margin: var(--sp-4) 0; }
 .checklist li {
@@ -902,7 +921,16 @@ blockquote.quote cite {
       角色：Product Design、IA、Prompt &amp; RAG 設計、與 AI coding agent 協作實作
       <!-- HIDDEN-TODO（上線前隱藏，補完後還原）：｜時間：<span class="todo-inline">TODO：補充專案起始時間與範圍</span> -->
     </p>
-    
+    <div class="hero-cta">
+      <div>
+        <a class="hero-cta-link" href="https://meow-assistant.onrender.com/" target="_blank" rel="noopener">開啟產品 Demo ↗</a>
+        <p class="hero-cta-note">最佳體驗請用手機開啟</p>
+      </div>
+      <figure class="hero-cta-qr">
+        <svg role="img" aria-label="QR code：掃描開啟產品 Demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path fill="#fff" d="M0 0h33v33h-33z"/><path stroke="#14161a" d="M2 2.5h7m2 0h2m2 0h4m1 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h2m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m3 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m1 0h2m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h2m2 0h1m2 0h2m-21 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h3m-26 1h1m6 0h1m2 0h1m1 0h2m1 0h3m4 0h1m1 0h2m-28 1h3m2 0h4m3 0h1m2 0h3m2 0h1m1 0h2m-24 1h1m1 0h1m1 0h2m8 0h3m1 0h1m2 0h1m1 0h3m-24 1h2m2 0h2m1 0h3m1 0h2m1 0h1m2 0h2m1 0h1m5 0h1m-28 1h1m1 0h2m3 0h2m1 0h6m2 0h2m1 0h3m2 0h2m-29 1h1m2 0h4m1 0h1m1 0h1m2 0h6m2 0h1m1 0h1m1 0h2m-23 1h1m4 0h1m1 0h6m1 0h1m2 0h3m2 0h1m1 0h1m-27 1h2m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m4 0h2m-27 1h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h2m1 0h7m1 0h3m-29 1h3m1 0h1m1 0h1m1 0h1m4 0h5m1 0h1m1 0h2m1 0h2m2 0h1m-29 1h1m2 0h1m3 0h2m2 0h1m2 0h3m2 0h1m1 0h4m-25 1h1m1 0h2m1 0h2m1 0h2m2 0h1m4 0h1m2 0h5m1 0h3m-21 1h1m2 0h1m1 0h1m1 0h6m3 0h2m-26 1h7m2 0h2m1 0h4m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h3m1 0h1m2 0h3m3 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m1 0h1m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h4m3 0h1m1 0h6m-28 1h1m5 0h1m2 0h2m1 0h1m1 0h1m3 0h1m3 0h5m1 0h1m-29 1h7m1 0h6m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1"/></svg>
+        <figcaption>手機掃描開啟</figcaption>
+      </figure>
+    </div>
   </div>
 </header>
 
@@ -914,8 +942,7 @@ blockquote.quote cite {
     <a href="#solution">§4 Solution</a>
     <a href="#design-system">§5 Design System</a>
     <a href="#ia">§6 IA 與流程</a>
-    <a href="#states">§7 狀態設計</a>
-    <a href="#verify">§8 驗證成果</a>
+    <a href="#verify">§7 驗證成果</a>
     <!-- HIDDEN-PARKING-LOT（上線前隱藏）<a href="#parking-lot">Parking Lot</a> -->
   </div>
 </nav>
@@ -930,8 +957,7 @@ blockquote.quote cite {
       <li><a href="#solution">§4 Solution</a></li>
       <li><a href="#design-system">§5 Design System</a></li>
       <li><a href="#ia">§6 IA 與流程</a></li>
-      <li><a href="#states">§7 狀態設計</a></li>
-      <li><a href="#verify">§8 驗證成果</a></li>
+      <li><a href="#verify">§7 驗證成果</a></li>
       <!-- HIDDEN-PARKING-LOT（上線前隱藏）<li><a href="#parking-lot">Parking Lot</a></li> -->
     </ul>
   </aside>
@@ -962,7 +988,7 @@ blockquote.quote cite {
           </article>
           <article class="card summary-card">
             <span class="label">成果</span>
-            <p>整理時間縮短至 1/3 以下、翻找次數趨近於 0，並成功辨識相似客群、轉化 ≥ 1 次加購（見 §8）。</p>
+            <p>整理時間縮短至 1/3 以下、翻找次數趨近於 0，並成功辨識相似客群、轉化 ≥ 1 次加購（見 §7）。</p>
           </article>
           <article class="card summary-card">
             <span class="label">工具</span>
@@ -989,9 +1015,16 @@ blockquote.quote cite {
         <p>有一次服務中，我忽然找不到自己記錄的資訊到底存在備忘錄還是記事本裡，最後是在跟飼主的對話紀錄裡才翻到。那個當下我才真正意識到：客戶資料需要被整理、需要系統化，不能再靠零散的地方硬記。</p>
 
         <h3>三個痛點</h3>
+        <picture>
+          <source media="(max-width: 767px)" srcset="pain-points-mobile.webp">
+          <img class="evidence-image" src="pain-points.webp" alt="三個痛點。痛點 01 資訊破碎，手動整理成噩夢：每次接單需手動追問十幾項固定清單，家訪時必須在備忘錄與照片間來回翻找比對。痛點 02 客戶越多，風險與時間成本越高：手動整理時間與壓力隨客戶數量上升，漏問過敏資訊、漏問緊急聯絡人、沒時間打服務報告。痛點 03 沉睡的資料等於錯失的潛在利潤：資料僅被存放，沒有系統性方法把跨客戶共通模式轉換為商機，錯失加購服務或產品推薦的第二收入來源">
+        </picture>
+
+        <!-- HIDDEN-OLD：舊版三張黃底痛點圖（已由上方合併圖取代）
         <img class="evidence-image" src="pain-01-fragmented.webp" alt="痛點 01 資訊破碎，手動整理成惡夢：每次接單需手動追問十幾項固定清單，家訪時必須在備忘錄與照片間來回翻找比對">
         <img class="evidence-image" src="pain-02-scale.webp" alt="痛點 02 客戶越多，風險與時間成本越高：手動整理時間與壓力隨客戶數量上升，出現漏問過敏資訊、漏問緊急聯絡人、沒時間打服務報告">
         <img class="evidence-image" src="pain-03-dormant-data.webp" alt="痛點 03 沉睡的資料等於錯失的商機：資料僅被存放，沒有系統性方法把跨客戶共通模式轉換為加購服務或產品推薦">
+        -->
 
         <!-- HIDDEN-OLD（原「現有做法的斷點」文字版，已由上方三張痛點圖取代，需要時還原）
         <h3>現有做法的斷點</h3>
@@ -1039,6 +1072,9 @@ blockquote.quote cite {
         <p>AI Petsitter Agent 將散亂的資料輸入整理成三種可直接使用的成果：結構化客戶檔案、現場服務 SOP，以及 AI 推薦分析與報告。</p>
         <img class="evidence-image" src="what-is-agent.webp" alt="AI Petsitter Agent 概念圖：左側為兩個第三方接案平台與無結構照片與對話三種輸入，中間由 Agent 處理，右側輸出結構化客戶檔案、現場服務 SOP、AI 推薦分析與報告">
         <img class="evidence-image" src="solution-automation.webp" alt="Solution：AI 自動化，化繁為簡的魔法。三個步驟：自動萃取，把對話與照片整理成結構化客戶檔案；現場指引，生成可執行的家訪 SOP 卡；秒速回報，勾選狀態後 1 分鐘內生成完整報告">
+
+        <h3>Key Features</h3>
+        <img class="evidence-image" src="feature-screens.webp" alt="三個核心功能畫面：客戶檔案卡，整理貓咪個性、健康狀況、飲食習慣與緊急聯絡人；現場 SOP 卡，依類別排好到府要做的事，照片與動作放在一起；照護日誌，勾選今天的狀況後一鍵生成給飼主的照護報告">
 
         <h3>SOP 流程設計</h3>
         <p>把非結構化的照護知識轉成可一步步執行的流程：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節），完成後用勾選狀態快速生成服務報告。</p>
@@ -1127,10 +1163,6 @@ blockquote.quote cite {
         <p style="font-size:var(--fs-1);color:var(--color-text-tertiary);margin-top:var(--sp-5);">元件與視覺細節</p>
         <img class="evidence-image" src="ds-components.png" alt="元件與視覺細節：圓角與陰影層級、按鈕、Chips 與 Badges、輸入框、可編輯欄位、圖示按鈕、導覽與進度條">
         -->
-
-        <h3 style="margin-top:var(--sp-7);">套用到實際畫面：客戶檔案卡與現場服務 SOP</h3>
-        <p>同一套字級、色彩、間距與元件，落在兩個最核心的畫面上：對話截圖自動建檔後的「客戶檔案卡」，以及依檔案生成、到府現場照著做的「現場服務 SOP」。</p>
-        <img class="evidence-image" src="screens-profile-sop.png" alt="兩張手機畫面：左為客戶檔案卡，顯示基本資料、飲食習慣與特殊需求；右為現場服務 SOP，以步驟式卡片依飲食、飲水分類排列，附照片與操作說明">
       </div>
     </section>
 
@@ -1226,30 +1258,10 @@ blockquote.quote cite {
       </div>
     </section>
 
-    <!-- ============================= §7 狀態設計與 Edge Cases ============================= -->
-    <section class="section section--light" id="states">
-      <div class="section-inner">
-        <div class="section-eyebrow"><span class="section-num">§7</span></div>
-        <div class="section-title">
-          <h2>狀態設計與 Edge Cases</h2>
-          <p class="section-desc">Empty 與 Error——大部分作品集只有 Happy Path，這節直接處理容易被忽略的狀態。</p>
-        </div>
-
-        <h3>Empty States</h3>
-        <p>每個空狀態都說明「這裡會出現什麼」＋一個能立刻動手的 CTA，不是單純的道歉或留白。</p>
-        <img class="evidence-image" src="empty-states.png" alt="四種空狀態：還沒有任何客戶、今天沒有到府行程、再 2 位客戶就能解鎖商品推薦、還沒有照護日誌，各自附上情境與 CTA">
-
-        <h3>Error States</h3>
-        <p>不責怪使用者、保留已輸入的內容，並提供替代路徑，而不是單純顯示一個失敗訊息。</p>
-        <img class="evidence-image" src="error-states.png" alt="四種錯誤狀態：LINE 授權沒有完成、無法存取相簿、看不出照顧資訊、網路連線中斷，各自附上原因說明與替代操作">
-
-      </div>
-    </section>
-
-    <!-- ============================= §8 驗證成果 ============================= -->
+    <!-- ============================= §7 驗證成果 ============================= -->
     <section class="section section--light" id="verify">
       <div class="section-inner">
-        <div class="section-eyebrow"><span class="section-num">§8</span></div>
+        <div class="section-eyebrow"><span class="section-num">§7</span></div>
         <div class="section-title">
           <h2>驗證成果</h2>
           
@@ -1363,6 +1375,25 @@ blockquote.quote cite {
           <h2>Parking Lot</h2>
           <p class="section-desc">還沒決定要不要放進主線的內容，先留在這裡。</p>
         </div>
+
+        <!-- 原 §7「狀態設計與 Edge Cases」，上線前暫放此處隱藏 -->
+    <section class="section section--light" id="states">
+      <div class="section-inner">
+        <div class="section-title">
+          <h3>狀態設計與 Edge Cases</h3>
+          <p class="section-desc">Empty 與 Error——大部分作品集只有 Happy Path，這節直接處理容易被忽略的狀態。</p>
+        </div>
+
+        <h3>Empty States</h3>
+        <p>每個空狀態都說明「這裡會出現什麼」＋一個能立刻動手的 CTA，不是單純的道歉或留白。</p>
+        <img class="evidence-image" src="empty-states.png" alt="四種空狀態：還沒有任何客戶、今天沒有到府行程、再 2 位客戶就能解鎖商品推薦、還沒有照護日誌，各自附上情境與 CTA">
+
+        <h3>Error States</h3>
+        <p>不責怪使用者、保留已輸入的內容，並提供替代路徑，而不是單純顯示一個失敗訊息。</p>
+        <img class="evidence-image" src="error-states.png" alt="四種錯誤狀態：LINE 授權沒有完成、無法存取相簿、看不出照顧資訊、網路連線中斷，各自附上原因說明與替代操作">
+
+      </div>
+    </section>
 
         <!-- 原 §7「與 AI coding agent 協作」，上線前暫放此處隱藏 -->
     <section class="section section--light" id="collab">
