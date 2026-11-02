@@ -1043,9 +1043,6 @@ blockquote.quote cite {
         <h3>SOP 流程設計</h3>
         <p>把非結構化的照護知識轉成可一步步執行的流程：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節），完成後用勾選狀態快速生成服務報告。</p>
 
-        <h4>Agent 判斷流程</h4>
-        <img class="evidence-image" src="agent-flow.png" alt="Agent 判斷流程：使用者輸入客戶名稱與文字、截圖或照片後，Agent 迴圈先查詢舊客戶紀錄，再判斷輸入是客戶背景資訊或現場操作細節；背景資訊走萃取檔案卡，缺漏欄位時生成追問草稿，現場操作走生成現場 SOP，兩條路徑最後寫回資料庫，由 AI 寫 2 到 3 句口語總結並呈現畫面">
-
         <h4>Onboarding Flow</h4>
         <img class="evidence-image" src="wireflow-home.webp" alt="Onboarding Flow：丟給毛管家首頁，接新客人只要兩步；可直接上傳照片或先選場景，拍照前先看要拍什麼，選錯了點一下就改，最後產出總結、追問訊息與現場服務 SOP">
 
@@ -1096,8 +1093,8 @@ blockquote.quote cite {
             <label for="wf-products" class="wf-nav-label">商品推薦</label>
             <label for="wf-carelog" class="wf-nav-label">照護日誌</label>
           </div>
-        -->
         </div>
+        -->
 
         <!-- HIDDEN-OLD（原「首次使用 Onboarding 流程」七步驟，已由 SOP 流程設計取代，需要時還原）
         <h3>首次使用的 7 個步驟</h3>
@@ -1114,10 +1111,10 @@ blockquote.quote cite {
         <div class="section-eyebrow"><span class="section-num">§5</span></div>
         <div class="section-title">
           <h2>Design System</h2>
-          <p class="section-desc">喵管家 Design System v1.0——粗黑描邊、膠囊按鈕、明亮黃畫布與暖白容器；字重對比取代顏色對比，4pt／8pt 間距節奏，語意色只在按鈕與標籤上疊白字。</p>
         </div>
-        <p>下圖為實際設計稿截圖。</p>
+        <img class="evidence-image" src="design-system.webp" alt="Design System 總覽：原始值、語意、元件三層 Token；包含字級與字型系統（Nunito 與 PingFang TC、7 階字級表）、色彩系統與 Design Token 命名對照、4pt 間距與網格系統，以及圓角、陰影、按鈕與標籤等元件細節">
 
+        <!-- HIDDEN-OLD：舊版四張 Design System 分類截圖（ds-typography／ds-color／ds-spacing／ds-components，已由上方總覽長圖取代）
         <p style="font-size:var(--fs-1);color:var(--color-text-tertiary);margin-top:var(--sp-5);">字級與字型系統</p>
         <img class="evidence-image" src="ds-typography.png" alt="字級與字型系統：Nunito 字型、7 階字級表（Display/H1/H2/H3/Body Large/Body Regular/Caption），字重取代顏色對比的使用原則">
 
@@ -1129,6 +1126,7 @@ blockquote.quote cite {
 
         <p style="font-size:var(--fs-1);color:var(--color-text-tertiary);margin-top:var(--sp-5);">元件與視覺細節</p>
         <img class="evidence-image" src="ds-components.png" alt="元件與視覺細節：圓角與陰影層級、按鈕、Chips 與 Badges、輸入框、可編輯欄位、圖示按鈕、導覽與進度條">
+        -->
 
         <h3 style="margin-top:var(--sp-7);">套用到實際畫面：客戶檔案卡與現場服務 SOP</h3>
         <p>同一套字級、色彩、間距與元件，落在兩個最核心的畫面上：對話截圖自動建檔後的「客戶檔案卡」，以及依檔案生成、到府現場照著做的「現場服務 SOP」。</p>
@@ -1175,6 +1173,9 @@ blockquote.quote cite {
             </div>
           </div>
         </div>
+
+        <h3>Agent 判斷流程</h3>
+        <img class="evidence-image" src="agent-flow.png" alt="Agent 判斷流程：使用者輸入客戶名稱與文字、截圖或照片後，Agent 迴圈先查詢舊客戶紀錄，再判斷輸入是客戶背景資訊或現場操作細節；背景資訊走萃取檔案卡，缺漏欄位時生成追問草稿，現場操作走生成現場 SOP，兩條路徑最後寫回資料庫，由 AI 寫 2 到 3 句口語總結並呈現畫面">
 
         <h3>RAG 架構</h3>
         <div class="flow">
