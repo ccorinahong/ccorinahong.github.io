@@ -173,6 +173,16 @@ button:focus-visible {
   line-height: var(--lh-1);
   color: var(--color-text-secondary);
 }
+.hero-cta-note + .hero-cta-note { margin-top: var(--sp-1); }
+.hero-cta-cred {
+  padding: 0 var(--sp-2);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
 .hero-cta-qr {
   flex: none;
   width: 96px;
@@ -924,6 +934,7 @@ blockquote.quote cite {
     <div class="hero-cta">
       <div>
         <a class="hero-cta-link" href="https://meow-assistant.onrender.com/" target="_blank" rel="noopener">開啟產品 Demo ↗</a>
+        <p class="hero-cta-note">Demo 帳號／密碼：<code class="hero-cta-cred">yomix</code></p>
         <p class="hero-cta-note">最佳體驗請用手機開啟</p>
       </div>
       <figure class="hero-cta-qr">
