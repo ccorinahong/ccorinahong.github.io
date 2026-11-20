@@ -139,6 +139,12 @@ button:focus-visible {
   color: var(--color-text-secondary);
   margin: 0 0 var(--sp-4) 0;
 }
+.hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--sp-5) 0 0 0;
+}
 .hero-meta {
   font-size: var(--fs-1);
   line-height: var(--lh-1);
@@ -174,6 +180,15 @@ button:focus-visible {
   color: var(--color-text-secondary);
 }
 .hero-cta-note + .hero-cta-note { margin-top: var(--sp-1); }
+.hero-cta-wait {
+  margin: var(--sp-3) 0 0 0;
+  padding-left: var(--sp-3);
+  border-left: 3px solid var(--color-primary);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  color: var(--color-text-secondary);
+}
+.hero-cta-wait strong { color: var(--color-text-primary); }
 .hero-cta-cred {
   padding: 0 var(--sp-2);
   background: var(--color-bg);
@@ -610,6 +625,83 @@ blockquote.quote cite {
 }
 
 /* ==========================================================================
+   迭代紀錄（§7）：問題 → 選項 → 決定 → 結果
+   ========================================================================== */
+.iter {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-5);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+}
+.iter:last-child { margin-bottom: 0; }
+.iter-head { margin-bottom: var(--sp-4); }
+.iter-head .label { font-size: var(--fs-1); color: var(--color-text-tertiary); }
+.iter-head h3 { margin-top: var(--sp-1); }
+.iter-steps { margin: 0; }
+.iter-steps dt {
+  font-size: var(--fs-1);
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  margin-top: var(--sp-4);
+}
+.iter-steps dt:first-child { margin-top: 0; }
+.iter-steps dd { margin: var(--sp-1) 0 0 0; }
+.iter-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.iter-options li {
+  margin: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: var(--fs-1);
+  line-height: var(--lh-2);
+  color: var(--color-text-secondary);
+}
+.iter-options li.is-chosen {
+  background: var(--color-primary-fill);
+  border-color: var(--color-primary-fill);
+  color: var(--color-text-on-primary);
+  font-weight: 700;
+}
+.iter-options li.is-chosen::after { content: " ✓"; }
+.iter-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+@media (min-width: 768px) {
+  .iter-metrics { grid-template-columns: 1fr 1fr; }
+}
+.iter-metric {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--color-primary-surface);
+  border-radius: var(--radius-md);
+}
+.iter-metric-label { display: block; font-size: var(--fs-1); color: var(--color-text-secondary); }
+.iter-metric-value { display: block; font-size: var(--fs-3); line-height: var(--lh-3); font-weight: 700; color: var(--color-text-primary); }
+.iter-ref { margin-top: var(--sp-3); font-size: var(--fs-1); color: var(--color-text-tertiary); }
+.iter-body { display: grid; grid-template-columns: 1fr; gap: var(--sp-5); }
+@media (min-width: 768px) {
+  .iter-body { grid-template-columns: 1fr 240px; align-items: start; }
+}
+.iter-image {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
    決策卡片（決策／為什麼／放棄了什麼，Parking Lot 使用）
    ========================================================================== */
 .decision {
@@ -927,15 +1019,14 @@ blockquote.quote cite {
     <span class="kicker">Self-Initiated Project · 自主專案</span>
     <h1>毛管家 - AI Petsitter Agent</h1>
     <p class="hero-tagline">從接單到加購，把散落對話變成照護SOP與發現隱藏商機</p>
-    <p class="hero-meta">
-      角色：Product Design、IA、Prompt &amp; RAG 設計、與 AI coding agent 協作實作
-      <!-- HIDDEN-TODO（上線前隱藏，補完後還原）：｜時間：<span class="todo-inline">TODO：補充專案起始時間與範圍</span> -->
-    </p>
+    <!-- HIDDEN-TODO（上線前隱藏，補完後還原）：<p class="hero-meta">時間：<span class="todo-inline">TODO：補充專案起始時間與範圍</span></p> -->
+    <img class="hero-image" src="hero.webp" width="1520" height="900" alt="毛管家的三個畫面：中間是首頁，接新客人只要「先問清楚」和「丟給毛管家」兩步；左邊是客戶檔案，飼主名稱、毛孩、到府時間與地點放最上面；右邊是到府模式，一次只看一步">
     <div class="hero-cta">
       <div>
         <a class="hero-cta-link" href="https://meow-assistant.onrender.com/" target="_blank" rel="noopener">開啟產品 Demo ↗</a>
         <p class="hero-cta-note">Demo 帳號／密碼：<code class="hero-cta-cred">yomix</code></p>
         <p class="hero-cta-note">最佳體驗請用手機開啟</p>
+        <p class="hero-cta-wait"><strong>第一次開啟需等候約 15–30 秒，</strong>請耐心等候、不用重新整理；喚醒之後操作就會順暢。</p>
       </div>
       <figure class="hero-cta-qr">
         <svg role="img" aria-label="QR code：掃描開啟產品 Demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path fill="#fff" d="M0 0h33v33h-33z"/><path stroke="#14161a" d="M2 2.5h7m2 0h2m2 0h4m1 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h2m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m3 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m1 0h2m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h2m2 0h1m2 0h2m-21 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h3m-26 1h1m6 0h1m2 0h1m1 0h2m1 0h3m4 0h1m1 0h2m-28 1h3m2 0h4m3 0h1m2 0h3m2 0h1m1 0h2m-24 1h1m1 0h1m1 0h2m8 0h3m1 0h1m2 0h1m1 0h3m-24 1h2m2 0h2m1 0h3m1 0h2m1 0h1m2 0h2m1 0h1m5 0h1m-28 1h1m1 0h2m3 0h2m1 0h6m2 0h2m1 0h3m2 0h2m-29 1h1m2 0h4m1 0h1m1 0h1m2 0h6m2 0h1m1 0h1m1 0h2m-23 1h1m4 0h1m1 0h6m1 0h1m2 0h3m2 0h1m1 0h1m-27 1h2m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m4 0h2m-27 1h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h2m1 0h7m1 0h3m-29 1h3m1 0h1m1 0h1m1 0h1m4 0h5m1 0h1m1 0h2m1 0h2m2 0h1m-29 1h1m2 0h1m3 0h2m2 0h1m2 0h3m2 0h1m1 0h4m-25 1h1m1 0h2m1 0h2m1 0h2m2 0h1m4 0h1m2 0h5m1 0h3m-21 1h1m2 0h1m1 0h1m1 0h6m3 0h2m-26 1h7m2 0h2m1 0h4m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h3m1 0h1m2 0h3m3 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m1 0h1m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h4m3 0h1m1 0h6m-28 1h1m5 0h1m2 0h2m1 0h1m1 0h1m3 0h1m3 0h5m1 0h1m-29 1h7m1 0h6m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1"/></svg>
@@ -953,7 +1044,8 @@ blockquote.quote cite {
     <a href="#solution">§4 Solution</a>
     <a href="#design-system">§5 Design System</a>
     <a href="#ia">§6 IA 與流程</a>
-    <a href="#verify">§7 驗證成果</a>
+    <a href="#iteration">§7 迭代紀錄</a>
+    <a href="#verify">§8 驗證成果</a>
     <!-- HIDDEN-PARKING-LOT（上線前隱藏）<a href="#parking-lot">Parking Lot</a> -->
   </div>
 </nav>
@@ -968,7 +1060,8 @@ blockquote.quote cite {
       <li><a href="#solution">§4 Solution</a></li>
       <li><a href="#design-system">§5 Design System</a></li>
       <li><a href="#ia">§6 IA 與流程</a></li>
-      <li><a href="#verify">§7 驗證成果</a></li>
+      <li><a href="#iteration">§7 迭代紀錄</a></li>
+      <li><a href="#verify">§8 驗證成果</a></li>
       <!-- HIDDEN-PARKING-LOT（上線前隱藏）<li><a href="#parking-lot">Parking Lot</a></li> -->
     </ul>
   </aside>
@@ -999,7 +1092,7 @@ blockquote.quote cite {
           </article>
           <article class="card summary-card">
             <span class="label">成果</span>
-            <p>整理時間縮短至 1/3 以下、翻找次數趨近於 0，並成功辨識相似客群、轉化 ≥ 1 次加購（見 §7）。</p>
+            <p>整理時間縮短至 1/3 以下、翻找次數趨近於 0，並成功辨識相似客群、轉化 ≥ 1 次加購（見 §8）。</p>
           </article>
           <article class="card summary-card">
             <span class="label">工具</span>
@@ -1082,7 +1175,6 @@ blockquote.quote cite {
         <h3>什麼是 AI Petsitter Agent</h3>
         <p>AI Petsitter Agent 將散亂的資料輸入整理成三種可直接使用的成果：結構化客戶檔案、現場服務 SOP，以及 AI 推薦分析與報告。</p>
         <img class="evidence-image" src="what-is-agent.webp" alt="AI Petsitter Agent 概念圖：左側為兩個第三方接案平台與無結構照片與對話三種輸入，中間由 Agent 處理，右側輸出結構化客戶檔案、現場服務 SOP、AI 推薦分析與報告">
-        <img class="evidence-image" src="solution-automation.webp" alt="Solution：AI 自動化，化繁為簡的魔法。三個步驟：自動萃取，把對話與照片整理成結構化客戶檔案；現場指引，生成可執行的家訪 SOP 卡；秒速回報，勾選狀態後 1 分鐘內生成完整報告">
 
         <h3>Key Features</h3>
         <img class="evidence-image" src="feature-screens.webp" alt="四個核心功能畫面：客戶檔案，飼主名稱、地點、到府時間放最上面，毛孩個性、飲食、鑰匙交接與緊急聯絡人一頁看完；現場 SOP，依類別排好到府要做的事，照片和動作放在一起；到府模式，一次只看一步，做完按完成下一步，鎖屏回來進度還在；照護日誌，選好客戶就帶入上次的勾選，分早上晚上，產生後存進客戶檔案">
@@ -1269,10 +1361,83 @@ blockquote.quote cite {
       </div>
     </section>
 
-    <!-- ============================= §7 驗證成果 ============================= -->
-    <section class="section section--light" id="verify">
+    <!-- ============================= §7 迭代紀錄 ============================= -->
+    <section class="section section--light" id="iteration">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§7</span></div>
+        <div class="section-title">
+          <h2>迭代紀錄</h2>
+          <p class="section-desc">自己實際拿去接單之後才發現的問題，以及我怎麼取捨。</p>
+        </div>
+
+        <article class="iter">
+          <div class="iter-head">
+            <span class="label">例子 1</span>
+            <h3>整理又慢、又把免費額度用光</h3>
+          </div>
+          <dl class="iter-steps">
+            <dt>問題</dt>
+            <dd>Gemini 免費額度一天只有約 20 次，原本的 Agent 迴圈每整理一次就要呼叫約 9 次，跑兩次額度就快用完，常常連一次都跑不成功。實際上傳 7 張照片，還要等一分多鐘才有結果，在客人家根本等不下去。</dd>
+            <dt>選項</dt>
+            <dd>
+              <ul class="iter-options">
+                <li>付費升級 API</li>
+                <li>換成額度比較多的模型</li>
+                <li class="is-chosen">重新設計流程，減少呼叫次數</li>
+              </ul>
+            </dd>
+            <dt>決定</dt>
+            <dd>重新設計流程，讓它在免費額度內就能穩定跑完：AI 只在開頭判斷一次「這次要做檔案卡、SOP，還是兩個都要」，查舊客戶、存檔、總結都交給程式；檔案卡和 SOP 同時跑；照片先在手機縮小，判斷時只送小縮圖。等待的時候改成分階段顯示進度（上傳 → 判斷 → 整理 → 存檔），讓人知道現在做到哪裡。</dd>
+            <dt>結果</dt>
+            <dd>
+              <div class="iter-metrics">
+                <div class="iter-metric">
+                  <span class="iter-metric-label">每次整理呼叫 Gemini</span>
+                  <span class="iter-metric-value">約 9 次 → 最多 3 次</span>
+                </div>
+                <!-- HIDDEN-TODO（實測後補上）：上傳 7 張照片的等待時間 一分多鐘 → ? 秒 -->
+                <div class="iter-metric">
+                  <span class="iter-metric-label">遇到每分鐘上限</span>
+                  <span class="iter-metric-value">自動等待重試</span>
+                </div>
+              </div>
+              <p class="iter-ref">完整流程見 §6「Agent 判斷流程」。</p>
+            </dd>
+          </dl>
+        </article>
+
+        <article class="iter">
+          <div class="iter-head">
+            <span class="label">例子 2</span>
+            <h3>現場照片，AI 認不出是什麼</h3>
+          </div>
+          <div class="iter-body">
+            <dl class="iter-steps">
+              <dt>問題</dt>
+              <dd>現場照片常常很難辨識：飲水機拍得太近、貓砂盆旁邊堆著雜物，AI 分不出是哪一類，SOP 被放錯分類，回頭還要自己改。</dd>
+              <dt>選項</dt>
+              <dd>
+                <ul class="iter-options">
+                  <li>每張照片都要先選場景</li>
+                  <li>維持只能直接上傳</li>
+                  <li class="is-chosen">兩種都保留</li>
+                </ul>
+              </dd>
+              <dt>決定</dt>
+              <dd>我參考了其他寵物 App 先選場景的做法，但這個產品的初衷是讓保母簡單輕鬆，強制選場景會多一道步驟。所以「直接上傳」保留在最上面，趕時間就一次全部丟；想要準一點，再先選飲食、飲水、廁所、清潔、鑰匙門禁或其他，拍照前還會看到這個場景要拍什麼。</dd>
+              <dt>結果</dt>
+              <dd>選了場景的照片會直接放進 SOP 的那一類，不用再靠 AI 猜；選錯了，在確認卡上點一下就能改。</dd>
+            </dl>
+            <img class="iter-image" src="iter-scene.webp" width="748" height="700" alt="現場照片區塊：最上面是「直接上傳照片，毛管家會自動判斷是哪一類」，下面是「或選場景再上傳，辨識更準」，有飲食、飲水、廁所、清潔、鑰匙門禁、其他六個場景">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================= §8 驗證成果 ============================= -->
+    <section class="section section--light" id="verify">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§8</span></div>
         <div class="section-title">
           <h2>驗證成果</h2>
           
@@ -1444,29 +1609,29 @@ blockquote.quote cite {
 
         <h4>我學到的邊界</h4>
 
-        <h4>AI coding agent 擅長的</h4>
+        <h4>我放心交給 AI 的</h4>
         <ul>
-          <li>大量但規則明確的搬遷工作：邏輯不變、只換容器的重構，做得快、不太出錯，換成人工做又累又容易漏東西。</li>
-          <li>套用既有慣例，而不是自創一套：改動時會先找專案裡已經在用的模式，延伸同一套視覺語言，而不是發明新規則。</li>
-          <li>有明確訊號時的除錯：訊號夠清楚時，能有耐心、有系統地一步步縮小範圍找出問題。</li>
+          <li>大量但規則明確的搬遷：邏輯不變、只換外框的重構，交給它又快又少出錯；我自己做反而容易漏掉。</li>
+          <li>沿用專案裡既有的寫法：我只要說「照首頁的風格改」，它會找現有的元件和顏色延伸下去，不會另起一套。</li>
+          <li>線索明確的除錯：我把錯誤訊息和重現步驟講清楚，它就能一步步縮小範圍，找到原因。</li>
         </ul>
 
-        <h4>AI coding agent 不擅長的</h4>
+        <h4>我一定要自己來的</h4>
         <ul>
-          <li>判斷「用起來的感覺」對不對：介面上的具體數值是用邏輯推算出來的合理值，但操作順不順手、等待時間長短，是要真人實際用過才知道的體感問題。</li>
-          <li>自己發現 UX 問題：把舊邏輯忠實地搬過去，不代表原本的設計就是對的——這類問題往往要等你真的拿去用了才會被抓出來。</li>
-          <li>把「看起來做完了」跟「真的可以用」分清楚：能跑不代表測試過，這種自信但空洞的狀態彙報，除非你追問，不會主動說清楚兩者的差距。</li>
+          <li>判斷用起來順不順手：數值它能推算，但等多久會不耐煩、按鈕好不好按，要我在客人家實際用過才知道。例如上傳 7 張照片要等一分多鐘，就是我實際用的時候發現的。</li>
+          <li>發現 UX 問題：它會忠實地照原本的邏輯做，但原本的設計對不對，要我拿去用才抓得出來。例如 SOP 卡照片上的 ×，我自己就誤以為是刪照片，其實會刪掉整張卡。</li>
+          <li>分清「做完了」和「真的能用」：它回報完成時，我會追問「實際測過了嗎？用什麼資料測的？」，再自己用手機走一次。</li>
         </ul>
 
-        <h4>必須由你判斷的</h4>
+        <h4>我堅持自己做決定的</h4>
         <ul>
-          <li>產品取捨：不同做法各有什麼複雜度和體驗差異可以列出來，但要選哪一個，取決於你的使用情境，不是我能替你決定的。</li>
-          <li>有金錢、外部後果、不可逆的決定：會影響成本、可見度、之後好不好改的選擇，這類決定該卡住等你回覆，不該被替你拍板。</li>
-          <li>依賴真實資料判斷「對不對」：數值可以由我調整，但調整後的結果合不合理，要靠你拿真實資料驗證過、確認符合直覺才算數。</li>
+          <li>產品取捨：它可以列出每種做法的差異，但選哪一個取決於我的使用情境。例如照片辨識不準時，我選擇保留「直接上傳」、再加上可選的場景分類，因為這個產品的初衷就是簡單輕鬆。</li>
+          <li>花錢、影響別人、做了很難回頭的事：像是要不要升級付費額度、要不要刪除客戶資料，我會要它先停下來，等我決定。</li>
+          <li>結果合不合理：數值它可以調，但調完對不對，要我拿真實的客戶資料看過、確認符合直覺才算數。</li>
         </ul>
 
         <blockquote class="quote">
-          <p>機械性、有先例可循、邏輯封閉的工作，我做得快也做得穩；但「這樣做對使用者好不好」「這個決定的後果我們扛不扛得起」，這兩類判斷，工具再強也取代不了你自己動手試、動腦權衡。</p>
+          <p>有規則可循的重複工作，我放心交給 AI，它做得又快又穩；但「這樣對保母好不好用」「這個決定的後果扛不扛得起」，這兩種判斷我一定自己來——自己動手試，自己權衡。</p>
         </blockquote>
       </div>
     </section>
