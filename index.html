@@ -625,7 +625,7 @@ blockquote.quote cite {
 }
 
 /* ==========================================================================
-   迭代紀錄（§7）：問題 → 選項 → 決定 → 結果
+   問題解決（§7）：發現 → 原因 → 做法比較 → 決定 → 結果
    ========================================================================== */
 .iter {
   border: 1px solid var(--color-border);
@@ -648,30 +648,34 @@ blockquote.quote cite {
 }
 .iter-steps dt:first-child { margin-top: 0; }
 .iter-steps dd { margin: var(--sp-1) 0 0 0; }
-.iter-options {
+.iter-insight {
+  margin-top: var(--sp-2);
+  padding: var(--sp-4);
+  background: var(--color-primary-surface);
+  border-left: 3px solid var(--color-primary-fill);
+  border-radius: var(--radius-sm);
+}
+.iter-insight p { margin: 0; }
+.iter-insight ul { margin: var(--sp-2) 0 0 0; }
+.iter-insight li + li { margin-top: var(--sp-1); }
+.iter-compare {
   list-style: none;
   padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
+  margin: var(--sp-2) 0 0 0;
+  display: grid;
   gap: var(--sp-2);
 }
-.iter-options li {
+.iter-compare li {
   margin: 0;
-  padding: var(--sp-1) var(--sp-3);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
-  font-size: var(--fs-1);
-  line-height: var(--lh-2);
-  color: var(--color-text-secondary);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
-.iter-options li.is-chosen {
-  background: var(--color-primary-fill);
-  border-color: var(--color-primary-fill);
-  color: var(--color-text-on-primary);
-  font-weight: 700;
-}
-.iter-options li.is-chosen::after { content: " ✓"; }
+.iter-compare li strong { display: block; }
+.iter-compare li span { display: block; font-size: var(--fs-1); color: var(--color-text-secondary); margin-top: var(--sp-1); }
+.iter-compare li.is-chosen { border: 2px solid var(--color-primary-fill); }
+.iter-compare li.is-chosen strong { color: var(--color-primary-fill); }
+.iter-compare li.is-chosen strong::after { content: "  ✓ 選擇"; font-size: var(--fs-1); }
 .iter-metrics {
   display: grid;
   grid-template-columns: 1fr;
@@ -1044,7 +1048,7 @@ blockquote.quote cite {
     <a href="#solution">§4 Solution</a>
     <a href="#design-system">§5 Design System</a>
     <a href="#ia">§6 IA 與流程</a>
-    <a href="#iteration">§7 迭代紀錄</a>
+    <a href="#iteration">§7 問題解決</a>
     <a href="#verify">§8 驗證成果</a>
     <!-- HIDDEN-PARKING-LOT（上線前隱藏）<a href="#parking-lot">Parking Lot</a> -->
   </div>
@@ -1060,7 +1064,7 @@ blockquote.quote cite {
       <li><a href="#solution">§4 Solution</a></li>
       <li><a href="#design-system">§5 Design System</a></li>
       <li><a href="#ia">§6 IA 與流程</a></li>
-      <li><a href="#iteration">§7 迭代紀錄</a></li>
+      <li><a href="#iteration">§7 問題解決</a></li>
       <li><a href="#verify">§8 驗證成果</a></li>
       <!-- HIDDEN-PARKING-LOT（上線前隱藏）<li><a href="#parking-lot">Parking Lot</a></li> -->
     </ul>
@@ -1361,33 +1365,42 @@ blockquote.quote cite {
       </div>
     </section>
 
-    <!-- ============================= §7 迭代紀錄 ============================= -->
+    <!-- ============================= §7 問題解決 ============================= -->
     <section class="section section--light" id="iteration">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§7</span></div>
         <div class="section-title">
-          <h2>迭代紀錄</h2>
-          <p class="section-desc">自己實際拿去接單之後才發現的問題，以及我怎麼取捨。</p>
+          <h2>問題解決</h2>
+          <p class="section-desc">兩個實際接單時遇到的問題：我怎麼找出真正的原因、比較不同做法，最後選了哪一個。</p>
         </div>
 
         <article class="iter">
           <div class="iter-head">
             <span class="label">例子 1</span>
-            <h3>整理又慢、又把免費額度用光</h3>
+            <h3>讓 AI 在免費額度內，5 秒整理完</h3>
           </div>
           <dl class="iter-steps">
-            <dt>問題</dt>
-            <dd>Gemini 免費額度一天只有約 20 次，原本的 Agent 迴圈每整理一次就要呼叫約 9 次，跑兩次額度就快用完，常常連一次都跑不成功。實際上傳 7 張照片，還要等一分多鐘才有結果，在客人家根本等不下去。</dd>
-            <dt>選項</dt>
+            <dt>發現</dt>
+            <dd>在客人家上傳 7 張照片，要等一分多鐘。免費額度一天又只有約 20 次，跑兩次就快用完，常常連一次都跑不成功。</dd>
+            <dt>原因</dt>
+            <dd class="iter-insight">
+              <p>我把整個流程拆開來看，發現「慢」和「燒額度」是同一件事造成的：<strong>AI 被叫去做了不需要它做的事。</strong></p>
+              <ul>
+                <li>每一步都問 AI「下一步做什麼」，一次整理約 9 次</li>
+                <li>照片用原圖上傳</li>
+                <li>檔案卡做完才開始做 SOP</li>
+              </ul>
+            </dd>
+            <dt>做法比較</dt>
             <dd>
-              <ul class="iter-options">
-                <li>付費升級 API</li>
-                <li>換成額度比較多的模型</li>
-                <li class="is-chosen">重新設計流程，減少呼叫次數</li>
+              <ul class="iter-compare">
+                <li><strong>付費升級</strong><span>只解決額度，等待時間一樣長</span></li>
+                <li><strong>換一個額度比較多的模型</strong><span>慢的原因沒變，一樣要等</span></li>
+                <li class="is-chosen"><strong>重新設計流程</strong><span>減少 AI 的工作量，速度和額度一起解決</span></li>
               </ul>
             </dd>
             <dt>決定</dt>
-            <dd>重新設計流程，讓它在免費額度內就能穩定跑完：AI 只在開頭判斷一次「這次要做檔案卡、SOP，還是兩個都要」，查舊客戶、存檔、總結都交給程式；檔案卡和 SOP 同時跑；照片先在手機縮小，判斷時只送小縮圖。等待的時候改成分階段顯示進度（上傳 → 判斷 → 整理 → 存檔），讓人知道現在做到哪裡。</dd>
+            <dd>只有「判斷內容」、「萃取檔案卡」、「生成 SOP」這三件事真的需要 AI。查舊客戶、存檔、總結改由程式來做；檔案卡和 SOP 同時跑；照片先在手機上縮小；等待時分階段顯示進度。</dd>
             <dt>結果</dt>
             <dd>
               <div class="iter-metrics">
@@ -1395,10 +1408,9 @@ blockquote.quote cite {
                   <span class="iter-metric-label">每次整理呼叫 Gemini</span>
                   <span class="iter-metric-value">約 9 次 → 最多 3 次</span>
                 </div>
-                <!-- HIDDEN-TODO（實測後補上）：上傳 7 張照片的等待時間 一分多鐘 → ? 秒 -->
                 <div class="iter-metric">
-                  <span class="iter-metric-label">遇到每分鐘上限</span>
-                  <span class="iter-metric-value">自動等待重試</span>
+                  <span class="iter-metric-label">上傳 7 張照片</span>
+                  <span class="iter-metric-value">一分多鐘 → 約 5 秒</span>
                 </div>
               </div>
               <p class="iter-ref">完整流程見 §6「Agent 判斷流程」。</p>
@@ -1409,24 +1421,28 @@ blockquote.quote cite {
         <article class="iter">
           <div class="iter-head">
             <span class="label">例子 2</span>
-            <h3>現場照片，AI 認不出是什麼</h3>
+            <h3>讓照片分類不用靠 AI 猜</h3>
           </div>
           <div class="iter-body">
             <dl class="iter-steps">
-              <dt>問題</dt>
-              <dd>現場照片常常很難辨識：飲水機拍得太近、貓砂盆旁邊堆著雜物，AI 分不出是哪一類，SOP 被放錯分類，回頭還要自己改。</dd>
-              <dt>選項</dt>
+              <dt>發現</dt>
+              <dd>現場照片常被分錯類，例如飲水機拍得太近、貓砂盆旁邊堆著雜物。SOP 放錯分類，回頭還要自己改。</dd>
+              <dt>原因</dt>
+              <dd class="iter-insight">
+                <p>問題不在 AI 看不懂，而是照片少了情境。保母按快門時就知道這是飲水機，但這件事沒有跟著照片傳給 AI。<strong>與其讓 AI 更會猜，不如讓知道答案的人點一下告訴它。</strong></p>
+              </dd>
+              <dt>做法比較</dt>
               <dd>
-                <ul class="iter-options">
-                  <li>每張照片都要先選場景</li>
-                  <li>維持只能直接上傳</li>
-                  <li class="is-chosen">兩種都保留</li>
+                <ul class="iter-compare">
+                  <li><strong>每張照片都先選場景</strong><span>最準，但每次都多一個步驟，違背「簡單輕鬆」的初衷</span></li>
+                  <li><strong>只能直接上傳</strong><span>最簡單，但分錯了要自己改</span></li>
+                  <li class="is-chosen"><strong>兩種都保留</strong><span>趕時間就直接上傳，想要準就先選場景</span></li>
                 </ul>
               </dd>
               <dt>決定</dt>
-              <dd>我覺得可以讓保母先選場景，照片就能分得更準；但這個產品的初衷是讓保母簡單輕鬆，強制選場景會多一道步驟。所以「直接上傳」保留在最上面，趕時間就一次全部丟；想要準一點，再先選飲食、飲水、廁所、清潔、鑰匙門禁或其他，拍照前還會看到這個場景要拍什麼。</dd>
+              <dd>「直接上傳」放在最上面；下面列出飲食、飲水、廁所、清潔、鑰匙門禁、其他六個場景，拍照前還會提示這個場景要拍什麼。</dd>
               <dt>結果</dt>
-              <dd>選了場景的照片會直接放進 SOP 的那一類，不用再靠 AI 猜；選錯了，在確認卡上點一下就能改。</dd>
+              <dd>選了場景的照片直接放進 SOP 的那一類，不用靠 AI 猜；分錯了，在確認卡上點一下就能改。</dd>
             </dl>
             <img class="iter-image" src="iter-scene.webp" width="748" height="700" alt="現場照片區塊：最上面是「直接上傳照片，毛管家會自動判斷是哪一類」，下面是「或選場景再上傳，辨識更準」，有飲食、飲水、廁所、清潔、鑰匙門禁、其他六個場景">
           </div>
