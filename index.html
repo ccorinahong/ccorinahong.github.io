@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Petsitter Agent 作品集</title>
+<title>毛管家 - AI Petsitter Agent 作品集</title>
 <style>
 
 /* ==========================================================================
@@ -925,7 +925,7 @@ blockquote.quote cite {
 <header class="site-header">
   <div class="hero-inner">
     <span class="kicker">Self-Initiated Project · 自主專案</span>
-    <h1>AI Petsitter Agent</h1>
+    <h1>毛管家 - AI Petsitter Agent</h1>
     <p class="hero-tagline">從接單到加購，把散落對話變成照護SOP與發現隱藏商機</p>
     <p class="hero-meta">
       角色：Product Design、IA、Prompt &amp; RAG 設計、與 AI coding agent 協作實作
@@ -1065,7 +1065,7 @@ blockquote.quote cite {
         <ul>
           <li>把對話與照片萃取成結構化的客戶檔案卡</li>
           <li>依客戶檔案生成可在現場直接執行的家訪 SOP 卡</li>
-          <li>用勾選狀態快速生成完整的服務報告</li>
+          <li>用勾選狀態快速生成完整的照護日誌</li>
           <li>從累積的服務紀錄中發掘可加購的商機並提出建議</li>
         </ul>
 
@@ -1085,13 +1085,13 @@ blockquote.quote cite {
         <img class="evidence-image" src="solution-automation.webp" alt="Solution：AI 自動化，化繁為簡的魔法。三個步驟：自動萃取，把對話與照片整理成結構化客戶檔案；現場指引，生成可執行的家訪 SOP 卡；秒速回報，勾選狀態後 1 分鐘內生成完整報告">
 
         <h3>Key Features</h3>
-        <img class="evidence-image" src="feature-screens.webp" alt="三個核心功能畫面：客戶檔案卡，整理貓咪個性、健康狀況、飲食習慣與緊急聯絡人；現場 SOP 卡，依類別排好到府要做的事，照片與動作放在一起；照護日誌，勾選今天的狀況後一鍵生成給飼主的照護報告">
+        <img class="evidence-image" src="feature-screens.webp" alt="四個核心功能畫面：客戶檔案，飼主名稱、地點、到府時間放最上面，毛孩個性、飲食、鑰匙交接與緊急聯絡人一頁看完；現場 SOP，依類別排好到府要做的事，照片和動作放在一起；到府模式，一次只看一步，做完按完成下一步，鎖屏回來進度還在；照護日誌，選好客戶就帶入上次的勾選，分早上晚上，產生後存進客戶檔案">
 
         <h3>SOP 流程設計</h3>
-        <p>把非結構化的照護知識轉成可一步步執行的流程：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節），完成後用勾選狀態快速生成服務報告。</p>
+        <p>把非結構化的照護知識轉成可一步步執行的流程：對話與照片先被自動萃取成結構化客戶檔案，再依檔案生成可在現場直接執行的家訪 SOP 卡（例如貓砂位置、餵食方式等具體操作細節）。到了現場打開「到府模式」，SOP 變成一次只看一步的清單，做完一步按一下就往下走；全部完成後，再用勾選狀態快速生成照護日誌，存進這位客戶的檔案。</p>
 
         <h4>Onboarding Flow</h4>
-        <img class="evidence-image" src="wireflow-home.webp" alt="Onboarding Flow：丟給毛管家首頁，接新客人只要兩步；可直接上傳照片或先選場景，拍照前先看要拍什麼，選錯了點一下就改，最後產出總結、追問訊息與現場服務 SOP">
+        <img class="evidence-image" src="wireflow-home.webp" alt="Onboarding Flow：丟給毛管家首頁，接新客人只要兩步；可直接上傳照片或先選場景，拍照前先看要拍什麼，選錯了點一下就改；整理完直接打開客戶檔案，平常是閱讀模式、按編輯才能改，儲存列固定在底部">
 
         <!-- HIDDEN-OLD：舊版 Wireframe 五態 CSS tab 切換器（已由上方 Wireflow 長圖取代）
         <h4>Wireframe：首頁互動 Wireflow（可點擊切換狀態）</h4>
@@ -1211,14 +1211,14 @@ blockquote.quote cite {
             <div class="ia-layer-title">介面層</div>
             <div class="ia-items">
               <span class="ia-item">家訪 SOP 卡片</span>
-              <span class="ia-item">服務報告</span>
+              <span class="ia-item">照護日誌</span>
               <span class="ia-item">加購 / 產品推薦建議</span>
             </div>
           </div>
         </div>
 
         <h3>Agent 判斷流程</h3>
-        <img class="evidence-image" src="agent-flow.png" alt="Agent 判斷流程：使用者輸入客戶名稱與文字、截圖或照片後，Agent 迴圈先查詢舊客戶紀錄，再判斷輸入是客戶背景資訊或現場操作細節；背景資訊走萃取檔案卡，缺漏欄位時生成追問草稿，現場操作走生成現場 SOP，兩條路徑最後寫回資料庫，由 AI 寫 2 到 3 句口語總結並呈現畫面">
+        <img class="evidence-image" src="agent-flow.webp" alt="毛管家的判斷流程：保母輸入飼主名稱、現場照片與聊天截圖或文字，手機先縮小照片並做小縮圖；接著同時查舊客戶紀錄（Voyage 向量檢索）與讓 AI 判斷一次（Gemini 第 1 次），判斷為背景資訊就萃取檔案卡（Gemini 第 2 次），現場操作就生成現場 SOP（Gemini 第 3 次），兩者可同時跑；再寫回資料庫並重算向量，由程式用固定句型組出總結，最後直接打開這位客戶的檔案。改版前的 Agent 迴圈每次整理約呼叫 Gemini 9 次，改版後最多 3 次">
 
         <h3>RAG 架構</h3>
         <div class="flow">
@@ -1226,37 +1226,37 @@ blockquote.quote cite {
             <div class="flow-step-index">1</div>
             <div class="flow-step-body">
               <h4>知識來源</h4>
-              <p>客戶檔案卡、服務 SOP 卡、過去問答紀錄</p>
+              <p>每位客戶一筆資料：檔案卡與現場 SOP，存檔時整理成一段文字</p>
             </div>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-step">
             <div class="flow-step-index">2</div>
             <div class="flow-step-body">
-              <h4>檢索</h4>
-              <p>將輸入轉為向量，比對資料庫中距離最近的紀錄</p>
+              <h4>向量化</h4>
+              <p>用 Voyage AI（voyage-3）轉成 1024 維向量，存進 Supabase pgvector</p>
             </div>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-step">
             <div class="flow-step-index">3</div>
             <div class="flow-step-body">
-              <h4>生成</h4>
-              <p>LLM 依檢索到的紀錄生成回答，而非自由發揮</p>
+              <h4>檢索</h4>
+              <p>新輸入轉成查詢向量，依餘弦相似度取回最相近的 5 位客戶</p>
             </div>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-step">
             <div class="flow-step-index">4</div>
             <div class="flow-step-body">
-              <h4>呈現</h4>
-              <p>轉換為 SOP 卡、服務報告或加購建議</p>
+              <h4>應用</h4>
+              <p>判斷是不是舊客戶；相似客戶分群後，交給 Gemini 生成加購建議</p>
             </div>
           </div>
         </div>
 
         <blockquote class="quote">
-          <p>檢索過程:這些資料不是原始文字直接存著就能查，而是要先做 embedding（向量化），把每一筆客戶檔案、SOP 卡、問答紀錄都轉成向量，存進向量資料庫（技術規格文件用 Supabase 的 pgvector）。之後每次有新的輸入，系統會把這次輸入也轉成向量，去資料庫裡找「向量距離最近」的過去紀錄。</p>
+          <p>實作採用 Voyage AI 的 voyage-3 模型做 embedding，向量存在 Supabase 的 pgvector 欄位。每次存檔（新增或更新檔案卡、SOP）時，系統會把這位客戶的檔案卡整理成一段文字（還沒有檔案卡時改用 SOP 文字），重新計算向量後一起寫回資料庫。檢索時把這次輸入轉成查詢向量，透過資料庫函式 match_clients 依餘弦相似度取回最相近的 5 位客戶，用來判斷是不是之前服務過的客戶。洞察商機則是直接比對所有客戶向量之間的相似度，把相似度 ≥ 0.6 的客戶分成同一群，再把整群的資料交給 Gemini 生成加購建議。</p>
         </blockquote>
 
         <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
@@ -1303,7 +1303,7 @@ blockquote.quote cite {
                 <td data-label="AI Petsitter Agent 模式">翻找次數趨近於 0</td>
               </tr>
               <tr>
-                <td data-label="項目">服務報告</td>
+                <td data-label="項目">照護日誌</td>
                 <td data-label="傳統手動模式">數分鐘純手打，易省略</td>
                 <td data-label="AI Petsitter Agent 模式">勾選＋生成 &lt; 1 分鐘</td>
               </tr>
@@ -1342,7 +1342,7 @@ blockquote.quote cite {
             <span class="verify-layer-index">2</span>
             <h3>體驗驗證</h3>
           </div>
-          <p>驗證的是實際操作起來自不自然：實際比較「傳統手動模式」與導入 AI Petsitter Agent 後的操作體感，客戶數增加時整理時間不再線性上升，縮短至 1/3 以下；家訪前不需要再回頭翻找備忘錄與照片比對資訊，翻找次數趨近於 0；服務報告從過去容易被省略的數分鐘手打，變成勾選狀態＋生成，1 分鐘內完成。</p>
+          <p>驗證的是實際操作起來自不自然：實際比較「傳統手動模式」與導入 AI Petsitter Agent 後的操作體感，客戶數增加時整理時間不再線性上升，縮短至 1/3 以下；家訪前不需要再回頭翻找備忘錄與照片比對資訊，翻找次數趨近於 0；照護日誌從過去容易被省略的數分鐘手打，變成勾選狀態＋生成，1 分鐘內完成。</p>
           <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
           <div class="todo">
             <span class="todo-label">TODO</span>
