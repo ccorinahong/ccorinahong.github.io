@@ -444,6 +444,90 @@ blockquote.quote cite {
 /* ==========================================================================
    §6 IA 圖 ── 純 CSS 方塊 + 連線
    ========================================================================== */
+/* 功能地圖：由左往右展開的心智圖（根 → 分頁 → 子頁面 → 功能）；手機改成縮排樹狀 */
+.mm {
+  margin: var(--sp-5) 0 var(--sp-3);
+  font-size: var(--fs-1);
+  line-height: var(--lh-1);
+}
+.mm ul { list-style: none; margin: 0; padding: 0; }
+.mm li { position: relative; }
+.mm-root, .mm-tab, .mm-page { display: inline-block; flex: none; font-weight: 700; }
+.mm-root {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--color-primary-fill);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-md);
+}
+.mm-tab {
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--color-primary-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  min-width: 88px;
+  text-align: center;
+}
+.mm-tab small { display: block; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--color-primary); }
+.mm-page {
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  min-width: 120px;
+  text-align: center;
+}
+.mm-leaf { color: var(--color-text-secondary); }
+
+@media (min-width: 768px) {
+  /* 每個節點和它的子節點橫向排開，子節點縱向置中 */
+  .mm li { display: flex; align-items: center; }
+  .mm li > ul { position: relative; display: flex; flex-direction: column; padding-left: var(--sp-5); }
+  .mm li li { padding: 2px 0; }
+  .mm-tab + ul > li { padding: var(--sp-1) 0; }
+  .mm-root + ul > li { padding: var(--sp-2) 0; }
+  /* 父節點接出的橫線 */
+  .mm li > ul::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 50%;
+    width: 12px;
+    border-top: 1px solid var(--color-border-strong);
+  }
+  /* 主幹到子節點的橫線 */
+  .mm li li::before {
+    content: "";
+    position: absolute;
+    left: -12px; top: 50%;
+    width: 8px;
+    border-top: 1px solid var(--color-border-strong);
+  }
+  /* 縱向主幹：第一個從中間往下、最後一個從上往中間，只有一個子節點時不畫 */
+  .mm li li::after {
+    content: "";
+    position: absolute;
+    left: -12px; top: 0; bottom: 0;
+    border-left: 1px solid var(--color-border-strong);
+  }
+  .mm li li:first-child::after { top: 50%; }
+  .mm li li:last-child::after { bottom: 50%; }
+  .mm li li:only-child::after { display: none; }
+  .mm-leaf { padding-left: var(--sp-1); }
+}
+
+@media (max-width: 767px) {
+  .mm li > ul {
+    margin: var(--sp-2) 0 var(--sp-2) var(--sp-3);
+    padding-left: var(--sp-3);
+    border-left: 1px solid var(--color-border-strong);
+  }
+  .mm li li { padding: var(--sp-1) 0; }
+}
+.fmap-jump { color: var(--color-primary); font-weight: 700; white-space: nowrap; }
+.fmap-note { font-size: var(--fs-1); line-height: var(--lh-1); color: var(--color-text-tertiary); }
+
 .ia-diagram {
   display: flex;
   flex-direction: column;
@@ -1282,6 +1366,19 @@ blockquote.quote cite {
           <p class="section-desc">知識層、任務層、介面層如何串接</p>
         </div>
 
+        <h3>功能地圖</h3>
+        <p>底部導覽依一次服務的時間順序排成三個分頁：接單前用「接新單」、家訪中看「客戶卡」、家訪後寫「照護日誌」。</p>
+        <div class="mm" role="img" aria-label="毛管家功能地圖：底部導覽三個分頁依服務時間排序，接單前的接新單、家訪中的客戶卡、家訪後的照護日誌，各自展開子頁面與功能">
+          <ul>
+            <li><span class="mm-root">毛管家</span><ul>
+              <li><span class="mm-tab"><small>接單前</small>接新單</span><ul><li><span class="mm-page">先問清楚</span><ul><li><span class="mm-leaf">勾選這次要問的問題</span></li><li><span class="mm-leaf">逐題複製，貼給客戶</span></li><li><span class="mm-leaf">新增常問問題</span></li></ul></li><li><span class="mm-page">丟給毛管家</span><ul><li><span class="mm-leaf">飼主名稱：新客戶或已有客戶</span></li><li><span class="mm-leaf">現場照片：直接上傳或先選場景</span></li><li><span class="mm-leaf">客戶訊息：聊天截圖＋文字</span></li><li><span class="mm-leaf">整理完成 <span class="fmap-jump">↗ 客戶檔案</span></span></li></ul></li><li><span class="mm-page">貼上客戶訊息</span><ul><li><span class="mm-leaf">直接送給毛管家</span></li></ul></li></ul></li>
+              <li><span class="mm-tab"><small>家訪中</small>客戶卡</span><ul><li><span class="mm-page">客戶列表</span><ul><li><span class="mm-leaf">搜尋飼主名稱</span></li></ul></li><li><span class="mm-page">客人共同特徵</span><ul><li><span class="mm-leaf">相似客群的共同問題</span></li><li><span class="mm-leaf">對應的推薦商品</span></li></ul></li><li><span class="mm-page">客戶檔案</span><ul><li><span class="mm-leaf">總結與追問訊息</span></li><li><span class="mm-leaf">現場 SOP：編輯、開始到府</span></li><li><span class="mm-leaf">到府模式：一次一步 <span class="fmap-jump">↗ 照護日誌</span></span></li><li><span class="mm-leaf">檔案卡：基本資料、毛孩、服務安排</span></li><li><span class="mm-leaf">日誌：歷次日誌、複製 <span class="fmap-jump">↗ 照護日誌</span></span></li><li><span class="mm-leaf">改飼主名稱</span></li></ul></li></ul></li>
+              <li><span class="mm-tab"><small>家訪後</small>照護日誌</span><ul><li><span class="mm-page">選擇客戶</span><ul><li><span class="mm-leaf">或不指定（不存檔）</span></li></ul></li><li><span class="mm-page">時段</span><ul><li><span class="mm-leaf">早上／晚上，帶入上次勾選</span></li></ul></li><li><span class="mm-page">勾選狀況</span><ul><li><span class="mm-leaf">食慾評分等選項，補充細節</span></li></ul></li><li><span class="mm-page">產生今日日誌</span><ul><li><span class="mm-leaf">複製文字，貼給飼主</span></li><li><span class="mm-leaf">存回客戶檔案 <span class="fmap-jump">↗ 客戶卡</span></span></li></ul></li></ul></li>
+            </ul></li>
+          </ul>
+        </div>
+        <p class="fmap-note">↗ 表示會跳到另一個分頁。三個分頁靠這幾個跳轉串成一次完整的服務：接單整理完直接看到檔案，到府做完直接寫日誌，日誌再存回檔案。</p>
+
         <h3>IA 圖：知識層／任務層／介面層</h3>
         <div class="ia-diagram">
           <div class="ia-layer">
@@ -1498,53 +1595,20 @@ blockquote.quote cite {
         </div>
         -->
 
-        <div class="verify-layer">
-          <div class="verify-layer-head">
-            <span class="verify-layer-index">1</span>
-            <h3>實作驗證（Design QA）</h3>
-          </div>
-          
-          <ul class="checklist">
-            <li><span class="mark">✓</span>所有間距是否落在系統的倍數上</li>
-            <li><span class="mark">✓</span>標題階層是否連續，有無跳階</li>
-            <li><span class="mark">✓</span>行高是否隨字級調整，長文行長是否落在合理範圍</li>
-            <li><span class="mark">✓</span>元件在 375px 寬度下是否溢出或塌陷</li>
-            <li><span class="mark">✓</span>連結、按鈕是否有 hover 與 focus 狀態</li>
-            <li><span class="mark">✓</span>對比度是否通過 WCAG AA</li>
-            <li><span class="mark">✓</span>before/after 對照在窄螢幕是否改為上下堆疊</li>
-            <li><span class="mark">✓</span>目錄導航 sticky 後是否遮擋內容</li>
-            <li><span class="mark">✓</span>極長標題與極短段落下版面是否仍成立</li>
-          </ul>
-          
+        <!-- 原「體驗驗證」「成效驗證」文字已刪除（內容與上方圖片重複），以下為原本藏起來的待補 TODO -->
+        <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+        <div class="todo">
+          <span class="todo-label">TODO</span>
+          <p>補上具體是「流程不順、資訊不清楚、步驟多餘」的哪些觀察觸發了這些改善，讓體驗驗證的因果更完整。</p>
         </div>
+        -->
+        <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
+        <div class="todo">
+          <span class="todo-label">TODO</span>
+          <p>目前只有單一訊號（≥1 次加購轉化）。補上後續打算持續觀察哪些訊號、觀察週期，讓成效驗證不只停在一次性結果。</p>
+        </div>
+        -->
 
-        <div class="verify-layer">
-          <div class="verify-layer-head">
-            <span class="verify-layer-index">2</span>
-            <h3>體驗驗證</h3>
-          </div>
-          <p>驗證的是實際操作起來自不自然：實際比較「傳統手動模式」與導入 AI Petsitter Agent 後的操作體感，客戶數增加時整理時間不再線性上升，縮短至 1/3 以下；家訪前不需要再回頭翻找備忘錄與照片比對資訊，翻找次數趨近於 0；照護日誌從過去容易被省略的數分鐘手打，變成勾選狀態＋生成，1 分鐘內完成。</p>
-          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
-          <div class="todo">
-            <span class="todo-label">TODO</span>
-            <p>補上具體是「流程不順、資訊不清楚、步驟多餘」的哪些觀察觸發了這些改善，讓體驗驗證的因果更完整。</p>
-          </div>
-          -->
-        </div>
-
-        <div class="verify-layer">
-          <div class="verify-layer-head">
-            <span class="verify-layer-index">3</span>
-            <h3>成效驗證</h3>
-          </div>
-          <p>驗證的是 §2 提出的問題有沒有被解決。§2 的斷點之一是：過去的服務紀錄僅被存放，沒有系統性方法把跨客戶的共通模式轉換成商機，等於是錯失的潛在利潤。導入洞察商機功能後，成功辨識出相似客群（例如同樣不愛喝水的貓咪群），並轉化為至少一次加購推薦——這是「資料沉睡＝錯失的潛在利潤」這個問題已初步被解決的訊號。</p>
-          <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
-          <div class="todo">
-            <span class="todo-label">TODO</span>
-            <p>目前只有單一訊號（≥1 次加購轉化）。補上後續打算持續觀察哪些訊號、觀察週期，讓成效驗證不只停在一次性結果。</p>
-          </div>
-          -->
-        </div>
 
         
     
@@ -1566,6 +1630,27 @@ blockquote.quote cite {
         <div class="section-title">
           <h2>Parking Lot</h2>
           <p class="section-desc">還沒決定要不要放進主線的內容，先留在這裡。</p>
+        </div>
+
+        <!-- 原 §8 驗證成果的「實作驗證（Design QA）」，檢查的是作品集網頁本身，先暫放此處隱藏 -->
+        <div class="verify-layer">
+          <div class="verify-layer-head">
+            <span class="verify-layer-index">1</span>
+            <h3>實作驗證（Design QA）</h3>
+          </div>
+          
+          <ul class="checklist">
+            <li><span class="mark">✓</span>所有間距是否落在系統的倍數上</li>
+            <li><span class="mark">✓</span>標題階層是否連續，有無跳階</li>
+            <li><span class="mark">✓</span>行高是否隨字級調整，長文行長是否落在合理範圍</li>
+            <li><span class="mark">✓</span>元件在 375px 寬度下是否溢出或塌陷</li>
+            <li><span class="mark">✓</span>連結、按鈕是否有 hover 與 focus 狀態</li>
+            <li><span class="mark">✓</span>對比度是否通過 WCAG AA</li>
+            <li><span class="mark">✓</span>before/after 對照在窄螢幕是否改為上下堆疊</li>
+            <li><span class="mark">✓</span>目錄導航 sticky 後是否遮擋內容</li>
+            <li><span class="mark">✓</span>極長標題與極短段落下版面是否仍成立</li>
+          </ul>
+          
         </div>
 
         <!-- 原 §7「狀態設計與 Edge Cases」，上線前暫放此處隱藏 -->
