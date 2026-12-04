@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Architecture Overview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #F8F4EB;
+      --color-ink: #2A2520;
+      --color-muted: #665E53;
+      --color-accent: #2451B8;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1000px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-sans); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · E-commerce Loyalty Program</p>
+    <h1>System Architecture Overview</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 556" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="system-architecture-title system-architecture-desc">
+        <title id="system-architecture-title">System Architecture Overview</title>
+        <desc id="system-architecture-desc">The storefront and the back office both connect to one promotion engine: the back office saves the rules, the storefront asks it for prices, and orders flow out to the payment gateway and logistics.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#665E53"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2451B8"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2A2520"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#F8F4EB"/>
+        <rect x="260" y="80" width="484" height="284" rx="8" fill="rgba(42,37,32,0.02)" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <rect x="272" y="84" width="104" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="324.0" y="95" fill="#665E53" font-size="10" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">CORE SERVICES</text>
+        <rect x="156" y="404" width="416" height="140" rx="8" fill="rgba(42,37,32,0.02)" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <rect x="168" y="408" width="72" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="204.0" y="419" fill="#665E53" font-size="10" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">EXTERNAL</text>
+        <path d="M 900,112 V 48 Q 900,40 892,40 H 420 Q 412,40 412,48 V 112" fill="none" stroke="#2451B8" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+        <rect x="743" y="20" width="82" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="784" y="31" fill="#2451B8" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SAVE RULES</text>
+        <line x1="172" y1="154" x2="276" y2="154" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="178" y="134" width="75" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="216" y="145" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GET PRICE</text>
+        <line x1="172" y1="298" x2="276" y2="298" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="193" y="278" width="46" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="216" y="289" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ORDER</text>
+        <line x1="552" y1="154" x2="452" y2="154" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="476" y="134" width="53" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="502" y="145" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POINTS</text>
+        <line x1="552" y1="298" x2="452" y2="298" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="457" y="278" width="90" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="502" y="289" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CYCLE ORDER</text>
+        <line x1="824" y1="298" x2="728" y2="298" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="753" y="278" width="46" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="776" y="289" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PLANS</text>
+        <line x1="300" y1="340" x2="300" y2="436" stroke="#2A2520" stroke-dasharray="5,4" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+        <rect x="308" y="374" width="53" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="334.5" y="385" fill="#2A2520" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHARGE</text>
+        <line x1="428" y1="340" x2="428" y2="436" stroke="#2A2520" stroke-dasharray="5,4" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+        <rect x="436" y="374" width="39" height="14" rx="2" fill="#F8F4EB"/>
+        <text x="455.5" y="385" fill="#2A2520" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SHIP</text>
+        <rect x="24" y="112" width="148" height="228" rx="6" fill="#F8F4EB"/>
+        <rect x="24" y="112" width="148" height="228" rx="6" fill="rgba(102,94,83,0.08)" stroke="#665E53" stroke-width="1"/>
+        <rect x="32" y="120" width="44" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="54.0" y="130" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SHOP</text>
+        <text x="98" y="160" fill="#2A2520" font-size="18" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Storefront</text>
+        <text x="98" y="180" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">shoppers</text>
+        <line x1="40" y1="200" x2="156" y2="200" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="98" y="232" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Product page</text>
+        <text x="98" y="256" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Cart &amp; checkout</text>
+        <text x="98" y="280" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Member center</text>
+        <rect x="824" y="112" width="152" height="228" rx="6" fill="#F8F4EB"/>
+        <rect x="824" y="112" width="152" height="228" rx="6" fill="rgba(102,94,83,0.08)" stroke="#665E53" stroke-width="1"/>
+        <rect x="832" y="120" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="850.0" y="130" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
+        <text x="900" y="160" fill="#2A2520" font-size="18" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Back office</text>
+        <text x="900" y="180" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">marketing &amp; ops</text>
+        <line x1="840" y1="200" x2="960" y2="200" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="900" y="232" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Campaigns</text>
+        <text x="900" y="256" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Products &amp; plans</text>
+        <text x="900" y="280" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Roles &amp; access</text>
+        <text x="900" y="304" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Reports</text>
+        <rect x="276" y="112" width="176" height="84" rx="6" fill="#F8F4EB"/>
+        <rect x="276" y="112" width="176" height="84" rx="6" fill="rgba(36,81,184,0.08)" stroke="#2451B8" stroke-width="1.6"/>
+        <rect x="284" y="120" width="36" height="14" rx="2" fill="none" stroke="#2451B8" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="302.0" y="130" fill="#2451B8" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+        <text x="364" y="156" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Promotion engine</text>
+        <text x="364" y="176" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">rules → final price</text>
+        <rect x="552" y="112" width="176" height="84" rx="6" fill="#F8F4EB"/>
+        <rect x="552" y="112" width="176" height="84" rx="6" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <rect x="560" y="120" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="578.0" y="130" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+        <text x="640" y="156" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Members &amp; points</text>
+        <text x="640" y="176" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">tier, balance</text>
+        <rect x="276" y="256" width="176" height="84" rx="6" fill="#F8F4EB"/>
+        <rect x="276" y="256" width="176" height="84" rx="6" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <rect x="284" y="264" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="302.0" y="274" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+        <text x="364" y="300" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Orders</text>
+        <text x="364" y="320" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">one-time + recurring</text>
+        <rect x="552" y="256" width="176" height="84" rx="6" fill="#F8F4EB"/>
+        <rect x="552" y="256" width="176" height="84" rx="6" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <rect x="560" y="264" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="578.0" y="274" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
+        <text x="640" y="300" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Subscriptions</text>
+        <text x="640" y="320" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">cycle scheduler</text>
+        <rect x="172" y="436" width="176" height="84" rx="6" fill="#F8F4EB"/>
+        <rect x="172" y="436" width="176" height="84" rx="6" fill="rgba(42,37,32,0.03)" stroke="rgba(42,37,32,0.30)" stroke-width="1"/>
+        <rect x="180" y="444" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="198.0" y="454" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+        <text x="260" y="480" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Payment gateway</text>
+        <text x="260" y="500" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">card, installments</text>
+        <rect x="380" y="436" width="176" height="84" rx="6" fill="#F8F4EB"/>
+        <rect x="380" y="436" width="176" height="84" rx="6" fill="rgba(42,37,32,0.03)" stroke="rgba(42,37,32,0.30)" stroke-width="1"/>
+        <rect x="388" y="444" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
+        <text x="406.0" y="454" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+        <text x="468" y="480" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Logistics</text>
+        <text x="468" y="500" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">home, CVS pickup</text>
+        <line x1="616" y1="436" x2="616" y2="520" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="632" y="446" fill="#665E53" font-size="10" font-family="Geist Mono, ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+        <line x1="632" y1="468" x2="660" y2="468" stroke="#2451B8" stroke-width="1.6"/>
+        <text x="668" y="472" fill="#2A2520" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Rules set in the back office</text>
+        <line x1="632" y1="490" x2="660" y2="490" stroke="#665E53" stroke-width="1.6"/>
+        <text x="668" y="494" fill="#2A2520" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Internal call</text>
+        <line x1="632" y1="512" x2="660" y2="512" stroke="#2A2520" stroke-dasharray="5,4" stroke-width="1.6"/>
+        <text x="668" y="516" fill="#2A2520" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">External API call</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
