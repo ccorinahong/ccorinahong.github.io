@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roles &amp; Permissions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #F8F4EB;
+      --color-ink: #2A2520;
+      --color-muted: #665E53;
+      --color-accent: #2451B8;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1000px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-sans); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Permission matrix · Campaign back office</p>
+    <h1>Roles &amp; Permissions</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 492" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="roles-permissions-title roles-permissions-desc">
+        <title id="roles-permissions-title">Roles &amp; Permissions</title>
+        <desc id="roles-permissions-desc">Marketing creates, edits and schedules campaigns; operations managers pause or stop live ones; customer service can issue a coupon to one member within a set limit; admins manage accounts and roles.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#665E53"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2451B8"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2A2520"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#F8F4EB"/>
+        <rect x="24" y="40" width="952" height="56" rx="6" fill="#2A2520"/>
+        <text x="40" y="73" fill="#F8F4EB" font-size="10" font-family="Geist Mono, ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">ACTION</text>
+        <text x="381" y="66" fill="#F8F4EB" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Marketing</text>
+        <text x="381" y="84" fill="rgba(255,255,255,0.75)" font-size="11" font-family="Inter, system-ui, sans-serif" text-anchor="middle">creates campaigns</text>
+        <text x="551" y="66" fill="#F8F4EB" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Ops manager</text>
+        <text x="551" y="84" fill="rgba(255,255,255,0.75)" font-size="11" font-family="Inter, system-ui, sans-serif" text-anchor="middle">runs live campaigns</text>
+        <text x="721" y="66" fill="#F8F4EB" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Customer service</text>
+        <text x="721" y="84" fill="rgba(255,255,255,0.75)" font-size="11" font-family="Inter, system-ui, sans-serif" text-anchor="middle">supports members</text>
+        <text x="891" y="66" fill="#F8F4EB" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Admin</text>
+        <text x="891" y="84" fill="rgba(255,255,255,0.75)" font-size="11" font-family="Inter, system-ui, sans-serif" text-anchor="middle">manages access</text>
+        <rect x="24" y="96" width="952" height="52" fill="rgba(42,37,32,0.02)"/>
+        <line x1="24" y1="148" x2="976" y2="148" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="40" y="127" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="start">Create &amp; edit campaigns</text>
+        <rect x="331" y="108" width="100" height="28" rx="4" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="381" y="127" fill="#2A2520" font-size="13" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Allowed</text>
+        <text x="551" y="127" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="721" y="127" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="891" y="127" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <line x1="24" y1="200" x2="976" y2="200" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="40" y="179" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="start">Schedule campaigns</text>
+        <rect x="331" y="160" width="100" height="28" rx="4" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="381" y="179" fill="#2A2520" font-size="13" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Allowed</text>
+        <text x="551" y="179" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="721" y="179" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="891" y="179" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <rect x="24" y="200" width="952" height="52" fill="rgba(42,37,32,0.02)"/>
+        <line x1="24" y1="252" x2="976" y2="252" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="40" y="231" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="start">Pause or stop a live campaign</text>
+        <text x="381" y="231" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <rect x="501" y="212" width="100" height="28" rx="4" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="551" y="231" fill="#2A2520" font-size="13" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Allowed</text>
+        <text x="721" y="231" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="891" y="231" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <line x1="24" y1="304" x2="976" y2="304" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="40" y="283" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="start">Issue a coupon to one member</text>
+        <text x="381" y="283" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="551" y="283" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <rect x="651" y="258" width="140" height="40" rx="4" fill="rgba(36,81,184,0.08)" stroke="#2451B8" stroke-width="1.6"/>
+        <text x="721" y="276" fill="#2A2520" font-size="13" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Allowed</text>
+        <text x="721" y="291" fill="#2451B8" font-size="11" font-family="Inter, system-ui, sans-serif" text-anchor="middle">within a set limit</text>
+        <text x="891" y="283" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <rect x="24" y="304" width="952" height="52" fill="rgba(42,37,32,0.02)"/>
+        <line x1="24" y1="356" x2="976" y2="356" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="40" y="335" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="start">View campaign reports</text>
+        <rect x="331" y="316" width="100" height="28" rx="4" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="381" y="335" fill="#2A2520" font-size="13" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Allowed</text>
+        <rect x="501" y="316" width="100" height="28" rx="4" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="551" y="335" fill="#2A2520" font-size="13" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Allowed</text>
+        <text x="721" y="335" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="891" y="335" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <line x1="24" y1="408" x2="976" y2="408" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="40" y="387" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="start">Manage accounts &amp; roles</text>
+        <text x="381" y="387" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="551" y="387" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="721" y="387" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <rect x="841" y="368" width="100" height="28" rx="4" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="891" y="387" fill="#2A2520" font-size="13" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Allowed</text>
+        <line x1="24" y1="440" x2="976" y2="440" stroke="rgba(42,37,32,0.10)" stroke-width="0.8"/>
+        <text x="24" y="468" fill="#665E53" font-size="10" font-family="Geist Mono, ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+        <rect x="104" y="455" width="28" height="18" rx="3" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="140" y="468" fill="#2A2520" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Allowed</text>
+        <rect x="224" y="455" width="28" height="18" rx="3" fill="rgba(36,81,184,0.08)" stroke="#2451B8" stroke-width="1.6"/>
+        <text x="260" y="468" fill="#2A2520" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Allowed with a cap, so coupons can’t be handed out without control</text>
+        <text x="760" y="468" fill="rgba(42,37,32,0.35)" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle">—</text>
+        <text x="776" y="468" fill="#2A2520" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Not allowed</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
