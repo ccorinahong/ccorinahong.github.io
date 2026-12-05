@@ -14,7 +14,7 @@
   <div class="hero-inner">
     <span class="kicker">B2B2C · SaaS · E-commerce</span>
     <h1>E-commerce Loyalty Program</h1>
-    <p class="hero-tagline">Rebuilding the platform so marketing can launch new promotions from the back office, without an engineering release.</p>
+    <p class="hero-tagline">Promotion rules were hard-coded: every new campaign took 7 days of engineering, and shoppers couldn’t predict their final price. I redesigned promotions as rules marketing can configure, then rebuilt checkout and subscriptions on top of them.</p>
     <figure class="figure" style="margin-top: var(--sp-5);">
       <img class="evidence-image" src="img/cover.avif" width="1536" height="1024" alt="The redesigned storefront on a phone: a product list with prices, quantity controls and add-to-cart buttons.">
     </figure>
@@ -24,11 +24,11 @@
 <nav class="toc" aria-label="Sections">
   <div class="toc-scroll">
     <a href="#background">§1 Background</a>
-    <a href="#problems">§2 Problems &amp; goals</a>
-    <a href="#architecture">§3 Architecture</a>
-    <a href="#promotion">§4 Promotion engine</a>
-    <a href="#checkout">§5 Checkout</a>
-    <a href="#subscription">§6 Subscription</a>
+    <a href="#problem">§2 Problem</a>
+    <a href="#architecture">§3 Key decision</a>
+    <a href="#promotion">§4 Goal 1: Campaigns</a>
+    <a href="#checkout">§5 Goal 2: Checkout</a>
+    <a href="#subscription">§6 Goal 3: Subscription</a>
     <a href="#results">§7 Results</a>
   </div>
 </nav>
@@ -38,11 +38,11 @@
     <div class="toc-sidebar-title">Contents</div>
     <ul>
       <li><a href="#background">§1 Background</a></li>
-      <li><a href="#problems">§2 Problems &amp; goals</a></li>
-      <li><a href="#architecture">§3 Architecture</a></li>
-      <li><a href="#promotion">§4 Promotion engine</a></li>
-      <li><a href="#checkout">§5 Checkout</a></li>
-      <li><a href="#subscription">§6 Subscription</a></li>
+      <li><a href="#problem">§2 Problem</a></li>
+      <li><a href="#architecture">§3 Key decision</a></li>
+      <li><a href="#promotion">§4 Goal 1: Campaigns</a></li>
+      <li><a href="#checkout">§5 Goal 2: Checkout</a></li>
+      <li><a href="#subscription">§6 Goal 3: Subscription</a></li>
       <li><a href="#results">§7 Results</a></li>
     </ul>
   </aside>
@@ -54,8 +54,7 @@
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§1</span></div>
         <div class="section-title"><h2>Background</h2></div>
-        <p>The e-commerce platform had been running for years, with features added one patch at a time and no systematic design behind them. The cost landed on two groups: shoppers, who faced a long and confusing checkout, and the marketing and operations team, who couldn’t launch a new kind of campaign without engineering work.</p>
-        <p>The product team decided to rebuild the platform from scratch (0 to 1). The scope covered both the storefront and the back-office foundation that marketing and operations work in every day.</p>
+        <p>The e-commerce platform had been running for years, with features added one patch at a time and no systematic design behind them. The product team decided to rebuild it from scratch (0 to 1): the storefront shoppers use, and the back office that marketing and operations work in every day.</p>
         <figure class="figure">
           <a href="img/before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/before-after.png" width="1138" height="968" alt="Before and after: the old storefront home page next to the redesigned one."></a>
           <figcaption>Before and after the rebuild.</figcaption>
@@ -73,28 +72,26 @@
       </div>
     </section>
 
-    <!-- ============================= §2 Problems & goals ============================= -->
-    <section class="section section--light" id="problems">
+    <!-- ============================= §2 Problem ============================= -->
+    <section class="section section--light" id="problem">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§2</span></div>
-        <div class="section-title"><h2>Two users, one system</h2></div>
+        <div class="section-title"><h2>One root cause, felt on both sides</h2></div>
+        <p class="lead-problem">Promotion rules were written into the code. Every other problem traced back to that.</p>
         <div class="card-grid card-grid--2">
           <article class="card">
-            <h3>Shoppers (storefront)</h3>
+            <h3>Marketing waited on engineering</h3>
             <ul>
-              <li>A 10-step checkout with high drop-off</li>
-              <li>Desktop-only, poor on mobile</li>
-              <li>Only one discount type, and the final price was hard to predict</li>
-              <li>One-time purchases only, with no subscriptions or scheduled deliveries</li>
+              <li>Every new campaign type (Buy A Get B, tiered discounts, new-product offers) needed engineering work. Launching one took 7 days.</li>
+              <li>Nobody outside engineering could check which offers stacked.</li>
             </ul>
           </article>
           <article class="card">
-            <h3>Marketing &amp; operations (back office)</h3>
+            <h3>Shoppers couldn’t predict what they’d pay</h3>
             <ul>
-              <li>Every new campaign type (Buy A Get B, tiered discounts, new-product offers) needed engineering work; launching one took 7 days</li>
-              <li>Promotion rules lived in code, so nobody outside engineering could check which offers stacked</li>
-              <li>No way to manage the points lifecycle: earning, redemption and expiry</li>
-              <li>Campaign results were tracked by hand in spreadsheets</li>
+              <li>Only one discount type, and the final price was hard to predict.</li>
+              <li>A 10-step, desktop-only checkout with high drop-off.</li>
+              <li>One-time purchases only, with no way to buy on repeat.</li>
             </ul>
           </article>
         </div>
@@ -103,13 +100,21 @@
           <figcaption>The old site: desktop-only, with a long checkout and one discount type.</figcaption>
         </figure>
 
-        <h3 style="margin-top: var(--sp-7); margin-bottom: var(--sp-3);">Design goals</h3>
-        <ol>
-          <li><strong>Cut checkout friction:</strong> from 10 steps down to 3.</li>
-          <li><strong>Make promotions configurable instead of coded:</strong> marketing sets up new campaigns in the back office, without an engineering release.</li>
-          <li><strong>One architecture for both purchase models:</strong> one-time purchases and subscriptions run side by side.</li>
-          <li><strong>Make every campaign measurable:</strong> each campaign reports its own results <span class="todo-inline">and anomalies trigger alerts</span>.</li>
-        </ol>
+        <h3 style="margin-top: var(--sp-7); margin-bottom: var(--sp-3);">Three goals, one per section</h3>
+        <div class="card-grid card-grid--3">
+          <article class="card goal-card">
+            <h4>Marketing launches campaigns without engineering</h4>
+            <p class="goal-where"><a href="#promotion">§4 Goal 1: Campaigns</a></p>
+          </article>
+          <article class="card goal-card">
+            <h4>Shoppers see the final price and check out in 3 steps</h4>
+            <p class="goal-where"><a href="#checkout">§5 Goal 2: Checkout</a></p>
+          </article>
+          <article class="card goal-card">
+            <h4>Shoppers can buy on repeat</h4>
+            <p class="goal-where"><a href="#subscription">§6 Goal 3: Subscription</a></p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -117,19 +122,22 @@
     <section class="section section--light" id="architecture">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§3</span></div>
-        <div class="section-title"><h2>System architecture</h2></div>
-        <p>Before designing screens, I mapped how the storefront, the back office and the services behind them connect. The key decision was a single promotion engine: the back office writes the rules, and the storefront reads them to show prices.</p>
+        <div class="section-title">
+          <h2>The key decision: one promotion engine</h2>
+          <p class="section-desc">Fix the root cause once, and both sides benefit.</p>
+        </div>
+        <p>If the rules live in one place, marketing can change them without a code release, and the storefront always reads the same rules to calculate prices. So before designing any screens, I mapped how the storefront, the back office and the services behind them connect, with the promotion engine at the center.</p>
         <figure class="figure">
           <a href="img/system-architecture.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/system-architecture.png" width="2000" height="1112" alt="System architecture: the storefront asks one promotion engine for prices and places orders; the back office saves rules to the engine and sets subscription plans; members and points feed the engine; orders go out to the payment gateway and logistics."></a>
           <figcaption>Blue marks the rules path: rules are saved in the back office, not written in code. Click to enlarge.</figcaption>
         </figure>
         <h4>Key data flows</h4>
         <ol>
-          <li><strong>Checkout:</strong> cart → the promotion engine calculates the final price → order created → the payment gateway confirms → logistics receives the shipment</li>
           <li><strong>Campaign setup:</strong> the back office saves the rules → the promotion engine applies them on the storefront from the start date</li>
+          <li><strong>Checkout:</strong> cart → the promotion engine calculates the final price → order created → the payment gateway confirms → logistics receives the shipment</li>
           <li><strong>Subscription:</strong> the scheduler creates each cycle’s order → automatic charge → <span class="todo-inline">retry on failed payment</span> → shipment</li>
         </ol>
-        <p>I documented these flows as <span class="todo-inline">API requirement specs</span> with engineering, so frontend and backend agreed on every field before development started.</p>
+        <p>I documented these flows as <span class="todo-inline">API requirement specs</span> with engineering, so frontend and backend agreed on every field before development started. The next three sections follow the three goals in order.</p>
       </div>
     </section>
 
@@ -138,12 +146,12 @@
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§4</span></div>
         <div class="section-title">
-          <h2>Promotion rule engine &amp; campaign back office</h2>
-          <p class="section-desc">The core decision: treat every promotion as data, not code.</p>
+          <h2>Goal 1: Marketing launches campaigns without engineering</h2>
+          <p class="section-desc">Turning every promotion into a rule marketing can build, combine and launch.</p>
         </div>
-        <blockquote class="quote"><p>Marketing configures a rule in the back office, and the engine applies it on the storefront.</p></blockquote>
+        <p>To take engineering out of the loop, marketing needed to do three things on their own: build a campaign, know how it combines with other offers, and launch it safely.</p>
 
-        <h3 style="margin-top: var(--sp-6);">Rule model</h3>
+        <h3 style="margin-top: var(--sp-6);">1. Build: four blocks for every campaign</h3>
         <p>Every promotion is built from the same four blocks, so a new campaign type becomes a new combination instead of new code.</p>
         <ul>
           <li><strong>Condition:</strong> cart amount, quantity, specific products, member tier, first purchase</li>
@@ -160,20 +168,14 @@
             <li>Stacking isn’t set per campaign. Every campaign follows one shared rule table, which keeps the final price predictable.</li>
           </ol>
         </figure>
-
-        <h3 style="margin-top: var(--sp-7);">Supported promotion types</h3>
-        <div class="card-grid card-grid--2" style="margin-top: var(--sp-3);">
-          <article class="card"><h4>Coupons</h4><p>Cash coupons, product-specific coupons</p></article>
-          <article class="card"><h4>Campaigns</h4><p>Add-on purchase, gift with purchase, Buy A Get B, free shipping</p></article>
-          <article class="card"><h4>Other incentives</h4><p>Points redemption, free shipping vouchers</p></article>
-        </div>
+        <p>Before designing the builder, I checked that every promotion type marketing asked for fits the four blocks: coupons (cash, product-specific), campaigns (add-on purchase, gift with purchase, Buy A Get B, free shipping) and other incentives (points redemption, free shipping vouchers).</p>
         <figure class="figure">
           <a href="img/promotion-ia.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/promotion-ia.jpg" width="604" height="982" alt="Information architecture map of every promotion type and its rules." loading="lazy"></a>
           <figcaption>Every promotion type mapped into one structure before any screen was designed.</figcaption>
         </figure>
 
-        <h3 style="margin-top: var(--sp-7);">Stacking &amp; priority rules</h3>
-        <p>Defined in one rule table that engineering built from and QA tested against.</p>
+        <h3 style="margin-top: var(--sp-7);">2. Combine: one table for stacking</h3>
+        <p>Instead of deciding stacking campaign by campaign, one rule table defines which promotions combine and a fixed calculation order. Engineering built the engine from it and QA tested against it. The same fixed order is what lets shoppers see a predictable final price (§5).</p>
         <figure class="figure">
           <a href="img/wf-stacking-rules.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-stacking-rules.png" alt="Reconstructed wireframe of the stacking rules page: a matrix of which promotions combine, how each is applied, a locked calculation order of coupons, campaigns, points then shipping, and a minimum order amount." loading="lazy"></a>
           <figcaption>Reconstructed wireframe: stacking rules and the fixed calculation order.</figcaption>
@@ -185,19 +187,8 @@
           </ol>
         </figure>
 
-        <h3 style="margin-top: var(--sp-7);">Campaign lifecycle</h3>
-        <figure class="figure">
-          <a href="img/campaign-lifecycle.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/campaign-lifecycle.png" alt="Campaign lifecycle: Draft, then Scheduled, then Live on the start date; Live can be paused and resumed; it ends on the end date or when stopped." loading="lazy"></a>
-          <figcaption>Storefront prices only change while a campaign is Live.</figcaption>
-        </figure>
-
-        <h3 style="margin-top: var(--sp-7);">Roles &amp; permissions</h3>
-        <figure class="figure">
-          <a href="img/roles-permissions.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/roles-permissions.png" alt="Permission matrix: marketing creates, edits and schedules campaigns and views reports; operations managers pause or stop live campaigns and view reports; customer service issues a coupon to one member within a set limit; admins manage accounts and roles." loading="lazy"></a>
-          <figcaption>Customer service can issue coupons, but only within a set limit.</figcaption>
-        </figure>
-
-        <h3 style="margin-top: var(--sp-7);">Guardrails</h3>
+        <h3 style="margin-top: var(--sp-7);">3. Launch safely: checks before and after going live</h3>
+        <p>With engineering no longer reviewing every campaign, the back office has to catch mistakes itself. Before scheduling, the editor warns about overlapping campaigns and lets operators preview a sample cart.</p>
         <figure class="figure">
           <a href="img/wf-guardrails.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-guardrails.png" alt="Reconstructed wireframe of the campaign review screen: a warning that the campaign overlaps with another on the same product and dates, and a sample-cart preview that shows each discount in the fixed order and checks the minimum order amount." loading="lazy"></a>
           <figcaption>Reconstructed wireframe: overlap warning and price preview before scheduling.</figcaption>
@@ -207,6 +198,18 @@
             <li>Every preview is checked against the minimum order amount.</li>
           </ol>
         </figure>
+        <p>After that, every campaign follows the same lifecycle, and each role can only do what its job needs.</p>
+        <figure class="figure">
+          <a href="img/campaign-lifecycle.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/campaign-lifecycle.png" alt="Campaign lifecycle: Draft, then Scheduled, then Live on the start date; Live can be paused and resumed; it ends on the end date or when stopped." loading="lazy"></a>
+          <figcaption>Storefront prices only change while a campaign is Live.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="img/roles-permissions.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/roles-permissions.png" alt="Permission matrix: marketing creates, edits and schedules campaigns and views reports; operations managers pause or stop live campaigns and view reports; customer service issues a coupon to one member within a set limit; admins manage accounts and roles." loading="lazy"></a>
+          <figcaption>Customer service can issue coupons, but only within a set limit.</figcaption>
+        </figure>
+
+        <h3 style="margin-top: var(--sp-7);">On the storefront</h3>
+        <p>How each promotion type appears to shoppers, annotated for engineering:</p>
         <figure class="figure">
           <a href="img/marketing-flows.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/marketing-flows.jpg" width="1126" height="1084" alt="Annotated storefront flows showing how each promotion type appears to shoppers." loading="lazy"></a>
           <figcaption>How each promotion appears on the storefront, annotated for engineering.</figcaption>
@@ -222,16 +225,19 @@
     <section class="section section--light" id="checkout">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§5</span></div>
-        <div class="section-title"><h2>Shopping &amp; checkout flow</h2></div>
-        <h4>Product page</h4>
-        <p>Key decision-making information is prioritized on the product page:</p>
+        <div class="section-title">
+          <h2>Goal 2: Shoppers see the final price and check out in 3 steps</h2>
+          <p class="section-desc">Because the engine always calculates prices the same way, the price can be shown up front.</p>
+        </div>
+        <h4>Product page: decide before the cart</h4>
+        <p>Key decision-making information is shown on the product page, so shoppers don’t discover it during checkout:</p>
         <ul>
           <li>Pricing and discount information</li>
           <li>Delivery options: home delivery, convenience-store pickup</li>
           <li>Payment methods: one-time payment (credit card), installments</li>
         </ul>
-        <h4>Checkout in 3 steps</h4>
-        <p>Reduced the checkout process from 10 steps to 3, simplifying information input and removing redundant actions:</p>
+        <h4>Checkout: from 10 steps to 3</h4>
+        <p>With prices and options settled earlier, checkout only needs three steps, with less to type and no repeated actions:</p>
         <ol>
           <li>Add to cart</li>
           <li>Confirm information</li>
@@ -241,7 +247,7 @@
           <a href="img/shopping-process.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/shopping-process.png" width="1380" height="624" alt="The redesigned checkout in three steps on mobile: cart, confirm information, payment success." loading="lazy"></a>
           <figcaption>Checkout in 3 steps: add to cart, confirm information, payment success.</figcaption>
         </figure>
-        <h4 style="margin-top: var(--sp-6);">Design system as the foundation</h4>
+        <h4 style="margin-top: var(--sp-6);">One design system for both sides</h4>
         <p>A shared design system (color, typography, component states) keeps the storefront and the back office consistent, with room reserved for new promotion and subscription modules.</p>
         <figure class="figure">
           <a href="img/design-guideline.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/design-guideline.png" width="1920" height="985" alt="Design guideline pages: typography scale, components and form states." loading="lazy"></a>
@@ -254,7 +260,10 @@
     <section class="section section--light" id="subscription">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§6</span></div>
-        <div class="section-title"><h2>Subscription as a contract</h2></div>
+        <div class="section-title">
+          <h2>Goal 3: Shoppers can buy on repeat</h2>
+          <p class="section-desc">Subscriptions run through the same order flow as one-time purchases (§3).</p>
+        </div>
         <p>Subscriptions are treated as a long-term relationship rather than a one-time transaction. A “contract” mental model makes the terms easy to understand:</p>
         <ul>
           <li>Delivery frequency</li>
@@ -273,15 +282,22 @@
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§7</span></div>
         <div class="section-title"><h2>Results &amp; learnings</h2></div>
-        <div class="iter-metrics">
-          <div class="iter-metric"><span class="iter-metric-label">Checkout completion</span><span class="iter-metric-value">+25%</span></div>
-          <div class="iter-metric"><span class="iter-metric-label">Subscription conversion</span><span class="iter-metric-value">+20%</span></div>
-          <div class="iter-metric"><span class="iter-metric-label">Bounce rate</span><span class="iter-metric-value">−30%</span></div>
+        <div class="card-grid card-grid--3">
+          <article class="card goal-card">
+            <span class="label">Goal 1 · Marketing</span>
+            <p>Campaign launch time: 7 days → <span class="todo-inline">after</span></p>
+            <p class="goal-where">Plus lower design and development cost for every future campaign</p>
+          </article>
+          <article class="card goal-card">
+            <span class="label">Goal 2 · Checkout</span>
+            <p><strong>+25%</strong> checkout completion<br><strong>−30%</strong> bounce rate</p>
+          </article>
+          <article class="card goal-card">
+            <span class="label">Goal 3 · Subscription</span>
+            <p><strong>+20%</strong> subscription conversion</p>
+            <p class="goal-where">One-time purchases and subscriptions now run in parallel</p>
+          </article>
         </div>
-        <ul style="margin-top: var(--sp-5);">
-          <li>A scalable architecture that runs one-time purchases and subscriptions in parallel</li>
-          <li>Lower design and development cost for future operations and marketing campaigns</li>
-        </ul>
         <figure class="figure">
           <a href="img/app-screens.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/app-screens.png" width="1080" height="1080" alt="Five redesigned mobile app screens." loading="lazy"></a>
           <figcaption>The redesigned mobile experience.</figcaption>

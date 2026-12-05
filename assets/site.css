@@ -1137,3 +1137,9 @@ blockquote.quote cite {
 .case-card img { border-radius: var(--radius-sm); margin-bottom: var(--sp-4); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
 .case-card h3 { color: var(--color-text-primary); }
 .case-card p { color: var(--color-text-secondary); font-size: var(--fs-1); line-height: var(--lh-1); }
+
+/* 三欄卡片：目標對照 */
+@media (min-width: 768px) { .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.goal-card .goal-where { font-size: var(--fs-1); line-height: var(--lh-1); color: var(--color-text-tertiary); margin-top: var(--sp-3); }
+.goal-card .goal-where a { color: var(--color-primary); text-decoration: none; }
+.lead-problem { font-size: var(--fs-3); line-height: var(--lh-3); font-weight: 600; margin: 0 0 var(--sp-5) 0; }
