@@ -152,7 +152,7 @@
         <p>Every promotion is built from the same four blocks, so a new campaign type becomes a new combination instead of new code.</p>
         <ul>
           <li><strong>Condition:</strong> cart amount, quantity, specific products, member tier, first purchase</li>
-          <li><strong>Benefit:</strong> amount off, percentage off, free gift, add-on price, free shipping, points</li>
+          <li><strong>Benefit:</strong> amount off, percentage off, free gift, add-on price, free shipping</li>
           <li><strong>Scope:</strong> all products, a category or specific SKUs, with exclusions</li>
           <li><strong>Limits:</strong> campaign period, uses per order and per member, total quota</li>
         </ul>
@@ -165,7 +165,7 @@
             <li>Stacking isn’t set per campaign. Every campaign follows one shared rule table, which keeps the final price predictable.</li>
           </ol>
         </figure>
-        <p>Before designing the builder, I checked that every promotion type marketing asked for fits the four blocks: coupons (cash, product-specific), campaigns (add-on purchase, gift with purchase, Buy A Get B, free shipping) and other incentives (points redemption, free shipping vouchers).</p>
+        <p>Before designing the builder, I checked that every promotion type marketing asked for fits the four blocks: coupons (cash, product-specific), campaigns (add-on purchase, gift with purchase, Buy A Get B, free shipping) and other incentives (reward coupons, free shipping vouchers).</p>
         <figure class="figure">
           <a href="img/promotion-ia.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/promotion-ia.jpg" width="604" height="982" alt="Information architecture map of every promotion type and its rules." loading="lazy"></a>
           <figcaption>Every promotion type mapped into one structure before any screen was designed.</figcaption>
@@ -174,12 +174,12 @@
         <h3 style="margin-top: var(--sp-7);">2. Combine: one table for stacking</h3>
         <p>Instead of deciding stacking campaign by campaign, one rule table defines which promotions combine and a fixed calculation order. Engineering built the engine from it and QA tested against it. The same fixed order is what lets shoppers see a predictable final price (§5).</p>
         <figure class="figure">
-          <a href="img/wf-stacking-rules.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-stacking-rules.png" alt="Reconstructed wireframe of the stacking rules page: a matrix of which promotions combine, how each is applied, a locked calculation order of coupons, campaigns, points then shipping, and a minimum order amount." loading="lazy"></a>
+          <a href="img/wf-stacking-rules.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-stacking-rules.png" alt="Reconstructed wireframe of the stacking rules page: a matrix of which promotions combine, how each is applied, a locked calculation order of coupons, campaigns, reward coupons, then shipping, and a minimum order amount." loading="lazy"></a>
           <figcaption>Reconstructed wireframe: stacking rules and the fixed calculation order.</figcaption>
           <ol class="figure-notes">
             <li>One table answers “can these two be used together?” for every pair of promotion types.</li>
-            <li>Campaigns apply on their own; coupons and points wait for the shopper.</li>
-            <li>The calculation order is fixed: coupons, then campaigns, then points, then shipping. The same cart always gets the same total.</li>
+            <li>Campaigns apply on their own; coupons and reward coupons wait for the shopper.</li>
+            <li>The calculation order is fixed: coupons, then campaigns, then reward coupons, then shipping. The same cart always gets the same total.</li>
             <li>A minimum order amount stops stacked discounts from pushing a total too low.</li>
           </ol>
         </figure>
@@ -261,17 +261,17 @@
         <p>A subscription asks for more than a purchase: where to ship, how often, whether to use rewards, and how to pay every cycle. All of it fits into three steps:</p>
         <ol>
           <li>Choose the contract products</li>
-          <li>Fill in the details: shipping address, delivery frequency, whether to apply enJoy coupons automatically, and payment</li>
+          <li>Fill in the details: shipping address, delivery frequency, whether to apply reward coupons automatically, and payment</li>
           <li>Confirm the order</li>
         </ol>
         <p>After that, shoppers can pause or cancel at any time.</p>
 
-        <h3 style="margin-top: var(--sp-6);">2. Wallet: rewards as coupons</h3>
-        <p>Each enJoy order earns up to 20% back for the next enJoy order, and that credit expires. Shoppers need to know what they have, and use it without thinking about it.</p>
+        <h3 style="margin-top: var(--sp-6);">2. Wallet: points issued as reward coupons</h3>
+        <p>Each enJoy order earns up to 20% back. It works like loyalty points, but it is issued as reward coupons (called enJoy coupons in the product), and they expire. Shoppers need to know what they have, and use it without thinking about it.</p>
         <ul>
-          <li>Rewards arrive as enJoy coupons in the same coupon wallet as every other coupon, showing what was earned, used and expired.</li>
+          <li>Reward coupons sit in the same coupon wallet as every other coupon, showing what was earned, used and expired.</li>
           <li>On a subscription, one checkbox applies them automatically every cycle.</li>
-          <li>In a one-time checkout, shoppers pick which coupon to use.</li>
+          <li>In a one-time checkout, shoppers can use them too, picking which coupon to apply.</li>
         </ul>
 
         <h3 style="margin-top: var(--sp-6);">3. Payment: charged every cycle</h3>

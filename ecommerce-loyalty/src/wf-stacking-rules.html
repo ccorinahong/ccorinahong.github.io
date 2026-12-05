@@ -64,23 +64,23 @@ table.mx{border-collapse:collapse;width:100%;font-size:12.5px}
 <div class="topbar"><div class="logo"></div><div class="crumb">Promotion settings › <b>Stacking rules</b></div></div>
 <div class="body"><aside class="side"><div class="">Dashboard</div><div class="">Campaigns</div><div class="">Coupons</div><div class="on">Promotion settings</div><div class="">Products &amp; plans</div><div class="">Members</div><div class="">Reports</div><div class="">Accounts &amp; roles</div></aside><div class="main"><div class="col">
 <div class="card"><span class="pin">1</span><h3>Which promotions can be used together <span class="hint">✓ stack · — exclusive</span></h3>
-<table class="mx"><tr><th></th><th>Cash coupon</th><th>Product coupon</th><th>Campaign</th><th>Points</th><th>Free shipping voucher</th></tr>
+<table class="mx"><tr><th></th><th>Cash coupon</th><th>Product coupon</th><th>Campaign</th><th>Reward coupon</th><th>Free shipping voucher</th></tr>
 <tr><td class="h">Cash coupon</td><td class="na">·</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td class="h">Product coupon</td><td class="n">—</td><td class="na">·</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
 <tr><td class="h">Campaign</td><td class="y">✓</td><td class="y">✓</td><td class="na">·</td><td class="y">✓</td><td class="y">✓</td></tr>
-<tr><td class="h">Points</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="na">·</td><td class="y">✓</td></tr>
+<tr><td class="h">Reward coupon</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="na">·</td><td class="y">✓</td></tr>
 <tr><td class="h">Free shipping voucher</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="na">·</td></tr></table>
-<p class="sum muted" style="margin-top:10px">One coupon per order. Everything else can combine.</p></div>
+<p class="sum muted" style="margin-top:10px">One cash or product coupon per order. Everything else can combine.</p></div>
 <div class="card"><span class="pin">2</span><h3>How each promotion is applied</h3>
 <div class="kv"><span>Campaigns, free shipping campaigns</span><span>Automatic</span></div>
 <div class="kv"><span>Coupons, free shipping vouchers</span><span>Shopper selects</span></div>
-<div class="kv"><span>Points</span><span>Shopper enters an amount</span></div></div>
+<div class="kv"><span>Reward coupons</span><span>Shopper selects · automatic on subscriptions</span></div></div>
 </div>
 <div class="aside">
 <div class="card"><span class="pin">3</span><h3>Calculation order <span class="hint">Fixed</span></h3>
-<div class="order"><div class="oi"><span class="num">01</span>Coupons<span class="grip">🔒</span></div><div class="oi"><span class="num">02</span>Campaigns<span class="grip">🔒</span></div><div class="oi"><span class="num">03</span>Points<span class="grip">🔒</span></div><div class="oi"><span class="num">04</span>Shipping<span class="grip">🔒</span></div></div>
+<div class="order"><div class="oi"><span class="num">01</span>Coupons<span class="grip">🔒</span></div><div class="oi"><span class="num">02</span>Campaigns<span class="grip">🔒</span></div><div class="oi"><span class="num">03</span>Reward coupons<span class="grip">🔒</span></div><div class="oi"><span class="num">04</span>Shipping<span class="grip">🔒</span></div></div>
 <p class="lock">The order is locked. Every price on the storefront, in the cart and in reports is calculated the same way.</p></div>
 <div class="card"><span class="pin">4</span><h3>Minimum order amount</h3><div class="row"><span class="lbl">Orders can’t go below</span><div class="in md">NT$ ___</div></div><p class="sum muted">If discounts would push the total lower, the last discount is reduced.</p></div>
 <div class="btns"><span class="muted" style="font-size:12px;align-self:center">Only admins can edit</span><span class="btn pri">Save changes</span></div>
 </div></div></div></div>
-<div class="notes"><div class="note"><span class="pin">1</span><div>One table answers “can these two be used together?” for every pair. Engineering built the engine from it and QA wrote test cases from it.</div></div><div class="note"><span class="pin">2</span><div>Campaigns apply on their own, while coupons and points wait for the shopper. Separating the two is what lets the cart show a predictable price.</div></div><div class="note"><span class="pin">3</span><div>The calculation order is fixed: coupons, then campaigns, then points, then shipping. A fixed order means the same cart always gets the same total.</div></div><div class="note"><span class="pin">4</span><div>A minimum order amount stops stacked discounts from pushing a total too low. The amount is set once, here, for every campaign.</div></div></div></div></body></html>
+<div class="notes"><div class="note"><span class="pin">1</span><div>One table answers “can these two be used together?” for every pair. Engineering built the engine from it and QA wrote test cases from it.</div></div><div class="note"><span class="pin">2</span><div>Campaigns apply on their own, while coupons and reward coupons wait for the shopper. Separating the two is what lets the cart show a predictable price.</div></div><div class="note"><span class="pin">3</span><div>The calculation order is fixed: coupons, then campaigns, then reward coupons, then shipping. A fixed order means the same cart always gets the same total.</div></div><div class="note"><span class="pin">4</span><div>A minimum order amount stops stacked discounts from pushing a total too low. The amount is set once, here, for every campaign.</div></div></div></div></body></html>
