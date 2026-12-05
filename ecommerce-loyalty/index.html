@@ -256,13 +256,33 @@
         <div class="section-eyebrow"><span class="section-num">§6</span></div>
         <div class="section-title">
           <h2>Goal 3: Shoppers can buy on repeat</h2>
-          <p class="section-desc">A separate flow, with its own orders and its own rewards.</p>
+          <p class="section-desc">A contract with its own orders, rewards and payments.</p>
         </div>
-        <h4>Why subscriptions are a separate flow</h4>
-        <p>A subscription is a contract, not a one-time purchase. Shoppers choose a delivery frequency and the products in each cycle, and they can pause or cancel at any time. It also runs on different rules: its own promotions outside the promotion engine, and a NT$2,000 minimum to ship in Taiwan, while a one-time order ships at any amount with a shipping fee.</p>
-        <p>So enJoy is its own flow, with its own orders in the back office, and the one-time checkout stays at 3 steps. Shoppers join from the subscription page on the home page or with “Join enJoy” on any product page, and set up the contract in 3 steps.</p>
-        <h4>Rewards that work like a wallet</h4>
-        <p>Every enJoy order earns reward credit, up to 20% of the order, which is spent on the next enJoy order. The rules for earning, spending and expiry were fixed in code. I designed how shoppers see and use the credit: the balance on their enJoy orders, a details page of credit earned and spent, and applying it to the next order.</p>
+        <p>A subscription (enJoy) is a contract, not a one-time purchase, and it runs on different rules: its own promotions, and a NT$2,000 minimum to ship in Taiwan, where a one-time order ships at any amount with a shipping fee. So I designed it as its own flow with its own orders in the back office, which kept the one-time checkout at 3 steps. Shoppers start from the subscription page on the home page, or with “Join enJoy” on any product page.</p>
+
+        <h3 style="margin-top: var(--sp-6);">1. Contract: set up in 3 steps</h3>
+        <p>A subscription asks for more than a purchase: where to ship, how often, whether to use rewards, and how to pay every cycle. All of it fits into three steps:</p>
+        <ol>
+          <li>Choose the contract products</li>
+          <li>Fill in the details: shipping address, delivery frequency, whether to apply enJoy coupons automatically, and payment</li>
+          <li>Confirm the order</li>
+        </ol>
+        <p>After that, shoppers can pause or cancel at any time.</p>
+
+        <h3 style="margin-top: var(--sp-6);">2. Wallet: rewards as coupons</h3>
+        <p>Each enJoy order earns up to 20% back for the next enJoy order, and that credit expires. Shoppers need to know what they have, and use it without thinking about it.</p>
+        <ul>
+          <li>Rewards arrive as enJoy coupons in the same coupon wallet as every other coupon, showing what was earned, used and expired.</li>
+          <li>On a subscription, one checkbox applies them automatically every cycle.</li>
+          <li>In a one-time checkout, shoppers pick which coupon to use.</li>
+        </ul>
+
+        <h3 style="margin-top: var(--sp-6);">3. Payment: charged every cycle</h3>
+        <p>A subscription is charged every cycle, so asking for card details each time would break it.</p>
+        <ul>
+          <li>Shoppers save their card once (“Remember this card for faster checkout next time”).</li>
+          <li>Each cycle is then charged to the saved card automatically.</li>
+        </ul>
         <figure class="figure">
           <a href="img/subscription-flow.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/subscription-flow.jpg" width="2704" height="1808" alt="Mobile screens of the subscription flow." loading="lazy"></a>
           <figcaption>The subscription flow on mobile.</figcaption>
