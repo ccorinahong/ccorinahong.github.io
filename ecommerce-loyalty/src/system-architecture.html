@@ -31,7 +31,7 @@
     <div class="diagram-container">
       <svg viewBox="0 0 1000 556" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="system-architecture-title system-architecture-desc">
         <title id="system-architecture-title">System Architecture Overview</title>
-        <desc id="system-architecture-desc">The storefront and the back office both connect to one promotion engine: the back office saves the rules, the storefront asks it for prices, and orders flow out to the payment gateway and logistics.</desc>
+        <desc id="system-architecture-desc">The storefront and the back office both connect to one promotion engine: the back office saves the rules, the storefront asks it for prices, and orders go out to the payment gateway and logistics. Subscriptions run as a separate flow with their own orders and rewards.</desc>
         <defs>
           <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#665E53"/></marker>
           <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2451B8"/></marker>
@@ -57,9 +57,6 @@
         <line x1="552" y1="154" x2="452" y2="154" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
         <rect x="476" y="134" width="53" height="14" rx="2" fill="#F8F4EB"/>
         <text x="502" y="145" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">POINTS</text>
-        <line x1="552" y1="298" x2="452" y2="298" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
-        <rect x="457" y="278" width="90" height="14" rx="2" fill="#F8F4EB"/>
-        <text x="502" y="289" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CYCLE ORDER</text>
         <line x1="824" y1="298" x2="728" y2="298" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
         <rect x="753" y="278" width="46" height="14" rx="2" fill="#F8F4EB"/>
         <text x="776" y="289" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PLANS</text>
@@ -107,13 +104,13 @@
         <rect x="284" y="264" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
         <text x="302.0" y="274" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
         <text x="364" y="300" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Orders</text>
-        <text x="364" y="320" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">one-time + recurring</text>
+        <text x="364" y="320" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">one-time purchases</text>
         <rect x="552" y="256" width="176" height="84" rx="6" fill="#F8F4EB"/>
         <rect x="552" y="256" width="176" height="84" rx="6" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
         <rect x="560" y="264" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
         <text x="578.0" y="274" fill="#665E53" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SVC</text>
         <text x="640" y="300" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Subscriptions</text>
-        <text x="640" y="320" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">cycle scheduler</text>
+        <text x="640" y="320" fill="#665E53" font-size="12" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">own orders &amp; rewards</text>
         <rect x="172" y="436" width="176" height="84" rx="6" fill="#F8F4EB"/>
         <rect x="172" y="436" width="176" height="84" rx="6" fill="rgba(42,37,32,0.03)" stroke="rgba(42,37,32,0.30)" stroke-width="1"/>
         <rect x="180" y="444" width="36" height="14" rx="2" fill="none" stroke="#665E53" stroke-opacity="0.5" stroke-width="0.8"/>
