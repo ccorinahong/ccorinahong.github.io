@@ -128,14 +128,14 @@
         </div>
         <p>If the rules live in one place, marketing can change them without a code release, and the storefront always reads the same rules to calculate prices. So before designing any screens, I mapped how the storefront, the back office and the services behind them connect, with the promotion engine at the center.</p>
         <figure class="figure">
-          <a href="img/system-architecture.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/system-architecture.png" width="2000" height="1112" alt="System architecture: the storefront asks one promotion engine for prices and places orders; the back office saves rules to the engine and sets subscription plans; members and points feed the engine; orders go out to the payment gateway and logistics."></a>
+          <a href="img/system-architecture.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/system-architecture.png" width="2000" height="1112" alt="System architecture: the storefront asks one promotion engine for prices and places orders; the back office saves rules to the engine and sets subscription plans; members and points feed the engine; orders go out to the payment gateway and logistics. Subscriptions sit apart with their own orders and rewards."></a>
           <figcaption>Blue marks the rules path: rules are saved in the back office, not written in code. Click to enlarge.</figcaption>
         </figure>
         <h4>Key data flows</h4>
         <ol>
           <li><strong>Campaign setup:</strong> the back office saves the rules → the promotion engine applies them on the storefront from the start date</li>
           <li><strong>Checkout:</strong> cart → the promotion engine calculates the final price → order created → the payment gateway confirms → logistics receives the shipment</li>
-          <li><strong>Subscription:</strong> the scheduler creates each cycle’s order → automatic charge → <span class="todo-inline">retry on failed payment</span> → shipment</li>
+          <li><strong>Subscription:</strong> a separate flow with its own orders and its own rewards, outside the promotion engine (§6)</li>
         </ol>
         <p>I documented these flows as <span class="todo-inline">API requirement specs</span> with engineering, so frontend and backend agreed on every field before development started. The next three sections follow the three goals in order.</p>
       </div>
@@ -246,12 +246,6 @@
         <figure class="figure">
           <a href="img/shopping-process.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/shopping-process.png" width="1380" height="624" alt="The redesigned checkout in three steps on mobile: cart, confirm information, payment success." loading="lazy"></a>
           <figcaption>Checkout in 3 steps: add to cart, confirm information, payment success.</figcaption>
-        </figure>
-        <h4 style="margin-top: var(--sp-6);">One design system for both sides</h4>
-        <p>A shared design system (color, typography, component states) keeps the storefront and the back office consistent, with room reserved for new promotion and subscription modules.</p>
-        <figure class="figure">
-          <a href="img/design-guideline.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/design-guideline.png" width="1920" height="985" alt="Design guideline pages: typography scale, components and form states." loading="lazy"></a>
-          <figcaption>Design guideline: type scale, components and form states.</figcaption>
         </figure>
       </div>
     </section>
