@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout: Before and After</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#F8F4EB;color:#222;padding:40px;display:flex;justify-content:center}
+.screen{width:1200px;border:1px solid #cfcfcf;border-radius:10px;background:#f5f5f5;position:relative;padding:28px 28px 32px}
+.recon{position:absolute;top:12px;right:16px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.12em;color:#888;border:1px dashed #aaa;border-radius:3px;padding:3px 8px;background:#fff}
+.rowhead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.rowhead h2{font-size:16px;font-weight:700}
+.rowhead span{font-size:13px;color:#666}
+.strip .pin{left:auto;right:-10px}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
+.phone{background:#fff;border:1px solid #c9c9c9;border-radius:12px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px;min-height:228px;position:relative}
+.num{font-family:'Geist Mono',monospace;font-size:10px;color:#888}
+.ttl{font-size:11.5px;font-weight:600;line-height:1.25;min-height:29px}
+.bar{height:7px;border-radius:3px;background:#e1e1e1}
+.bar.s{width:60%}.bar.m{width:80%}
+.field{height:18px;border:1px solid #cdcdcd;border-radius:4px;background:#fafafa}
+.opt{display:flex;gap:5px;align-items:center}
+.opt i{width:9px;height:9px;border:1px solid #999;border-radius:50%;flex:none}
+.opt .bar{flex:1}
+.thumb{height:30px;border-radius:4px;background:#e6e6e6}
+.spacer{flex:1}
+.next{height:20px;border-radius:4px;background:#cfcfcf;font-size:9.5px;color:#555;display:flex;align-items:center;justify-content:center}
+.hidden-price{font-size:10px;color:#999;border-top:1px dashed #ccc;padding-top:5px}
+.price{border:2px solid #2451B8;background:rgba(36,81,184,.08);border-radius:6px;padding:6px;font-size:10.5px;line-height:1.35}
+.price b{display:block;font-size:13px}
+.arrow{display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;margin:22px 0 18px;gap:10px}
+.arrow::before,.arrow::after{content:"";flex:1;height:1px;background:#d0d0d0}
+.after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.after .phone{min-height:250px;padding:12px;gap:8px}
+.after .ttl{font-size:14px;min-height:0}
+.group{border:1px solid #e0e0e0;border-radius:6px;padding:7px;display:flex;flex-direction:column;gap:5px}
+.glabel{font-size:10.5px;color:#666}
+.pin{position:absolute;top:-10px;left:-10px;width:22px;height:22px;border-radius:50%;background:#2451B8;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #f5f5f5}
+.tot{display:flex;justify-content:space-between;font-size:12px;border-top:1px solid #222;padding-top:6px;font-weight:600}
+.line{display:flex;justify-content:space-between;font-size:10.5px;color:#555}
+</style>
+</head>
+<body>
+<div class="screen" role="img" aria-label="Checkout before and after: ten separate pages with the final price only on the last page, compared with three pages where the price is shown from the cart onwards.">
+  <span class="recon">RECONSTRUCTED WIREFRAME</span>
+
+  <div class="rowhead"><h2>Before: 10 pages</h2><span>One form per page. The final price appears only on the last one.</span></div>
+  <div class="strip">
+    <div class="phone"><span class="num">01</span><div class="ttl">Cart</div><div class="thumb"></div><div class="thumb"></div><div class="bar s"></div><div class="spacer"></div><div class="hidden-price">Total: not shown</div><div class="next">Next</div></div>
+    <div class="phone"><span class="num">02</span><div class="ttl">Delivery method</div><div class="opt"><i></i><div class="bar"></div></div><div class="opt"><i></i><div class="bar"></div></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="num">03</span><div class="ttl">Address or store</div><div class="field"></div><div class="field"></div><div class="field"></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="num">04</span><div class="ttl">Recipient</div><div class="field"></div><div class="field"></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="num">05</span><div class="ttl">Contact details</div><div class="field"></div><div class="field"></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="num">06</span><div class="ttl">Invoice type</div><div class="opt"><i></i><div class="bar"></div></div><div class="opt"><i></i><div class="bar"></div></div><div class="opt"><i></i><div class="bar"></div></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="num">07</span><div class="ttl">Invoice details</div><div class="field"></div><div class="field"></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="pin">1</span><span class="num">08</span><div class="ttl">Discount code</div><div class="field"></div><div class="bar m"></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="num">09</span><div class="ttl">Payment</div><div class="opt"><i></i><div class="bar"></div></div><div class="opt"><i></i><div class="bar"></div></div><div class="field"></div><div class="spacer"></div><div class="next">Next</div></div>
+    <div class="phone"><span class="pin">2</span><span class="num">10</span><div class="ttl">Review &amp; pay</div><div class="bar m"></div><div class="bar s"></div><div class="spacer"></div><div class="price">First time the total appears<b>NT$11,340</b></div><div class="next" style="background:#222;color:#fff">Pay</div></div>
+  </div>
+
+  <div class="arrow">Rebuilt as</div>
+
+  <div class="rowhead"><h2>After: 3 pages</h2><span>Forms merged into one page. The price is visible from the cart onwards.</span></div>
+  <div class="after">
+    <div class="phone"><span class="pin">3</span><div class="ttl">1 · Cart</div><div class="thumb"></div><div class="thumb"></div><div class="line"><span>Subtotal</span><span>NT$11,340</span></div><div class="line"><span>Free shipping</span><span>reached</span></div><div class="spacer"></div><div class="tot"><span>Total</span><span>NT$11,340</span></div><div class="next">Check out</div></div>
+    <div class="phone"><span class="pin">4</span><div class="ttl">2 · Confirm order</div>
+      <div class="group"><span class="glabel">Delivery: home or store pickup</span><div class="field"></div></div>
+      <div class="group"><span class="glabel">Invoice</span><div class="field"></div></div>
+      <div class="group"><span class="glabel">Contact · sign up with a phone code</span><div class="field"></div><div class="field"></div></div>
+      <div class="spacer"></div><div class="tot"><span>To pay</span><span>NT$11,340</span></div><div class="next">Go to payment</div></div>
+    <div class="phone"><div class="ttl">3 · Pay</div>
+      <div class="group"><span class="glabel">One-time · saved card</span><div class="bar"></div></div>
+      <div class="group"><span class="glabel">Installments · 3 or 6</span><div class="bar"></div></div>
+      <div class="spacer"></div><div class="tot"><span>To pay</span><span>NT$11,340</span></div><div class="next" style="background:#222;color:#fff">Confirm payment</div></div>
+  </div>
+</div>
+</body>
+</html>
