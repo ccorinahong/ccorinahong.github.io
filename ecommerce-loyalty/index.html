@@ -222,10 +222,8 @@
           <h2>Goal 2: Shoppers see the final price and check out in 3 steps</h2>
           <p class="section-desc">Because the engine always calculates prices the same way, the price can be shown up front.</p>
         </div>
-        <h4>Product page: everything needed to decide</h4>
-        <p>The product page shows what shoppers need before adding to cart: the price and how much the current discount saves, delivery options (home delivery or convenience-store pickup) and payment options (one-time or installments). “Join enJoy” sits next to “Add to cart” for shoppers who want a subscription.</p>
-        <h4>Checkout: from 10 steps to 3</h4>
-        <p>The old checkout was the reverse of the new one. Every form had its own page: delivery method, address or store, recipient, contact details, invoice type and details, a single discount code, and payment. Shoppers filled in all of it before seeing the final price on the last page.</p>
+        <h4>Before: where shoppers dropped off</h4>
+        <p>The old checkout ran on desktop only and put every form on its own page. Shoppers filled in ten pages before they saw what they would pay.</p>
         <figure class="figure">
           <a href="img/wf-checkout-before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-checkout-before-after.png" width="2400" height="648" alt="Reconstructed wireframe of the checkout before the rebuild: ten pages, one form each, with the total shown only on the last page." loading="lazy"></a>
           <figcaption>Reconstructed wireframe: the original screens are no longer available.</figcaption>
@@ -234,16 +232,23 @@
             <li>The total appeared for the first time on page 10, after every form was filled in.</li>
           </ol>
         </figure>
-        <p>The new checkout keeps three steps, each on one screen:</p>
-        <ol>
-          <li><strong>Cart:</strong> choose which items to buy, change quantities, and see stock notes, the subtotal and how close the order is to free shipping.</li>
-          <li><strong>Confirm order:</strong> delivery method and pickup store, invoice details and contact details on one page. First-time shoppers create their account right here with a phone verification code, instead of leaving checkout to sign up.</li>
-          <li><strong>Pay:</strong> one-time payment or installments, with saved cards, followed by a confirmation page with the order summary.</li>
-        </ol>
+
+        <h4 style="margin-top: var(--sp-6);">After: each pain point, fixed</h4>
+        <div class="card-grid card-grid--2">
+          <article class="card"><span class="label">Before: price only on page 10</span><p><strong>After: Price from the start.</strong> The product page shows the price and how much the discount saves. The cart shows the subtotal and how close the order is to free shipping.</p></article>
+          <article class="card"><span class="label">Before: one form per page, 10 pages</span><p><strong>After: Three pages.</strong> Delivery, invoice and contact details share one confirm page, and first-time shoppers sign up there with a phone code instead of leaving checkout.</p></article>
+          <article class="card"><span class="label">Before: one discount code, on page 8</span><p><strong>After: Promotions up front.</strong> Campaigns from the promotion engine (§4) apply automatically and show on the product page, so shoppers don’t hunt for a code.</p></article>
+          <article class="card"><span class="label">Before: options found late, desktop only</span><p><strong>After: Decided on the product page, built for mobile.</strong> Delivery options (home or convenience-store pickup) and payment options (one-time or installments) are shown before the cart.</p></article>
+        </div>
         <figure class="figure">
           <a href="img/shopping-process.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/shopping-process.png" width="1380" height="624" alt="The redesigned checkout in three steps on mobile: cart, confirm information, payment success." loading="lazy"></a>
           <figcaption>From product page to payment: cart, confirm order, pay.</figcaption>
         </figure>
+        <ol>
+          <li><strong>Cart:</strong> choose which items to buy, change quantities, and see stock notes, the subtotal and progress toward free shipping.</li>
+          <li><strong>Confirm order:</strong> delivery method and pickup store, invoice details and contact details on one page.</li>
+          <li><strong>Pay:</strong> one-time payment or installments, with saved cards, followed by a confirmation page with the order summary.</li>
+        </ol>
       </div>
     </section>
 
