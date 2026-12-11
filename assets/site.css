@@ -1121,6 +1121,11 @@ blockquote.quote cite {
   counter-increment: fig;
 }
 .figure-notes li + li { margin-top: var(--sp-2); }
+/* Axure-style wireframes: note numbers match the yellow footnote markers in the image */
+.figure-notes--axure li::before {
+  background: #FFDF25; color: #333333; border: 1px solid #C9A800;
+  border-radius: 2px; box-sizing: border-box; line-height: 18px;
+}
 .figure-notes li::before {
   content: counter(fig);
   position: absolute; left: 0; top: 0;

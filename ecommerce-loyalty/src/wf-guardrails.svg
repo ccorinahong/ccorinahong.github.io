@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="622" viewBox="0 0 1200 622" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<rect width="1200" height="622" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="52" rx="0" fill="#F2F2F2" stroke="none"/>
+<line x1="0" y1="51.5" x2="1200" y2="51.5" stroke="#D7D7D7" stroke-width="1"/>
+<rect x="20.5" y="14.5" width="95.0" height="23.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<line x1="21" y1="15" x2="115" y2="37" stroke="#797979" stroke-width="1"/>
+<line x1="115" y1="15" x2="21" y2="37" stroke="#797979" stroke-width="1"/>
+<rect x="48.10703125" y="18.0" width="39.7859375" height="16" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="68.0" y="30.0" font-size="11" fill="#797979" text-anchor="middle" xml:space="preserve">LOGO</text>
+<text x="136" y="30.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Campaigns</text>
+<text x="201.753125" y="30.7" font-size="13" fill="#999999" text-anchor="start" xml:space="preserve">  /  </text>
+<text x="219.815625" y="30.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Buy A Get B, December</text>
+<text x="357.1046875" y="30.7" font-size="13" fill="#999999" text-anchor="start" xml:space="preserve">  /  </text>
+<text x="375.1671875" y="30.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Review</text>
+<circle cx="938" cy="26.0" r="12" fill="#D7D7D7" stroke="#797979"/>
+<text x="956" y="30.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Admin</text>
+<rect x="0" y="52" width="184" height="3000" rx="0" fill="#F2F2F2" stroke="none"/>
+<line x1="183.5" y1="52" x2="183.5" y2="3000" stroke="#D7D7D7" stroke-width="1"/>
+<text x="20" y="87.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Dashboard</text>
+<rect x="0" y="102" width="183" height="38" rx="0" fill="#169BD5" stroke="none"/>
+<text x="20" y="125.7" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Campaigns</text>
+<text x="20" y="163.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Coupons</text>
+<text x="20" y="201.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Promotion settings</text>
+<text x="20" y="239.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Products &amp; plans</text>
+<text x="20" y="277.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Members</text>
+<text x="20" y="315.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Reports</text>
+<text x="20" y="353.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Accounts &amp; roles</text>
+<text x="208" y="85.2" font-size="20" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Review campaign</text>
+<rect x="208.5" y="104.5" width="617.0" height="105.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="208" y="104" width="4" height="106" rx="0" fill="#333333" stroke="none"/>
+<path d="M234 120 L243 135 L225 135 Z" fill="#333333"/>
+<rect x="233" y="125" width="2" height="6" fill="#FFFFFF"/>
+<rect x="233" y="132" width="2" height="2" fill="#FFFFFF"/>
+<text x="254" y="132.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">This campaign overlaps with “Year-end sale” on Product A, Dec 20 to Dec 31.</text>
+<text x="254" y="150.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Both will apply, because campaigns stack with each other. Check the preview to see the</text>
+<text x="254" y="168.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">combined price.</text>
+<text x="254" y="196.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">View “Year-end sale”</text>
+<text x="393.95625" y="196.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Change period</text>
+<rect x="198.5" y="94.5" width="19.0" height="19.0" rx="2" fill="#FFDF25" stroke="#C9A800" stroke-width="1"/>
+<text x="208" y="108.3" font-size="12" font-weight="bold" fill="#333333" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="208.5" y="224.5" width="617.0" height="79.0" rx="0" fill="#FFFFFF" stroke="#D7D7D7" stroke-width="1"/>
+<rect x="208.5" y="224.5" width="617.0" height="35.0" rx="0" fill="#F2F2F2" stroke="#D7D7D7" stroke-width="1"/>
+<text x="222" y="247.0" font-size="14" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">1. Condition</text>
+<text x="789.6" y="246.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Edit</text>
+<text x="222" y="286.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Cart contains 1 × Product A</text>
+<rect x="208.5" y="316.5" width="617.0" height="79.0" rx="0" fill="#FFFFFF" stroke="#D7D7D7" stroke-width="1"/>
+<rect x="208.5" y="316.5" width="617.0" height="35.0" rx="0" fill="#F2F2F2" stroke="#D7D7D7" stroke-width="1"/>
+<text x="222" y="339.0" font-size="14" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">2. Benefit</text>
+<text x="789.6" y="338.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Edit</text>
+<text x="222" y="378.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">1 × Product B free</text>
+<rect x="208.5" y="408.5" width="617.0" height="79.0" rx="0" fill="#FFFFFF" stroke="#D7D7D7" stroke-width="1"/>
+<rect x="208.5" y="408.5" width="617.0" height="35.0" rx="0" fill="#F2F2F2" stroke="#D7D7D7" stroke-width="1"/>
+<text x="222" y="431.0" font-size="14" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">3. Scope</text>
+<text x="789.6" y="430.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Edit</text>
+<text x="222" y="470.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Specific SKUs · excludes gift cards, pre-orders</text>
+<rect x="208.5" y="500.5" width="617.0" height="79.0" rx="0" fill="#FFFFFF" stroke="#D7D7D7" stroke-width="1"/>
+<rect x="208.5" y="500.5" width="617.0" height="35.0" rx="0" fill="#F2F2F2" stroke="#D7D7D7" stroke-width="1"/>
+<text x="222" y="523.0" font-size="14" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">4. Limits</text>
+<text x="789.6" y="522.7" font-size="13" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Edit</text>
+<text x="222" y="562.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Dec 1 to Dec 31 · 1 per order · 1 per member · 500 total</text>
+<rect x="846.5" y="104.5" width="329.0" height="441.0" rx="0" fill="#FFFFFF" stroke="#D7D7D7" stroke-width="1"/>
+<rect x="846.5" y="104.5" width="329.0" height="35.0" rx="0" fill="#F2F2F2" stroke="#D7D7D7" stroke-width="1"/>
+<text x="860" y="127.0" font-size="14" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Preview with a sample cart</text>
+<rect x="836.5" y="94.5" width="19.0" height="19.0" rx="2" fill="#FFDF25" stroke="#C9A800" stroke-width="1"/>
+<text x="846" y="108.3" font-size="12" font-weight="bold" fill="#333333" text-anchor="middle" xml:space="preserve">2</text>
+<text x="860" y="172.3" font-size="12" fill="#666666" text-anchor="start" xml:space="preserve">Member tier</text>
+<rect x="970.5" y="154.5" width="191.0" height="27.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="978" y="172.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Gold</text>
+<line x1="1140.5" y1="155" x2="1140.5" y2="181" stroke="#797979" stroke-width="1"/>
+<path d="M1147 166.0 L1155 166.0 L1151 171.0 Z" fill="#333333"/>
+<text x="860" y="210.3" font-size="12" fill="#666666" text-anchor="start" xml:space="preserve">Coupon</text>
+<rect x="970.5" y="192.5" width="191.0" height="27.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="978" y="210.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">NT$100 off</text>
+<line x1="1140.5" y1="193" x2="1140.5" y2="219" stroke="#797979" stroke-width="1"/>
+<path d="M1147 204.0 L1155 204.0 L1151 209.0 Z" fill="#333333"/>
+<text x="860" y="248.3" font-size="12" fill="#666666" text-anchor="start" xml:space="preserve">Reward coupon</text>
+<rect x="970.5" y="230.5" width="191.0" height="27.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="978" y="248.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">NT$50</text>
+<line x1="1140.5" y1="231" x2="1140.5" y2="257" stroke="#797979" stroke-width="1"/>
+<path d="M1147 242.0 L1155 242.0 L1151 247.0 Z" fill="#333333"/>
+<text x="860" y="293.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">Product A × 1</text>
+<text x="1162" y="293.7" font-size="13" fill="#333333" text-anchor="end" xml:space="preserve">NT$1,200</text>
+<line x1="860" y1="304.5" x2="1162" y2="304.5" stroke="#D7D7D7" stroke-width="1"/>
+<text x="860" y="323.7" font-size="13" fill="#999999" text-anchor="start" xml:space="preserve">Product B × 1 (gift)</text>
+<text x="1162" y="323.7" font-size="13" fill="#999999" text-anchor="end" xml:space="preserve">NT$0</text>
+<line x1="860" y1="334.5" x2="1162" y2="334.5" stroke="#D7D7D7" stroke-width="1"/>
+<text x="860" y="353.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">01  Coupon</text>
+<text x="1162" y="353.7" font-size="13" fill="#333333" text-anchor="end" xml:space="preserve">−NT$100</text>
+<line x1="860" y1="364.5" x2="1162" y2="364.5" stroke="#D7D7D7" stroke-width="1"/>
+<text x="860" y="383.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">02  Campaigns: Year-end sale</text>
+<text x="1162" y="383.7" font-size="13" fill="#333333" text-anchor="end" xml:space="preserve">−NT$110</text>
+<line x1="860" y1="394.5" x2="1162" y2="394.5" stroke="#D7D7D7" stroke-width="1"/>
+<text x="860" y="413.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">03  Reward coupon</text>
+<text x="1162" y="413.7" font-size="13" fill="#333333" text-anchor="end" xml:space="preserve">−NT$50</text>
+<line x1="860" y1="424.5" x2="1162" y2="424.5" stroke="#D7D7D7" stroke-width="1"/>
+<text x="860" y="443.7" font-size="13" fill="#333333" text-anchor="start" xml:space="preserve">04  Shipping</text>
+<text x="1162" y="443.7" font-size="13" fill="#333333" text-anchor="end" xml:space="preserve">NT$0</text>
+<line x1="860" y1="454.5" x2="1162" y2="454.5" stroke="#D7D7D7" stroke-width="1"/>
+<line x1="860" y1="454.5" x2="1162" y2="454.5" stroke="#333333" stroke-width="1"/>
+<text x="860" y="481.4" font-size="15" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Total</text>
+<text x="1162" y="481.4" font-size="15" font-weight="bold" fill="#333333" text-anchor="end" xml:space="preserve">NT$940</text>
+<rect x="860" y="498" width="302" height="32" rx="0" fill="#F2F2F2" stroke="none"/>
+<path d="M878 514 L882.0 517.96 L890 509.8" fill="none" stroke="#333333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="898" y="518.3" font-size="12" fill="#333333" text-anchor="start" xml:space="preserve">Above the minimum order amount</text>
+<rect x="850.5" y="488.5" width="19.0" height="19.0" rx="2" fill="#FFDF25" stroke="#C9A800" stroke-width="1"/>
+<text x="860" y="502.3" font-size="12" font-weight="bold" fill="#333333" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="1042.1046875" y="564" width="133.8953125" height="30" rx="5" fill="#169BD5" stroke="none"/>
+<text x="1109.0523437499999" y="583.7" font-size="13" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">Schedule anyway</text>
+<rect x="941.3484374999999" y="564.5" width="90.25625" height="29.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="986.4765624999999" y="583.7" font-size="13" fill="#333333" text-anchor="middle" xml:space="preserve">Save draft</text>
+<rect x="1016.0546875" y="12.5" width="169.4453125" height="19.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1100.77734375" y="25.6" font-size="10" fill="#797979" text-anchor="middle" xml:space="preserve">RECONSTRUCTED WIREFRAME</text>
+<rect x="0.5" y="0.5" width="1199" height="621" fill="none" stroke="#797979"/>
+</svg>

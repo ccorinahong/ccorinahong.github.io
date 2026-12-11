@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<rect width="1200" height="340" fill="#FFFFFF"/>
+<text x="24" y="43.2" font-size="20" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Before: 10 pages</text>
+<text x="199.1765625" y="41.7" font-size="13" fill="#666666" text-anchor="start" xml:space="preserve">One form per page. The final price appears only on the last one.</text>
+<rect x="24.5" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="24.5" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="33.0" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="41.0" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="49.0" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="32.0" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">01</text>
+<text x="32.0" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Cart</text>
+<rect x="32.5" y="146.5" width="33.0" height="29.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<line x1="33.0" y1="147" x2="65.0" y2="175" stroke="#797979" stroke-width="1"/>
+<line x1="65.0" y1="147" x2="33.0" y2="175" stroke="#797979" stroke-width="1"/>
+<rect x="72.0" y="152" width="48.400000000000006" height="7" rx="0" fill="#D7D7D7" stroke="none"/>
+<rect x="72.0" y="164" width="29.040000000000003" height="7" rx="0" fill="#D7D7D7" stroke="none"/>
+<rect x="32.5" y="184.5" width="33.0" height="29.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<line x1="33.0" y1="185" x2="65.0" y2="213" stroke="#797979" stroke-width="1"/>
+<line x1="65.0" y1="185" x2="33.0" y2="213" stroke="#797979" stroke-width="1"/>
+<rect x="72.0" y="190" width="48.400000000000006" height="7" rx="0" fill="#D7D7D7" stroke="none"/>
+<rect x="72.0" y="202" width="29.040000000000003" height="7" rx="0" fill="#D7D7D7" stroke="none"/>
+<line x1="32.0" y1="228.5" x2="120.4" y2="228.5" stroke="#D7D7D7" stroke-width="1"/>
+<text x="32.0" y="246.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Total: not shown</text>
+<rect x="32.5" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="76.2" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="140.9" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="140.9" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="149.4" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="157.4" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="165.4" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="148.4" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">02</text>
+<text x="148.4" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Delivery</text>
+<text x="148.4" y="130.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">method</text>
+<circle cx="154.4" cy="154" r="5" fill="#FFFFFF" stroke="#797979"/>
+<text x="164.4" y="158.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">Home delivery</text>
+<circle cx="154.4" cy="176" r="5" fill="#FFFFFF" stroke="#797979"/>
+<text x="164.4" y="180.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">Store pickup</text>
+<rect x="148.9" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="192.60000000000002" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="257.3" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="257.3" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="265.8" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="273.8" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="281.8" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="264.8" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">03</text>
+<text x="264.8" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Address or</text>
+<text x="264.8" y="130.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">store</text>
+<rect x="265.3" y="146.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="269.8" y="161.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">City</text>
+<rect x="265.3" y="174.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="269.8" y="189.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">District</text>
+<rect x="265.3" y="202.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="269.8" y="217.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Street address</text>
+<rect x="265.3" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="309.0" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="373.70000000000005" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="373.70000000000005" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="382.20000000000005" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="390.20000000000005" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="398.20000000000005" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="381.20000000000005" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">04</text>
+<text x="381.20000000000005" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Recipient</text>
+<rect x="381.70000000000005" y="146.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="386.20000000000005" y="161.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Name</text>
+<rect x="381.70000000000005" y="174.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="386.20000000000005" y="189.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Mobile</text>
+<rect x="381.70000000000005" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="425.40000000000003" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="490.1" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="490.1" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="498.6" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="506.6" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="514.6" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="497.6" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">05</text>
+<text x="497.6" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Contact</text>
+<text x="497.6" y="130.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">details</text>
+<rect x="498.1" y="146.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="502.6" y="161.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Email</text>
+<rect x="498.1" y="174.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="502.6" y="189.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Phone</text>
+<rect x="498.1" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="541.8000000000001" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="606.5" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="606.5" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="615.0" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="623.0" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="631.0" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="614.0" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">06</text>
+<text x="614.0" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Invoice type</text>
+<circle cx="620.0" cy="154" r="5" fill="#FFFFFF" stroke="#797979"/>
+<text x="630.0" y="158.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">E-invoice</text>
+<circle cx="620.0" cy="176" r="5" fill="#FFFFFF" stroke="#797979"/>
+<text x="630.0" y="180.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">Donate</text>
+<circle cx="620.0" cy="198" r="5" fill="#FFFFFF" stroke="#797979"/>
+<text x="630.0" y="202.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">Company</text>
+<rect x="614.5" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="658.2" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="722.9000000000001" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="722.9000000000001" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="731.4000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="739.4000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="747.4000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="730.4000000000001" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">07</text>
+<text x="730.4000000000001" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Invoice</text>
+<text x="730.4000000000001" y="130.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">details</text>
+<rect x="730.9000000000001" y="146.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="735.4000000000001" y="161.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Tax ID</text>
+<rect x="730.9000000000001" y="174.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="735.4000000000001" y="189.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Company name</text>
+<rect x="730.9000000000001" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="774.6000000000001" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="839.3000000000001" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="839.3000000000001" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="847.8000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="855.8000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="863.8000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="846.8000000000001" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">08</text>
+<text x="846.8000000000001" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Discount</text>
+<text x="846.8000000000001" y="130.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">code</text>
+<rect x="847.3000000000001" y="146.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="851.8000000000001" y="161.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Enter code</text>
+<text x="846.8000000000001" y="184.0" font-size="11" fill="#169BD5" text-anchor="start" text-decoration="underline" xml:space="preserve">Apply</text>
+<rect x="847.3000000000001" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="891.0000000000001" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="955.7" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="955.7" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="964.2" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="972.2" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="980.2" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="963.2" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">09</text>
+<text x="963.2" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Payment</text>
+<circle cx="969.2" cy="154" r="5" fill="#FFFFFF" stroke="#797979"/>
+<text x="979.2" y="158.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">Credit card</text>
+<circle cx="969.2" cy="176" r="5" fill="#FFFFFF" stroke="#797979"/>
+<text x="979.2" y="180.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">ATM transfer</text>
+<rect x="963.7" y="190.5" width="87.4" height="21.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="968.2" y="205.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">Card number</text>
+<rect x="963.7" y="278.5" width="87.4" height="27.0" rx="5" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<text x="1007.4000000000001" y="296.3" font-size="12" fill="#333333" text-anchor="middle" xml:space="preserve">Next</text>
+<rect x="1072.1000000000001" y="62.5" width="103.4" height="253.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1"/>
+<rect x="1072.1000000000001" y="62.5" width="103.4" height="15.0" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="1"/>
+<circle cx="1080.6000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="1088.6000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<circle cx="1096.6000000000001" cy="70" r="2.4" fill="#D7D7D7" stroke="#797979" stroke-width="0.6"/>
+<text x="1079.6000000000001" y="96.0" font-size="11" fill="#999999" text-anchor="start" xml:space="preserve">10</text>
+<text x="1079.6000000000001" y="114.7" font-size="13" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">Review &amp; pay</text>
+<rect x="1079.6000000000001" y="146" width="75.14" height="7" rx="0" fill="#D7D7D7" stroke="none"/>
+<rect x="1079.6000000000001" y="160" width="75.14" height="7" rx="0" fill="#D7D7D7" stroke="none"/>
+<rect x="1079.6000000000001" y="208" width="88.4" height="54" rx="0" fill="#F2F2F2" stroke="#797979" stroke-width="2"/>
+<text x="1085.6000000000001" y="226.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">First time the</text>
+<text x="1085.6000000000001" y="239.0" font-size="11" fill="#333333" text-anchor="start" xml:space="preserve">total appears</text>
+<text x="1085.6000000000001" y="256.0" font-size="14" font-weight="bold" fill="#333333" text-anchor="start" xml:space="preserve">NT$11,340</text>
+<rect x="1079.6000000000001" y="278" width="88.4" height="28" rx="5" fill="#169BD5" stroke="none"/>
+<text x="1123.8000000000002" y="296.3" font-size="12" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">Pay</text>
+<rect x="933.7" y="52.5" width="19.0" height="19.0" rx="2" fill="#FFDF25" stroke="#C9A800" stroke-width="1"/>
+<text x="943.2" y="66.3" font-size="12" font-weight="bold" fill="#333333" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="1166.5000000000002" y="52.5" width="19.0" height="19.0" rx="2" fill="#FFDF25" stroke="#C9A800" stroke-width="1"/>
+<text x="1176.0000000000002" y="66.3" font-size="12" font-weight="bold" fill="#333333" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="1016.0546875" y="12.5" width="169.4453125" height="19.0" rx="0" fill="#FFFFFF" stroke="#797979" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="1100.77734375" y="25.6" font-size="10" fill="#797979" text-anchor="middle" xml:space="preserve">RECONSTRUCTED WIREFRAME</text>
+<rect x="0.5" y="0.5" width="1199" height="339" fill="none" stroke="#797979"/>
+</svg>
