@@ -49,7 +49,7 @@
     <a href="#users">§3 使用者與任務</a>
     <a href="#solution">§4 Solution</a>
     <a href="#design-system">§5 Design System</a>
-    <a href="#ia">§6 IA 與流程</a>
+    <a href="#ia">§6 IA、流程與資料</a>
     <a href="#iteration">§7 問題解決</a>
     <a href="#verify">§8 驗證成果</a>
     <!-- HIDDEN-PARKING-LOT（上線前隱藏）<a href="#parking-lot">Parking Lot</a> -->
@@ -65,7 +65,7 @@
       <li><a href="#users">§3 使用者與任務</a></li>
       <li><a href="#solution">§4 Solution</a></li>
       <li><a href="#design-system">§5 Design System</a></li>
-      <li><a href="#ia">§6 IA 與流程</a></li>
+      <li><a href="#ia">§6 IA、流程與資料</a></li>
       <li><a href="#iteration">§7 問題解決</a></li>
       <li><a href="#verify">§8 驗證成果</a></li>
       <!-- HIDDEN-PARKING-LOT（上線前隱藏）<li><a href="#parking-lot">Parking Lot</a></li> -->
@@ -281,8 +281,8 @@
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§6</span></div>
         <div class="section-title">
-          <h2>資訊架構與流程設計</h2>
-          <p class="section-desc">知識層、任務層、介面層如何串接</p>
+          <h2>資訊架構、流程與資料</h2>
+          <p class="section-desc">知識層、任務層、介面層如何串接，以及資料怎麼存、怎麼保護</p>
         </div>
 
         <h3>功能地圖</h3>
@@ -370,6 +370,19 @@
         <blockquote class="quote">
           <p>實作採用 Voyage AI 的 voyage-3 模型做 embedding，向量存在 Supabase 的 pgvector 欄位。每次存檔（新增或更新檔案卡、SOP）時，系統會把這位客戶的檔案卡整理成一段文字（還沒有檔案卡時改用 SOP 文字），重新計算向量後一起寫回資料庫。「洞察商機」會比對所有客戶向量之間的相似度，把相似度 ≥ 0.6 的客戶分成同一群（例如同樣不愛喝水的貓），再把整群的資料交給 Gemini，生成這群客戶適合的加購建議。整理新資料時判斷是不是舊客戶，則直接用飼主名稱查，不需要向量檢索，也少花一次 Voyage 額度。</p>
         </blockquote>
+
+        <h3>資料與安全</h3>
+        <p>毛管家存的是客戶的住址、家裡的照片，還有鑰匙和門禁的資訊。這些資料一旦外流，影響的是客戶的居家安全，所以資料怎麼存、誰拿得到，我把它當成設計的一部分。</p>
+        <img class="evidence-image" src="data-arch.webp" width="1500" height="1164" loading="lazy" alt="毛管家的資料架構：保母的手機透過 HTTPS 連到伺服器（Node.js，部署在 Render），伺服器負責登入檢查（同一個 IP 失敗 10 次鎖 15 分鐘）、檢查上傳檔案的真實格式（只收 JPG、PNG、WebP，10MB 以內）、依登入帳號分流，以及正式環境沒設密碼就拒絕啟動；只有伺服器持有資料庫金鑰。Supabase 裡分成正式工作區與 Demo 工作區，各有一張客戶資料表（飼主名稱、檔案卡、現場 SOP、獨立的照護日誌欄位、pgvector 向量）和一個私人照片空間，Demo 資料可用腳本一個指令重建 4 位示範客戶。防護包含資料表全部開啟 RLS、照片每次顯示才產生 6 小時有效的簽名連結、由資料庫函式新增日誌避免被覆蓋、刪除客戶時照片一起移除。上線前的資安程式碼審查發現 10 項問題，全部修正並逐項驗證">
+        <p><strong>資料怎麼存。</strong>資料庫用 Supabase（PostgreSQL），每位客戶一筆資料，檔案卡、現場 SOP、照護日誌和向量放在一起。照護日誌一開始跟檔案卡存在同一個欄位，AI 重新整理檔案卡時，有機會把之前的日誌蓋掉。所以我把日誌拆成獨立欄位，改由資料庫函式新增，再寫 SQL 把舊日誌全部搬過去，一筆都沒有少。</p>
+        <p><strong>正式和 Demo 分開。</strong>給別人試用時，不能讓對方看到真實客戶。我沒有另外架一套系統，而是依登入帳號切換到不同的資料表和照片空間，兩邊的欄位完全一樣，改功能時只要改一次。Demo 資料用腳本一個指令就能重建。</p>
+        <p><strong>上線前的資安檢查。</strong>我做了一次包含資安的程式碼審查，找出 10 項問題，逐項決定處理方式後全部修正，並實際驗證過。主要的幾項：</p>
+        <ul>
+          <li>資料表全部開啟 RLS（權限控管），只有伺服器拿得到資料，瀏覽器不能直接讀取。</li>
+          <li>照片空間改成私人，每次顯示才產生 6 小時後失效的連結，照片網址就算外流也很快失效。</li>
+          <li>上傳時檢查檔案的真實格式和大小，不只看副檔名。</li>
+          <li>登入失敗太多次就暫時鎖住，避免被反覆猜密碼。</li>
+        </ul>
 
         <!-- HIDDEN-TODO（上線前隱藏，補完後還原）
         <h3>Prompt 設計：語氣、長度、拒答條件、引用來源</h3>
