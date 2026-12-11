@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>enJoy Automatic Triggers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #F8F4EB;
+      --color-ink: #2A2520;
+      --color-muted: #665E53;
+      --color-accent: #2451B8;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1000px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-sans); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Automatic triggers · enJoy subscription</p>
+    <h1>enJoy Automatic Triggers</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="enjoy-triggers-title enjoy-triggers-desc">
+        <title id="enjoy-triggers-title">enJoy Automatic Triggers</title>
+        <desc id="enjoy-triggers-desc">Every enJoy order earns reward coupons, with milestone rewards on the 3rd order (free shipping) and the 7th (a gift); contract, fulfilment and payment events each send the subscriber an automatic message.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#665E53"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#F8F4EB"/>
+        <text x="24" y="32" fill="#665E53" font-size="10" font-family="Geist Mono, ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">MILESTONE REWARDS · ENJOY ORDERS</text>
+        <line x1="60" y1="104" x2="940" y2="104" stroke="#665E53" stroke-width="1"/>
+        <circle cx="100" cy="104" r="4" fill="#665E53"/>
+        <text x="100" y="130" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">1st order</text>
+        <circle cx="230" cy="104" r="4" fill="#665E53"/>
+        <text x="230" y="130" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">2nd order</text>
+        <line x1="360" y1="98" x2="360" y2="78" stroke="#2451B8" stroke-width="1"/>
+        <circle cx="360" cy="104" r="6" fill="#2451B8"/>
+        <text x="360" y="130" fill="#2A2520" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">3rd order</text>
+        <circle cx="490" cy="104" r="4" fill="#665E53"/>
+        <text x="490" y="130" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">4th order</text>
+        <circle cx="620" cy="104" r="4" fill="#665E53"/>
+        <text x="620" y="130" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">5th order</text>
+        <circle cx="750" cy="104" r="4" fill="#665E53"/>
+        <text x="750" y="130" fill="#665E53" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">6th order</text>
+        <line x1="880" y1="98" x2="880" y2="78" stroke="#2451B8" stroke-width="1"/>
+        <circle cx="880" cy="104" r="6" fill="#2451B8"/>
+        <text x="880" y="130" fill="#2A2520" font-size="11" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">7th order</text>
+        <text x="360" y="70" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Free shipping</text>
+        <text x="880" y="70" fill="#2A2520" font-size="14" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Gift</text>
+        <text x="60" y="166" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Every enJoy order earns reward coupons. The 3rd and 7th orders add a milestone reward on top.</text>
+        <line x1="24" y1="196" x2="976" y2="196" stroke="rgba(42,37,32,0.12)" stroke-width="0.8"/>
+        <text x="24" y="228" fill="#665E53" font-size="10" font-family="Geist Mono, ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">CONTRACT EVENTS · AUTOMATIC NOTIFICATIONS</text>
+        <path d="M 624,288 H 676 Q 684,288 684,296 V 338 Q 684,346 692,346 H 752" fill="none" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <line x1="624" y1="376" x2="752" y2="376" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <path d="M 624,472 H 676 Q 684,472 684,464 V 414 Q 684,406 692,406 H 752" fill="none" stroke="#665E53" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="24" y="252" width="600" height="72" rx="8" fill="#F8F4EB"/>
+        <rect x="24" y="252" width="600" height="72" rx="8" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="44" y="282" fill="#2A2520" font-size="15" font-family="Inter, system-ui, sans-serif" text-anchor="start" font-weight="600">Contract status</text>
+        <text x="44" y="306" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Joined enJoy · Paused by the subscriber or the system · Terminated</text>
+        <rect x="24" y="340" width="600" height="72" rx="8" fill="#F8F4EB"/>
+        <rect x="24" y="340" width="600" height="72" rx="8" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="44" y="370" fill="#2A2520" font-size="15" font-family="Inter, system-ui, sans-serif" text-anchor="start" font-weight="600">Fulfilment</text>
+        <text x="44" y="394" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">A product is out of stock · A product is discontinued</text>
+        <rect x="24" y="428" width="600" height="92" rx="8" fill="#F8F4EB"/>
+        <rect x="24" y="428" width="600" height="92" rx="8" fill="#F8F4EB" stroke="#2A2520" stroke-width="1"/>
+        <text x="44" y="458" fill="#2A2520" font-size="15" font-family="Inter, system-ui, sans-serif" text-anchor="start" font-weight="600">Payment &amp; rewards</text>
+        <text x="44" y="482" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Card charge failed · Reward coupon credited · Coupon about to expire</text>
+        <text x="44" y="502" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="start">Benefits expired · Birthday month</text>
+        <rect x="752" y="316" width="224" height="120" rx="8" fill="#F8F4EB"/>
+        <rect x="752" y="316" width="224" height="120" rx="8" fill="rgba(102,94,83,0.08)" stroke="#665E53" stroke-width="1"/>
+        <text x="864" y="352" fill="#2A2520" font-size="16" font-family="Inter, system-ui, sans-serif" text-anchor="middle" font-weight="600">Subscriber</text>
+        <text x="864" y="376" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="middle">In-app message or SMS</text>
+        <text x="864" y="396" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="middle">with a link to the contract</text>
+        <text x="864" y="416" fill="#665E53" font-size="12" font-family="Inter, system-ui, sans-serif" text-anchor="middle">or coupon page</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
