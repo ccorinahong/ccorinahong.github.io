@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# 圖表的原始檔，不是給人看的頁面
+Disallow: /ecommerce-loyalty/src/
+
+Sitemap: https://ccorinahong.github.io/sitemap.xml
