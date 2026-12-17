@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ccorinahong.github.io/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://ccorinahong.github.io/paw-diary/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://ccorinahong.github.io/ecommerce-loyalty/</loc><lastmod>2026-12-15</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ccorinahong.github.io/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ccorinahong.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ccorinahong.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ccorinahong.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ccorinahong.github.io/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ccorinahong.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ccorinahong.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ccorinahong.github.io/"/>
+  </url>
+  <url>
+    <loc>https://ccorinahong.github.io/paw-diary/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ccorinahong.github.io/paw-diary/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ccorinahong.github.io/en/paw-diary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ccorinahong.github.io/paw-diary/"/>
+  </url>
+  <url>
+    <loc>https://ccorinahong.github.io/en/paw-diary/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ccorinahong.github.io/paw-diary/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ccorinahong.github.io/en/paw-diary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ccorinahong.github.io/paw-diary/"/>
+  </url>
+  <url>
+    <loc>https://ccorinahong.github.io/ecommerce-loyalty/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
 </urlset>

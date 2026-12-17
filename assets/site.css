@@ -1148,3 +1148,16 @@ blockquote.quote cite {
 .goal-card .goal-where { font-size: var(--fs-1); line-height: var(--lh-1); color: var(--color-text-tertiary); margin-top: var(--sp-3); }
 .goal-card .goal-where a { color: var(--color-primary); text-decoration: none; }
 .lead-problem { font-size: var(--fs-3); line-height: var(--lh-3); font-weight: 600; margin: 0 0 var(--sp-5) 0; }
+
+/* ---- 語言切換：中文版／英文版互相連結，放在頁面最上方導覽列右側 ---- */
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.site-nav--end { justify-content: flex-end; }
+.site-nav a.lang-switch {
+  margin-left: auto;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.site-nav a.lang-switch:hover { color: var(--color-primary); border-color: var(--color-primary); }
