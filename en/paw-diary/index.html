@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Petsitter Agent (毛管家) · Product Design Case Study · Corina Hong</title>
+<meta name="description" content="A self-initiated project by Corina Hong: an AI agent that turns a pet sitter's scattered chats and photos into client profiles and on-site care SOPs, and finds upsell opportunities.">
+<link rel="canonical" href="https://ccorinahong.github.io/en/paw-diary/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ccorinahong.github.io/paw-diary/">
+<link rel="alternate" hreflang="en" href="https://ccorinahong.github.io/en/paw-diary/">
+<link rel="alternate" hreflang="x-default" href="https://ccorinahong.github.io/paw-diary/">
+<meta name="author" content="Corina Hong">
+<!-- Link preview card (LINE, Facebook, LinkedIn, Slack, email) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Corina Hong Portfolio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:url" content="https://ccorinahong.github.io/en/paw-diary/">
+<meta property="og:title" content="AI Petsitter Agent (毛管家) · Product Design Case Study · Corina Hong">
+<meta property="og:description" content="A self-initiated project by Corina Hong: an AI agent that turns a pet sitter's scattered chats and photos into client profiles and on-site care SOPs, and finds upsell opportunities.">
+<meta property="og:image" content="https://ccorinahong.github.io/paw-diary/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ccorinahong.github.io/paw-diary/og-cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "https://ccorinahong.github.io/en/paw-diary/#case-study",
+  "name": "AI Petsitter Agent (毛管家)",
+  "description": "A self-initiated project by Corina Hong: an AI agent that turns a pet sitter's scattered chats and photos into client profiles and on-site care SOPs, and finds upsell opportunities.",
+  "url": "https://ccorinahong.github.io/en/paw-diary/",
+  "image": "https://ccorinahong.github.io/paw-diary/og-cover.jpg",
+  "inLanguage": "en",
+  "genre": "UX case study",
+  "translationOfWork": { "@id": "https://ccorinahong.github.io/paw-diary/#case-study" },
+  "author": { "@type": "Person", "@id": "https://ccorinahong.github.io/#person", "name": "Corina Hong", "url": "https://ccorinahong.github.io/" },
+  "isPartOf": { "@id": "https://ccorinahong.github.io/#website" }
+}
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../">← All work</a><a class="lang-switch" href="../../paw-diary/" hreflang="zh-Hant" lang="zh-Hant">中文</a></nav>
+
+<header class="site-header">
+  <div class="hero-inner">
+    <span class="kicker">Self-Initiated Project</span>
+    <h1>AI Petsitter Agent (毛管家)</h1>
+    <p class="hero-tagline">From booking to upsell: turning scattered chats into care SOPs and uncovering hidden revenue.</p>
+    <img class="hero-image" src="../../paw-diary/hero.webp" width="1520" height="900" alt="Three screens of the agent. Center: the home screen, where taking on a new client takes two steps, “Ask first” and “Hand it to the agent”. Left: a client profile with the owner’s name, pets, visit times and location at the top. Right: on-site mode, showing one step at a time.">
+    <div class="hero-cta">
+      <div>
+        <a class="hero-cta-link" href="https://meow-assistant.onrender.com/" target="_blank" rel="noopener">Open the product demo ↗</a>
+        <p class="hero-cta-note">Demo username / password: <code class="hero-cta-cred">yomix</code></p>
+        <p class="hero-cta-note">Best on a phone. The product interface is in Traditional Chinese.</p>
+        <p class="hero-cta-wait"><strong>The first load takes about 15–30 seconds</strong> while the server wakes up. No need to refresh; it runs smoothly after that.</p>
+      </div>
+      <figure class="hero-cta-qr">
+        <svg role="img" aria-label="QR code: scan to open the product demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path fill="#fff" d="M0 0h33v33h-33z"/><path stroke="#14161a" d="M2 2.5h7m2 0h2m2 0h4m1 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h2m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m3 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h2m1 0h2m4 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h2m2 0h1m2 0h2m-21 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h3m-26 1h1m6 0h1m2 0h1m1 0h2m1 0h3m4 0h1m1 0h2m-28 1h3m2 0h4m3 0h1m2 0h3m2 0h1m1 0h2m-24 1h1m1 0h1m1 0h2m8 0h3m1 0h1m2 0h1m1 0h3m-24 1h2m2 0h2m1 0h3m1 0h2m1 0h1m2 0h2m1 0h1m5 0h1m-28 1h1m1 0h2m3 0h2m1 0h6m2 0h2m1 0h3m2 0h2m-29 1h1m2 0h4m1 0h1m1 0h1m2 0h6m2 0h1m1 0h1m1 0h2m-23 1h1m4 0h1m1 0h6m1 0h1m2 0h3m2 0h1m1 0h1m-27 1h2m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m4 0h2m-27 1h1m1 0h2m1 0h1m2 0h2m1 0h2m2 0h2m1 0h7m1 0h3m-29 1h3m1 0h1m1 0h1m1 0h1m4 0h5m1 0h1m1 0h2m1 0h2m2 0h1m-29 1h1m2 0h1m3 0h2m2 0h1m2 0h3m2 0h1m1 0h4m-25 1h1m1 0h2m1 0h2m1 0h2m2 0h1m4 0h1m2 0h5m1 0h3m-21 1h1m2 0h1m1 0h1m1 0h6m3 0h2m-26 1h7m2 0h2m1 0h4m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h1m1 0h3m1 0h1m2 0h3m3 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m1 0h1m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h4m3 0h1m1 0h6m-28 1h1m5 0h1m2 0h2m1 0h1m1 0h1m3 0h1m3 0h5m1 0h1m-29 1h7m1 0h6m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1"/></svg>
+        <figcaption>Scan to open on a phone</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="toc-scroll">
+    <a href="#summary">§1 Summary</a>
+    <a href="#discovery">§2 Discovery</a>
+    <a href="#users">§3 Users &amp; tasks</a>
+    <a href="#solution">§4 Solution</a>
+    <a href="#design-system">§5 Design System</a>
+    <a href="#ia">§6 IA, flows &amp; data</a>
+    <a href="#iteration">§7 Problem solving</a>
+    <a href="#verify">§8 Results</a>
+  </div>
+</nav>
+
+<div class="layout layout--with-sidebar">
+  <aside class="toc-sidebar" aria-hidden="true">
+    <div class="toc-sidebar-title">Contents</div>
+    <ul>
+      <li><a href="#summary">§1 Summary</a></li>
+      <li><a href="#discovery">§2 Discovery</a></li>
+      <li><a href="#users">§3 Users &amp; tasks</a></li>
+      <li><a href="#solution">§4 Solution</a></li>
+      <li><a href="#design-system">§5 Design System</a></li>
+      <li><a href="#ia">§6 IA, flows &amp; data</a></li>
+      <li><a href="#iteration">§7 Problem solving</a></li>
+      <li><a href="#verify">§8 Results</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <!-- ============================= §1 Summary ============================= -->
+    <section class="section section--light" id="summary">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§1</span></div>
+        <div class="section-title">
+          <h2>Project summary</h2>
+        </div>
+
+        <div class="card-grid card-grid--4">
+          <article class="card summary-card">
+            <span class="label">Problem</span>
+            <p>A pet sitter’s client details, care routines and conversations are scattered across booking-platform chats and unstructured photos and messages. As the client list grows, so do the hours spent organizing and the risk of missing something important.</p>
+          </article>
+          <article class="card summary-card">
+            <span class="label">My role</span>
+            <ul class="tag-list">
+              <li><span class="tag">Product Design</span></li>
+              <li><span class="tag">IA</span></li>
+              <li><span class="tag">Prompt &amp; RAG design</span></li>
+              <li><span class="tag">Built with an AI coding agent</span></li>
+            </ul>
+          </article>
+          <article class="card summary-card">
+            <span class="label">Results</span>
+            <p>Organizing time cut to under 1/3, searching through notes reduced to almost zero, and similar client groups identified, leading to at least one upsell (see §8).</p>
+          </article>
+          <article class="card summary-card">
+            <span class="label">Tools</span>
+            <ul class="tag-list">
+              <li><span class="tag tag--primary">Figma</span></li>
+              <li><span class="tag tag--primary">Claude Code</span></li>
+              <li><span class="tag tag--primary">Gemini</span></li>
+              <li><span class="tag tag--primary">HTML / CSS / JS</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= §2 Discovery ============================= -->
+    <section class="section section--light" id="discovery">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§2</span></div>
+        <div class="section-title">
+          <h2>Discovery</h2>
+        </div>
+
+        <h3>The trigger</h3>
+        <p>During one visit, I couldn’t tell whether a note I had written was in my memo app or my notebook. I finally found it by scrolling back through my chat with the owner. That was when I knew client information had to be organized into a system, not kept in my head across scattered places.</p>
+
+        <h3>Three pain points</h3>
+        <figure class="figure">
+          <picture>
+            <source media="(max-width: 767px)" srcset="../../paw-diary/pain-points-mobile.webp">
+            <img class="evidence-image" src="../../paw-diary/pain-points.webp" alt="Three pain points. 01 Fragmented information makes organizing a nightmare: every booking means asking a fixed list of a dozen-plus questions by hand, and during visits the sitter flips between memos and photos to piece things together. 02 More clients means more risk and more time: organizing time and stress grow with the client count, leading to missed allergy details, missed emergency contacts and no time for service reports. 03 Dormant data is lost profit: records are only stored, with no systematic way to turn patterns across clients into a second income from add-on services or product recommendations.">
+          </picture>
+          <figcaption>01 Fragmented information · 02 Risk and time grow with every client · 03 Dormant data means lost revenue.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================= §3 Users and core tasks ============================= -->
+    <section class="section section--light" id="users">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§3</span></div>
+        <div class="section-title">
+          <h2>Users and core tasks</h2>
+        </div>
+
+        <h3>Target users</h3>
+        <p>Pet sitters who serve several clients at once. The more clients they have, the heavier the information load.</p>
+
+        <h3>Core tasks</h3>
+        <ul>
+          <li>Extract chats and photos into a structured client profile card</li>
+          <li>Generate an on-site visit SOP card from the profile, ready to follow in the client’s home</li>
+          <li>Produce a complete care log quickly from checked boxes</li>
+          <li>Find upsell opportunities in accumulated service records and suggest them</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ============================= §4 Solution ============================= -->
+    <section class="section section--light" id="solution">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§4</span></div>
+        <div class="section-title">
+          <h2>Solution</h2>
+        </div>
+        <h3>What the AI Petsitter Agent does</h3>
+        <p>The agent turns messy inputs into three outputs the sitter can use right away: a structured client profile, an on-site service SOP, and AI recommendations and reports.</p>
+        <figure class="figure">
+          <img class="evidence-image" src="../../paw-diary/what-is-agent.webp" alt="Concept diagram of the AI Petsitter Agent. Inputs on the left: chats from two booking platforms, and unstructured photos and messages. The agent processes them in the middle. Outputs on the right: a structured client profile, an on-site service SOP, and AI recommendations and reports.">
+          <figcaption>Inputs: two booking platforms and unstructured photos and chats. Outputs: client profile, on-site SOP, AI recommendations and reports.</figcaption>
+        </figure>
+
+        <h3>Key Features</h3>
+        <figure class="figure">
+          <img class="evidence-image" src="../../paw-diary/feature-screens.webp" alt="Four core feature screens. Client profile: owner name, location and visit times at the top; the pet’s personality, diet, key handover and emergency contact on one page. On-site SOP: visit tasks sorted by category, with photos next to each action. On-site mode: one step at a time, tap done to move on, and progress is kept after the screen locks. Care log: pick a client and last visit’s selections load in, split into morning and evening, and the generated log is saved to the client profile.">
+          <figcaption>Client profile · On-site SOP · On-site mode, one step at a time · Care log.</figcaption>
+        </figure>
+
+        <h3>SOP flow design</h3>
+        <p>The flow turns unstructured care knowledge into steps the sitter can follow. Chats and photos are first extracted into a structured client profile. From the profile, the agent generates a visit SOP card with concrete on-site details, such as where the litter box is and how to feed. In the client’s home, “On-site mode” shows the SOP one step at a time: finish a step, tap once, move to the next. When every step is done, the checked items generate a care log in seconds, saved to that client’s profile.</p>
+
+        <h4>Onboarding Flow</h4>
+        <figure class="figure">
+          <img class="evidence-image" src="../../paw-diary/wireflow-home.webp" alt="Onboarding flow. The “Hand it to the agent” home screen takes a new client in two steps. Photos can be uploaded directly, or after choosing a scene, with a hint of what to photograph first; a wrong scene is fixed with one tap. When organizing finishes, the client profile opens directly. It is read-only by default, editing starts with the Edit button, and the save bar stays fixed at the bottom.">
+          <figcaption>New client in two steps: upload photos directly or by scene, then land on the finished client profile.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================= §5 Design System ============================= -->
+    <section class="section section--light" id="design-system">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§5</span></div>
+        <div class="section-title">
+          <h2>Design System</h2>
+        </div>
+        <p>The interface is designed to Apple’s Human Interface Guidelines.</p>
+        <img class="evidence-image" src="../../paw-diary/design-system.webp" alt="Design system overview: three token layers (primitive, semantic, component). Typography with Nunito and PingFang TC and a 7-step type scale with an 11pt minimum; a color system including a Danger red for destructive actions, with a design-token naming map; a 4pt spacing and grid system; corner radii, shadows, buttons and tags; and, following Apple HIG, the navigation bar, action sheet and 44pt touch targets.">
+      </div>
+    </section>
+
+    <!-- ============================= §6 IA and flows ============================= -->
+    <section class="section section--light" id="ia">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§6</span></div>
+        <div class="section-title">
+          <h2>Information architecture, flows and data</h2>
+          <p class="section-desc">How the knowledge, task and interface layers connect, and how data is stored and protected.</p>
+        </div>
+
+        <h3>Feature map</h3>
+        <p>The bottom navigation follows the order of a single job, in three tabs: “New booking” before the job, “Client cards” during the visit, and “Care log” after it.</p>
+        <div class="mm" role="img" aria-label="Feature map: three bottom-navigation tabs ordered by the timeline of a job. New booking before the job, Client cards during the visit, Care log after it, each expanding into its pages and features.">
+          <ul>
+            <li><span class="mm-root">AI Petsitter Agent</span><ul>
+              <li><span class="mm-tab"><small>Before the job</small>New booking</span><ul><li><span class="mm-page">Ask first</span><ul><li><span class="mm-leaf">Pick the questions to ask this time</span></li><li><span class="mm-leaf">Copy each one and paste it to the client</span></li><li><span class="mm-leaf">Add a frequent question</span></li></ul></li><li><span class="mm-page">Hand it to the agent</span><ul><li><span class="mm-leaf">Owner name: new or existing client</span></li><li><span class="mm-leaf">On-site photos: upload directly or pick a scene first</span></li><li><span class="mm-leaf">Client messages: chat screenshots + text</span></li><li><span class="mm-leaf">Done organizing <span class="fmap-jump">↗ Client profile</span></span></li></ul></li><li><span class="mm-page">Paste client messages</span><ul><li><span class="mm-leaf">Send straight to the agent</span></li></ul></li></ul></li>
+              <li><span class="mm-tab"><small>During the visit</small>Client cards</span><ul><li><span class="mm-page">Client list</span><ul><li><span class="mm-leaf">Search by owner name</span></li></ul></li><li><span class="mm-page">Shared client traits</span><ul><li><span class="mm-leaf">Common issues in similar client groups</span></li><li><span class="mm-leaf">Matching product recommendations</span></li></ul></li><li><span class="mm-page">Client profile</span><ul><li><span class="mm-leaf">Summary and follow-up messages</span></li><li><span class="mm-leaf">On-site SOP: edit, start the visit</span></li><li><span class="mm-leaf">On-site mode: one step at a time <span class="fmap-jump">↗ Care log</span></span></li><li><span class="mm-leaf">Profile card: basics, pets, service schedule</span></li><li><span class="mm-leaf">Logs: past logs, copy <span class="fmap-jump">↗ Care log</span></span></li><li><span class="mm-leaf">Rename owner</span></li></ul></li></ul></li>
+              <li><span class="mm-tab"><small>After the visit</small>Care log</span><ul><li><span class="mm-page">Choose a client</span><ul><li><span class="mm-leaf">Or none (not saved)</span></li></ul></li><li><span class="mm-page">Time of day</span><ul><li><span class="mm-leaf">Morning / evening, last selections loaded</span></li></ul></li><li><span class="mm-page">Check what happened</span><ul><li><span class="mm-leaf">Appetite rating and other options, plus details</span></li></ul></li><li><span class="mm-page">Generate today’s log</span><ul><li><span class="mm-leaf">Copy the text and paste it to the owner</span></li><li><span class="mm-leaf">Save to the client profile <span class="fmap-jump">↗ Client cards</span></span></li></ul></li></ul></li>
+            </ul></li>
+          </ul>
+        </div>
+        <p class="fmap-note">↗ marks a jump to another tab. These jumps link the three tabs into one complete job: organizing ends on the profile, the visit ends in the care log, and the log is saved back to the profile.</p>
+
+        <h3>IA: knowledge, task and interface layers</h3>
+        <div class="ia-diagram">
+          <div class="ia-layer">
+            <div class="ia-layer-title">Knowledge layer</div>
+            <div class="ia-items">
+              <span class="ia-item">Client profile card (personality / diet / health / emergency contact)</span>
+              <span class="ia-item">Service SOP card (litter box location / feeding method and other on-site details)</span>
+              <span class="ia-item">Past Q&amp;A records (follow-up exchanges, usual tone and wording)</span>
+            </div>
+          </div>
+          <div class="ia-connector">↓ Retrieve / generate ↓</div>
+          <div class="ia-layer">
+            <div class="ia-layer-title">Task layer</div>
+            <div class="ia-items">
+              <span class="ia-item">Auto-extract</span>
+              <span class="ia-item">On-site guidance</span>
+              <span class="ia-item">Instant reports</span>
+              <span class="ia-item">Revenue insights</span>
+            </div>
+          </div>
+          <div class="ia-connector">↓ Present ↓</div>
+          <div class="ia-layer">
+            <div class="ia-layer-title">Interface layer</div>
+            <div class="ia-items">
+              <span class="ia-item">Visit SOP cards</span>
+              <span class="ia-item">Care log</span>
+              <span class="ia-item">Upsell / product recommendations</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>Agent decision flow</h3>
+        <figure class="figure">
+          <img class="evidence-image" src="../../paw-diary/agent-flow.webp" alt="The agent’s decision flow. The sitter enters the owner’s name, on-site photos, and chat screenshots or text; the phone shrinks the photos and makes thumbnails first. Then, in parallel, code checks whether the owner is an existing client, and AI classifies the input once (Gemini call 1). Background information is extracted into the profile card (Gemini call 2) and on-site operations into the on-site SOP (Gemini call 3); both can run at the same time. Results are written back to the database and the vector is recomputed, code builds the summary from fixed sentence patterns, and the client’s profile opens. The earlier agent loop called Gemini about 9 times per run; the redesign calls it at most 3 times.">
+          <figcaption>Code handles client lookup, saving and the summary; AI is called only to classify, extract the profile and generate the SOP. Gemini calls per run: about 9 → at most 3.</figcaption>
+        </figure>
+
+        <h3>RAG architecture</h3>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-step-index">1</div>
+            <div class="flow-step-body">
+              <h4>Knowledge source</h4>
+              <p>One record per client: the profile card and on-site SOP, condensed into one passage on save</p>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">2</div>
+            <div class="flow-step-body">
+              <h4>Embedding</h4>
+              <p>Converted into a 1024-dimension vector with Voyage AI (voyage-3) and stored in Supabase pgvector</p>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">3</div>
+            <div class="flow-step-body">
+              <h4>Matching</h4>
+              <p>Cosine similarity between clients; clients at ≥ 0.6 form a group</p>
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-index">4</div>
+            <div class="flow-step-body">
+              <h4>Application</h4>
+              <p>The group’s records go to Gemini, which suggests add-ons that suit that group</p>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="quote">
+          <p>Embeddings use Voyage AI’s voyage-3 model, with vectors stored in a Supabase pgvector column. Every save (a new or updated profile card or SOP) condenses the client’s profile card into one passage (or the SOP text when there is no profile card yet), recomputes the vector and writes both back to the database. “Revenue insights” compares the similarity between all client vectors, groups clients at ≥ 0.6 (for example, cats that don’t drink enough water), and passes the whole group’s records to Gemini to suggest suitable add-ons. Checking whether new input belongs to an existing client is a direct lookup by owner name, with no vector search, which also saves one Voyage call.</p>
+        </blockquote>
+
+        <h3>Data and security</h3>
+        <p>The agent stores clients’ home addresses, photos of their homes, and key and door-access details. A leak would put clients’ home security at risk, so how data is stored and who can reach it is part of the design.</p>
+        <img class="evidence-image" src="../../paw-diary/data-arch.webp" width="1500" height="1164" loading="lazy" alt="Data architecture. The sitter’s phone connects over HTTPS to the server (Node.js on Render). The server handles login checks (10 failures from one IP locks it for 15 minutes), checks each upload’s real file type (JPG, PNG and WebP only, up to 10 MB), routes by account, and refuses to start in production without a password set; only the server holds the database key. Supabase has a production workspace and a demo workspace, each with a client table (owner name, profile card, on-site SOP, a separate care-log column, pgvector vector) and a private photo bucket; one script rebuilds the 4 demo clients. Protections: RLS on every table, 6-hour signed photo URLs created on each view, care logs added through a database function so they can’t be overwritten, and photos removed when a client is deleted. A pre-launch security code review found 10 issues, all fixed and verified one by one.">
+        <p><strong>How data is stored.</strong> The database is Supabase (PostgreSQL), with one row per client holding the profile card, on-site SOP, care logs and vector. Care logs originally shared a column with the profile card, so when AI regenerated the card it could overwrite earlier logs. I moved logs into their own column, added new entries through a database function, and wrote SQL to migrate every existing log, with none lost.</p>
+        <p><strong>Production and demo kept apart.</strong> People trying the demo must never see real clients. Instead of running a second system, the server switches to a different table and photo bucket based on the login account. Both sides share the same columns, so every feature change is made once. One script rebuilds the demo data.</p>
+        <p><strong>Pre-launch security review.</strong> A code review that included security found 10 issues. I decided how to handle each one, fixed all of them and verified the fixes in practice. The main ones:</p>
+        <ul>
+          <li>RLS (row-level security) is on for every table, so only the server can reach the data and the browser can’t read it directly.</li>
+          <li>The photo bucket is private. Each view creates a link that expires in 6 hours, so a leaked photo URL stops working quickly.</li>
+          <li>Uploads are checked for their real file type and size, not just the file extension.</li>
+          <li>Too many failed logins lock the account temporarily, blocking repeated password guessing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================= §7 Problem solving ============================= -->
+    <section class="section section--light" id="iteration">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§7</span></div>
+        <div class="section-title">
+          <h2>Problem solving</h2>
+          <p class="section-desc">Two problems found on real jobs: the root cause, the options compared, and the choice made.</p>
+        </div>
+
+        <article class="iter">
+          <div class="iter-head">
+            <span class="label">Example 1</span>
+            <h3>Organizing in 5 seconds, within the free AI quota</h3>
+          </div>
+          <dl class="iter-steps">
+            <dt>Found</dt>
+            <dd>Uploading 7 photos in a client’s home took more than a minute. The free quota allowed only about 20 calls a day, so two runs nearly used it up, and often not even one run finished.</dd>
+            <dt>Cause</dt>
+            <dd class="iter-insight">
+              <p>Breaking the flow apart showed that “slow” and “burning quota” had the same cause: <strong>AI was doing work it didn’t need to do.</strong></p>
+              <ul>
+                <li>Every step asked AI “what next?”, about 9 calls per run</li>
+                <li>Photos were uploaded at full size</li>
+                <li>The SOP started only after the profile card was finished</li>
+              </ul>
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <ul class="iter-compare">
+                <li><strong>Upgrade to a paid plan</strong><span>Fixes the quota only; the wait stays as long</span></li>
+                <li><strong>Switch to a model with a bigger quota</strong><span>The cause of the delay stays, and so does the wait</span></li>
+                <li class="is-chosen"><strong>Redesign the flow</strong><span>Give AI less work, solving speed and quota together</span></li>
+              </ul>
+            </dd>
+            <dt>Decision</dt>
+            <dd>Only three jobs really need AI: classifying the input, extracting the profile card and generating the SOP. Code now handles the existing-client check, saving and the summary. The profile card and SOP run in parallel, photos are shrunk on the phone first, and progress shows in stages while the sitter waits.</dd>
+            <dt>Result</dt>
+            <dd>
+              <div class="iter-metrics">
+                <div class="iter-metric">
+                  <span class="iter-metric-label">Gemini calls per run</span>
+                  <span class="iter-metric-value">About 9 → at most 3</span>
+                </div>
+                <div class="iter-metric">
+                  <span class="iter-metric-label">Uploading 7 photos</span>
+                  <span class="iter-metric-value">Over a minute → about 5 seconds</span>
+                </div>
+              </div>
+              <p class="iter-ref">The full flow is under “Agent decision flow” in §6.</p>
+            </dd>
+          </dl>
+        </article>
+
+        <article class="iter">
+          <div class="iter-head">
+            <span class="label">Example 2</span>
+            <h3>Sorting photos without AI guesswork</h3>
+          </div>
+          <div class="iter-body">
+            <dl class="iter-steps">
+              <dt>Found</dt>
+              <dd>On-site photos were often put in the wrong category, for example a water fountain shot too close, or clutter piled next to the litter box. SOP steps landed in the wrong section and had to be fixed by hand.</dd>
+              <dt>Cause</dt>
+              <dd class="iter-insight">
+                <p>AI could read the photos; what was missing was context. The sitter knows it’s the water fountain when taking the photo, but that knowledge never reached the AI. <strong>Rather than making AI guess better, let the person who knows the answer tell it with one tap.</strong></p>
+              </dd>
+              <dt>Options</dt>
+              <dd>
+                <ul class="iter-compare">
+                  <li><strong>Pick a scene for every photo</strong><span>Most accurate, but adds a step every time, against the product’s goal of being quick and easy</span></li>
+                  <li><strong>Direct upload only</strong><span>Simplest, but wrong categories have to be fixed by hand</span></li>
+                  <li class="is-chosen"><strong>Keep both</strong><span>Upload directly when in a hurry; pick a scene first for accuracy</span></li>
+                </ul>
+              </dd>
+              <dt>Decision</dt>
+              <dd>“Upload directly” sits at the top. Below it are six scenes: food, water, litter, cleaning, keys and access, and other. Before the photo is taken, each scene shows a hint of what to capture.</dd>
+              <dt>Result</dt>
+              <dd>Photos with a chosen scene go straight into that section of the SOP, with no AI guessing. A wrong category is fixed with one tap on the confirmation card.</dd>
+            </dl>
+            <img class="iter-image" src="../../paw-diary/iter-scene.webp" width="748" height="700" alt="The on-site photos block. At the top: upload photos directly and the agent decides the category. Below: or pick a scene before uploading for better accuracy, with six scenes: food, water, litter, cleaning, keys and access, and other.">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================= §8 Results ============================= -->
+    <section class="section section--light" id="verify">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§8</span></div>
+        <div class="section-title">
+          <h2>Results</h2>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <caption>Working by hand vs. with the AI Petsitter Agent (measured in my own use)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">By hand</th>
+                <th scope="col">With the agent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Area">Organizing time</td>
+                <td data-label="By hand">Grows with every client</td>
+                <td data-label="With the agent">Under 1/3</td>
+              </tr>
+              <tr>
+                <td data-label="Area">Looking up care details</td>
+                <td data-label="By hand">Flipping between memos and photos</td>
+                <td data-label="With the agent">Almost no searching</td>
+              </tr>
+              <tr>
+                <td data-label="Area">Care log</td>
+                <td data-label="By hand">Minutes of typing, often skipped</td>
+                <td data-label="With the agent">Check boxes + generate, under 1 minute</td>
+              </tr>
+              <tr>
+                <td data-label="Area">Business value</td>
+                <td data-label="By hand">Data never used again</td>
+                <td data-label="With the agent">Similar client groups found, ≥ 1 upsell converted</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h2>More work</h2>
+    <ul class="footer-list">
+      <li><a href="../">All case studies</a></li>
+      <li><a href="../../ecommerce-loyalty/">E-commerce Loyalty Program</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
