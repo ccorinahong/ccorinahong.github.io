@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-commerce Loyalty Program · Case Study · Corina Hong</title>
+<meta name="description" content="Rebuilding a B2B2C e-commerce platform: a configurable promotion engine, a campaign back office, a 3-step checkout and subscriptions.">
+<link rel="canonical" href="https://ccorinahong.github.io/en/ecommerce-loyalty/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ccorinahong.github.io/ecommerce-loyalty/">
+<link rel="alternate" hreflang="en" href="https://ccorinahong.github.io/en/ecommerce-loyalty/">
+<link rel="alternate" hreflang="x-default" href="https://ccorinahong.github.io/ecommerce-loyalty/">
+<meta name="author" content="Corina Hong">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Corina Hong Portfolio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:url" content="https://ccorinahong.github.io/en/ecommerce-loyalty/">
+<meta property="og:title" content="E-commerce Loyalty Program · Case Study · Corina Hong">
+<meta property="og:description" content="Rebuilding a B2B2C e-commerce platform: a configurable promotion engine, a campaign back office, a 3-step checkout and subscriptions.">
+<meta property="og:image" content="https://ccorinahong.github.io/ecommerce-loyalty/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ccorinahong.github.io/ecommerce-loyalty/img/og-cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "https://ccorinahong.github.io/en/ecommerce-loyalty/#case-study",
+  "name": "E-commerce Loyalty Program",
+  "description": "Rebuilding a B2B2C e-commerce platform: a configurable promotion engine, a campaign back office, a 3-step checkout and subscriptions.",
+  "url": "https://ccorinahong.github.io/en/ecommerce-loyalty/",
+  "image": "https://ccorinahong.github.io/ecommerce-loyalty/img/og-cover.jpg",
+  "inLanguage": "en",
+  "genre": "UX case study",
+  "translationOfWork": { "@id": "https://ccorinahong.github.io/ecommerce-loyalty/#case-study" },
+  "author": { "@type": "Person", "@id": "https://ccorinahong.github.io/#person", "name": "Corina Hong", "url": "https://ccorinahong.github.io/" },
+  "isPartOf": { "@id": "https://ccorinahong.github.io/#website" }
+}
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../">← All work</a><a class="lang-switch" href="../../ecommerce-loyalty/" hreflang="zh-Hant" lang="zh-Hant">中文</a></nav>
+
+<header class="site-header">
+  <div class="hero-inner">
+    <span class="kicker">B2B2C · SaaS · E-commerce</span>
+    <h1>E-commerce Loyalty Program</h1>
+    <figure class="figure" style="margin-top: var(--sp-5);">
+      <img class="evidence-image" src="../../ecommerce-loyalty/img/cover.avif" width="1536" height="1024" alt="The redesigned storefront on a phone: a product list with prices, quantity controls and add-to-cart buttons.">
+    </figure>
+    <div class="hero-cta">
+      <div>
+        <a class="hero-cta-link" href="https://www.nuskin.com.tw/content/home.html" target="_blank" rel="noopener">Visit the live site ↗</a>
+        <p class="hero-cta-note">Nu Skin Taiwan · nuskin.com.tw</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="toc-scroll">
+    <a href="#background">§1 Background</a>
+    <a href="#problem">§2 Problem</a>
+    <a href="#architecture">§3 Key decision</a>
+    <a href="#promotion">§4 Goal 1: Campaigns</a>
+    <a href="#checkout">§5 Goal 2: Checkout</a>
+    <a href="#subscription">§6 Goal 3: Subscription</a>
+    <a href="#results">§7 Results</a>
+  </div>
+</nav>
+
+<div class="layout layout--with-sidebar">
+  <aside class="toc-sidebar" aria-hidden="true">
+    <div class="toc-sidebar-title">Contents</div>
+    <ul>
+      <li><a href="#background">§1 Background</a></li>
+      <li><a href="#problem">§2 Problem</a></li>
+      <li><a href="#architecture">§3 Key decision</a></li>
+      <li><a href="#promotion">§4 Goal 1: Campaigns</a></li>
+      <li><a href="#checkout">§5 Goal 2: Checkout</a></li>
+      <li><a href="#subscription">§6 Goal 3: Subscription</a></li>
+      <li><a href="#results">§7 Results</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <!-- ============================= §1 Background ============================= -->
+    <section class="section section--light" id="background">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§1</span></div>
+        <div class="section-title"><h2>Background</h2></div>
+        <p>The e-commerce platform had been running for years, with features added one patch at a time and no systematic design behind them. The product team decided to rebuild it from scratch (0 to 1): the storefront shoppers use, and the back office that marketing and operations work in every day.</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/before-after.png" width="1138" height="968" alt="Before and after: the old storefront home page next to the redesigned one."></a>
+          <figcaption>Before and after the rebuild.</figcaption>
+        </figure>
+        <div class="card-grid card-grid--2" style="margin-top: var(--sp-5);">
+          <article class="card summary-card">
+            <span class="label">My role</span>
+            <p>Product Designer / PM. I defined requirements for the storefront and the promotion and subscription back office, wrote PRDs, flow charts and wireframes, and worked with engineers, QA and the marketing team from discovery through acceptance testing.</p>
+          </article>
+          <article class="card summary-card">
+            <span class="label">Results</span>
+            <p>Checkout completion +25%, subscription conversion +20%, bounce rate −30% (see §7).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= §2 Problem ============================= -->
+    <section class="section section--light" id="problem">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§2</span></div>
+        <div class="section-title"><h2>One root cause, felt on both sides</h2></div>
+        <div class="card-grid card-grid--2">
+          <article class="card">
+            <h3>Marketing waited on engineering</h3>
+            <ul>
+              <li>Every new campaign type (Buy A Get B, tiered discounts, new-product offers) needed engineering work. Launching one took 7 days.</li>
+              <li>Only one discount type was supported, so campaigns couldn’t vary.</li>
+              <li>Nobody outside engineering could check which offers stacked.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Shoppers dropped off before buying</h3>
+            <ul>
+              <li>A 10-step, desktop-only checkout with high drop-off.</li>
+              <li>One-time purchases only, with no way to buy on repeat.</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/old-site.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/old-site.jpg" width="1274" height="982" alt="Screens of the old e-commerce site before the rebuild." loading="lazy"></a>
+          <figcaption>The old site: desktop-only, with a long checkout and one discount type.</figcaption>
+        </figure>
+
+        <h3 style="margin-top: var(--sp-7); margin-bottom: var(--sp-3);">Goals</h3>
+        <div class="card-grid card-grid--3">
+          <article class="card goal-card">
+            <h4>Marketing launches campaigns without engineering</h4>
+            <p class="goal-where"><a href="#promotion">§4 Goal 1: Campaigns</a></p>
+          </article>
+          <article class="card goal-card">
+            <h4>Shoppers see the final price and check out in 3 steps</h4>
+            <p class="goal-where"><a href="#checkout">§5 Goal 2: Checkout</a></p>
+          </article>
+          <article class="card goal-card">
+            <h4>Shoppers can buy on repeat</h4>
+            <p class="goal-where"><a href="#subscription">§6 Goal 3: Subscription</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= §3 Architecture ============================= -->
+    <section class="section section--light" id="architecture">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§3</span></div>
+        <div class="section-title">
+          <h2>The key decision: one promotion engine</h2>
+          <p class="section-desc">Fix the root cause once, and both sides benefit.</p>
+        </div>
+        <p>If the rules live in one place, marketing can change them without a code release, and the storefront always reads the same rules to calculate prices. So before designing any screens, I mapped how the storefront, the back office and the services behind them connect, with the promotion engine at the center.</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/system-architecture.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/system-architecture.png" width="2000" height="1112" alt="System architecture: the storefront asks one promotion engine for prices and places orders; the back office saves rules to the engine and sets subscription plans; member tiers feed the engine; orders go out to the payment gateway and logistics. Subscriptions sit apart with their own orders and rewards."></a>
+          <figcaption>Blue marks the rules path: rules are saved in the back office, not written in code. Click to enlarge.</figcaption>
+        </figure>
+        <h4>Key data flows</h4>
+        <ol>
+          <li><strong>Campaign setup:</strong> the back office saves the rules → the promotion engine applies them on the storefront from the start date</li>
+          <li><strong>Checkout:</strong> cart → the promotion engine calculates the final price → order created → the payment gateway confirms → logistics receives the shipment</li>
+          <li><strong>Subscription:</strong> a separate flow with its own orders and its own rewards, outside the promotion engine (§6)</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================= §4 Promotion engine ============================= -->
+    <section class="section section--light" id="promotion">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§4</span></div>
+        <div class="section-title">
+          <h2>Goal 1: Marketing launches campaigns without engineering</h2>
+          <p class="section-desc">Turning every promotion into a rule marketing can build, combine and launch.</p>
+        </div>
+        <p>To take engineering out of the loop, marketing needed to do three things on their own: build a campaign, know how it combines with other offers, and launch it safely.</p>
+
+        <h3 style="margin-top: var(--sp-6);">1. Build: four blocks for every campaign</h3>
+        <p>Every promotion is built from the same four blocks, so a new campaign type becomes a new combination instead of new code.</p>
+        <ul>
+          <li><strong>Condition:</strong> cart amount, quantity, specific products, member tier, first purchase</li>
+          <li><strong>Benefit:</strong> amount off, percentage off, free gift, add-on price, free shipping</li>
+          <li><strong>Scope:</strong> all products, a category or specific SKUs, with exclusions</li>
+          <li><strong>Limits:</strong> campaign period, uses per order and per member, total quota</li>
+        </ul>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/wf-rule-builder.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/wf-rule-builder.png" alt="Reconstructed wireframe of the rule builder: a Buy A Get B campaign set up with four blocks (condition, benefit, scope, limits), a plain-language rule summary and a link to the shared stacking rules." loading="lazy"></a>
+          <figcaption>Reconstructed wireframe: the rule builder, set up for Buy A Get B.</figcaption>
+          <ol class="figure-notes figure-notes--axure">
+            <li>Every campaign type uses the same four blocks. Buy A Get B is one combination: condition “cart contains A”, benefit “B for free”, limit “1 per order”.</li>
+            <li>A plain-language summary updates as fields change, so marketers can check what they built without reading the rule fields one by one.</li>
+            <li>Stacking isn’t set per campaign. Every campaign follows one shared rule table, which keeps the final price predictable.</li>
+          </ol>
+        </figure>
+        <p>Before designing the builder, I checked that every promotion type marketing asked for fits the four blocks: coupons (cash, product-specific), campaigns (add-on purchase, gift with purchase, Buy A Get B, free shipping) and other incentives (reward coupons, free shipping vouchers).</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/promotion-ia.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/promotion-ia.jpg" width="604" height="982" alt="Information architecture map of every promotion type and its rules." loading="lazy"></a>
+          <figcaption>Every promotion type mapped into one structure before any screen was designed.</figcaption>
+        </figure>
+
+        <h3 style="margin-top: var(--sp-7);">2. Combine: one table for stacking</h3>
+        <p>Instead of deciding stacking campaign by campaign, one rule table defines which promotions combine and a fixed calculation order. Engineering built the engine from it and QA tested against it. The same fixed order is what lets shoppers see a predictable final price (§5).</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/wf-stacking-rules.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/wf-stacking-rules.png" alt="Reconstructed wireframe of the stacking rules page: a matrix of which promotions combine, how each is applied, a locked calculation order of coupons, campaigns, reward coupons, then shipping, and a minimum order amount." loading="lazy"></a>
+          <figcaption>Reconstructed wireframe: stacking rules and the fixed calculation order.</figcaption>
+          <ol class="figure-notes figure-notes--axure">
+            <li>One table answers “can these two be used together?” for every pair of promotion types.</li>
+            <li>Campaigns apply on their own; coupons and reward coupons wait for the shopper.</li>
+            <li>The calculation order is fixed: coupons, then campaigns, then reward coupons, then shipping. The same cart always gets the same total.</li>
+            <li>A minimum order amount stops stacked discounts from pushing a total too low.</li>
+          </ol>
+        </figure>
+
+        <h3 style="margin-top: var(--sp-7);">3. Launch safely: checks before and after going live</h3>
+        <p>With engineering no longer reviewing every campaign, the back office has to catch mistakes itself. Before scheduling, the editor warns about overlapping campaigns and lets operators preview a sample cart.</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/wf-guardrails.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/wf-guardrails.png" alt="Reconstructed wireframe of the campaign review screen: a warning that the campaign overlaps with another on the same product and dates, and a sample-cart preview that shows each discount in the fixed order and checks the minimum order amount." loading="lazy"></a>
+          <figcaption>Reconstructed wireframe: overlap warning and price preview before scheduling.</figcaption>
+          <ol class="figure-notes figure-notes--axure">
+            <li>The editor checks other campaigns on the same products and dates, and flags any overlap before scheduling.</li>
+            <li>Operators test a sample cart and see each step of the calculation in the fixed order.</li>
+            <li>Every preview is checked against the minimum order amount.</li>
+          </ol>
+        </figure>
+        <p>After that, every campaign follows the same lifecycle, and each role can only do what its job needs.</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/campaign-lifecycle.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/campaign-lifecycle.png" alt="Campaign lifecycle: Draft, then Scheduled, then Live on the start date; Live can be paused and resumed; it ends on the end date or when stopped." loading="lazy"></a>
+          <figcaption>Storefront prices only change while a campaign is Live.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/roles-permissions.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/roles-permissions.png" alt="Permission matrix: marketing creates, edits and schedules campaigns and views reports; operations managers pause or stop live campaigns and view reports; customer service issues a coupon to one member within a set limit; admins manage accounts and roles." loading="lazy"></a>
+          <figcaption>Customer service can issue coupons, but only within a set limit.</figcaption>
+        </figure>
+
+        <h3 style="margin-top: var(--sp-7);">On the storefront</h3>
+        <p>How each promotion type appears to shoppers, annotated for engineering:</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/marketing-flows.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/marketing-flows.jpg" width="1126" height="1084" alt="Annotated storefront flows showing how each promotion type appears to shoppers." loading="lazy"></a>
+          <figcaption>How each promotion appears on the storefront, annotated for engineering.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================= §5 Checkout ============================= -->
+    <section class="section section--light" id="checkout">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§5</span></div>
+        <div class="section-title">
+          <h2>Goal 2: Shoppers see the final price and check out in 3 steps</h2>
+        </div>
+        <h4>Before: where shoppers dropped off</h4>
+        <p>The old checkout ran on desktop only and put every form on its own page. Shoppers filled in ten pages before they saw what they would pay.</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/wf-checkout-before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/wf-checkout-before-after.png" width="2400" height="680" alt="Reconstructed wireframe of the checkout before the rebuild: ten pages, one form each, with the total shown only on the last page." loading="lazy"></a>
+          <figcaption>Reconstructed wireframe: the original screens are no longer available.</figcaption>
+          <ol class="figure-notes figure-notes--axure">
+            <li>Only one discount type existed: a single code field, deep in the flow.</li>
+            <li>The total appeared for the first time on page 10, after every form was filled in.</li>
+          </ol>
+        </figure>
+
+        <h4 style="margin-top: var(--sp-6);">After: each pain point, fixed</h4>
+        <div class="card-grid card-grid--2">
+          <article class="card"><span class="label">Before: price only on page 10</span><p><strong>After: Price from the start.</strong> The product page shows the price and how much the discount saves. The cart shows the subtotal and how close the order is to free shipping.</p></article>
+          <article class="card"><span class="label">Before: one form per page, 10 pages</span><p><strong>After: Three pages.</strong> Delivery, invoice and contact details share one confirm page.</p></article>
+          <article class="card"><span class="label">Before: one discount code, on page 8</span><p><strong>After: Promotions up front.</strong> Campaigns from the promotion engine (§4) apply automatically and show on the product page, so shoppers don’t hunt for a code.</p></article>
+          <article class="card"><span class="label">Before: options found late, desktop only</span><p><strong>After: Decided on the product page, built for mobile.</strong> Delivery options (home or convenience-store pickup) and payment options (one-time or installments) are shown before the cart.</p></article>
+        </div>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/shopping-process.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/shopping-process.png" width="1380" height="624" alt="The redesigned checkout in three steps on mobile: cart, confirm information, payment success." loading="lazy"></a>
+          <figcaption>From product page to payment: cart, confirm order, pay.</figcaption>
+        </figure>
+        <ol>
+          <li><strong>Cart:</strong> choose which items to buy, change quantities, and see stock notes, the subtotal and progress toward free shipping.</li>
+          <li><strong>Confirm order:</strong> delivery method and pickup store, invoice details and contact details on one page.</li>
+          <li><strong>Pay:</strong> one-time payment or installments, with saved cards, followed by a confirmation page with the order summary.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================= §6 Subscription ============================= -->
+    <section class="section section--light" id="subscription">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§6</span></div>
+        <div class="section-title">
+          <h2>Goal 3: Shoppers can buy on repeat</h2>
+          <p class="section-desc">A contract with its own orders, rewards and payments.</p>
+        </div>
+        <p>A subscription (enJoy) is a contract, not a one-time purchase, and it runs on different rules: its own promotions, and a NT$2,000 minimum to ship in Taiwan, where a one-time order ships at any amount with a shipping fee. So I designed it as its own flow with its own orders in the back office, which kept the one-time checkout at 3 steps. Shoppers start from the subscription page on the home page, or with “Join enJoy” on any product page.</p>
+
+        <h3 style="margin-top: var(--sp-6);">1. Contract: set up in 3 steps</h3>
+        <p>A subscription asks for more than a purchase: where to ship, how often, whether to use rewards, and how to pay every cycle. All of it fits into three steps:</p>
+        <ol>
+          <li>Choose the contract products</li>
+          <li>Fill in the details: shipping address, delivery frequency, whether to apply reward coupons automatically, and payment</li>
+          <li>Confirm the order</li>
+        </ol>
+        <p>After that, shoppers can pause or cancel at any time.</p>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/subscription-flow.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/subscription-flow.jpg" width="2704" height="1808" alt="Mobile screens of the subscription flow." loading="lazy"></a>
+          <figcaption>The subscription flow on mobile.</figcaption>
+        </figure>
+
+        <h3 style="margin-top: var(--sp-6);">2. Wallet: points issued as reward coupons</h3>
+        <p>Each enJoy order earns up to 20% back. It works like loyalty points, but it is issued as reward coupons (called enJoy coupons in the product), and they expire. Shoppers need to know what they have, and use it without thinking about it.</p>
+        <ul>
+          <li>Reward coupons sit in the same coupon wallet as every other coupon, showing what was earned, used and expired.</li>
+          <li>On a subscription, one checkbox applies them automatically every cycle.</li>
+          <li>In a one-time checkout, shoppers can use them too, picking which coupon to apply.</li>
+        </ul>
+
+        <h3 style="margin-top: var(--sp-6);">3. Payment: charged every cycle</h3>
+        <p>A subscription is charged every cycle, so asking for card details each time would break it.</p>
+        <ul>
+          <li>Shoppers save their card once (“Remember this card for faster checkout next time”).</li>
+          <li>Each cycle is then charged to the saved card automatically.</li>
+        </ul>
+        <h3 style="margin-top: var(--sp-6);">4. Milestone rewards: triggered by order history</h3>
+        <p>Handing out loyalty rewards by hand doesn’t scale, and subscribers need a reason to keep going.</p>
+        <ul>
+          <li>I defined the reward rules as automatic triggers based on each subscriber’s enJoy orders: free shipping on the 3rd order, a gift on the 7th.</li>
+          <li>The rules are built into the system, so routine rewards go out with no manual work from the operations team.</li>
+        </ul>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/enjoy-triggers.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/enjoy-triggers.png" width="2000" height="1096" alt="Automatic triggers for enJoy subscribers: every order earns reward coupons, with free shipping on the 3rd order and a gift on the 7th; contract status, fulfilment, and payment and reward events each send the subscriber an in-app message or SMS." loading="lazy"></a>
+          <figcaption>Milestone rewards and the contract events that send automatic notifications.</figcaption>
+        </figure>
+        <!-- HIDDEN: no matching text yet
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/campaign-screens.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/campaign-screens.png" width="1658" height="1034" alt="Mobile screens of the enJoy subscription." loading="lazy"></a>
+          <figcaption>enJoy subscription screens on mobile.</figcaption>
+        </figure>
+        -->
+      </div>
+    </section>
+
+    <!-- ============================= §7 Results ============================= -->
+    <section class="section section--light" id="results">
+      <div class="section-inner">
+        <div class="section-eyebrow"><span class="section-num">§7</span></div>
+        <div class="section-title"><h2>Results &amp; learnings</h2></div>
+        <div class="card-grid card-grid--3">
+          <article class="card goal-card">
+            <span class="label">Goal 1 · Marketing</span>
+            <p>Campaign launch time:<br><strong>7 days → under 30 minutes</strong></p>
+            <p class="goal-where">Plus lower design and development cost for every future campaign</p>
+          </article>
+          <article class="card goal-card">
+            <span class="label">Goal 2 · Checkout</span>
+            <p><strong>+25%</strong> checkout completion<br><strong>−30%</strong> bounce rate</p>
+          </article>
+          <article class="card goal-card">
+            <span class="label">Goal 3 · Subscription</span>
+            <p><strong>+20%</strong> subscription conversion</p>
+            <p class="goal-where">One-time purchases and subscriptions now run in parallel</p>
+          </article>
+        </div>
+        <figure class="figure">
+          <a href="../../ecommerce-loyalty/img/app-screens.png" target="_blank" rel="noopener"><img class="evidence-image" src="../../ecommerce-loyalty/img/app-screens.png" width="1080" height="1080" alt="Five redesigned mobile app screens." loading="lazy"></a>
+          <figcaption>The redesigned mobile experience.</figcaption>
+        </figure>
+        <h4 style="margin-top: var(--sp-6);">What I learned</h4>
+        <p>Great design is not just about usability; it’s also a lever for business growth. By understanding what users value when they decide to buy, I turned complex loyalty mechanics and marketing strategies into clear, actionable product experiences.</p>
+        <p>I also practiced cross-functional collaboration, balancing user needs, marketing goals and operational constraints while keeping the interface clean.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h2>More work</h2>
+    <ul class="footer-list">
+      <li><a href="../">All case studies</a></li>
+      <li><a href="../paw-diary/">AI Petsitter Agent (毛管家)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E-commerce Loyalty Program · Case Study · Corina Hong</title>
-<meta name="description" content="Rebuilding a B2B2C e-commerce platform: a configurable promotion engine, a campaign back office, a 3-step checkout and subscriptions.">
+<title>E-commerce Loyalty Program · 產品設計案例 · Corina Hong</title>
+<meta name="description" content="B2B2C 電商平台從零重建：可設定的促銷規則引擎、活動後台、三步驟結帳與定期購。Corina Hong 的產品設計案例。">
 <link rel="canonical" href="https://ccorinahong.github.io/ecommerce-loyalty/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ccorinahong.github.io/ecommerce-loyalty/">
+<link rel="alternate" hreflang="en" href="https://ccorinahong.github.io/en/ecommerce-loyalty/">
+<link rel="alternate" hreflang="x-default" href="https://ccorinahong.github.io/ecommerce-loyalty/">
 <meta name="author" content="Corina Hong">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Corina Hong Portfolio">
-<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Corina Hong 作品集">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://ccorinahong.github.io/ecommerce-loyalty/">
-<meta property="og:title" content="E-commerce Loyalty Program · Case Study · Corina Hong">
-<meta property="og:description" content="Rebuilding a B2B2C e-commerce platform: a configurable promotion engine, a campaign back office, a 3-step checkout and subscriptions.">
+<meta property="og:title" content="E-commerce Loyalty Program · 產品設計案例 · Corina Hong">
+<meta property="og:description" content="B2B2C 電商平台從零重建：可設定的促銷規則引擎、活動後台、三步驟結帳與定期購。">
 <meta property="og:image" content="https://ccorinahong.github.io/ecommerce-loyalty/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,11 +28,12 @@
   "@type": "CreativeWork",
   "@id": "https://ccorinahong.github.io/ecommerce-loyalty/#case-study",
   "name": "E-commerce Loyalty Program",
-  "description": "Rebuilding a B2B2C e-commerce platform: a configurable promotion engine, a campaign back office, a 3-step checkout and subscriptions.",
+  "description": "B2B2C 電商平台從零重建：可設定的促銷規則引擎、活動後台、三步驟結帳與定期購。",
   "url": "https://ccorinahong.github.io/ecommerce-loyalty/",
   "image": "https://ccorinahong.github.io/ecommerce-loyalty/img/og-cover.jpg",
-  "inLanguage": "en",
+  "inLanguage": "zh-Hant",
   "genre": "UX case study",
+  "workTranslation": { "@id": "https://ccorinahong.github.io/en/ecommerce-loyalty/#case-study" },
   "author": { "@type": "Person", "@id": "https://ccorinahong.github.io/#person", "name": "Corina Hong", "url": "https://ccorinahong.github.io/" },
   "isPartOf": { "@id": "https://ccorinahong.github.io/#website" }
 }
@@ -36,339 +41,333 @@
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Site"><a href="../en/">← All work</a><a class="lang-switch" href="../" hreflang="zh-Hant" lang="zh-Hant" title="此案例只有英文版，前往中文首頁">中文首頁</a></nav>
+<nav class="site-nav" aria-label="網站導覽"><a href="../index.html">← 所有作品</a><a class="lang-switch" href="../en/ecommerce-loyalty/" hreflang="en" lang="en">English</a></nav>
 
 <header class="site-header">
   <div class="hero-inner">
     <span class="kicker">B2B2C · SaaS · E-commerce</span>
     <h1>E-commerce Loyalty Program</h1>
     <figure class="figure" style="margin-top: var(--sp-5);">
-      <img class="evidence-image" src="img/cover.avif" width="1536" height="1024" alt="The redesigned storefront on a phone: a product list with prices, quantity controls and add-to-cart buttons.">
+      <img class="evidence-image" src="img/cover.avif" width="1536" height="1024" alt="改版後的手機購物畫面：商品列表、價格、數量調整和加入購物車按鈕。">
     </figure>
     <div class="hero-cta">
       <div>
-        <a class="hero-cta-link" href="https://www.nuskin.com.tw/content/home.html" target="_blank" rel="noopener">Visit the live site ↗</a>
-        <p class="hero-cta-note">Nu Skin Taiwan · nuskin.com.tw</p>
+        <a class="hero-cta-link" href="https://www.nuskin.com.tw/content/home.html" target="_blank" rel="noopener">前往正式網站 ↗</a>
+        <p class="hero-cta-note">Nu Skin 台灣 · nuskin.com.tw</p>
       </div>
     </div>
   </div>
 </header>
 
-<nav class="toc" aria-label="Sections">
+<nav class="toc" aria-label="章節目錄">
   <div class="toc-scroll">
-    <a href="#background">§1 Background</a>
-    <a href="#problem">§2 Problem</a>
-    <a href="#architecture">§3 Key decision</a>
-    <a href="#promotion">§4 Goal 1: Campaigns</a>
-    <a href="#checkout">§5 Goal 2: Checkout</a>
-    <a href="#subscription">§6 Goal 3: Subscription</a>
-    <a href="#results">§7 Results</a>
+    <a href="#background">§1 背景</a>
+    <a href="#problem">§2 問題</a>
+    <a href="#architecture">§3 關鍵決策</a>
+    <a href="#promotion">§4 目標一：活動</a>
+    <a href="#checkout">§5 目標二：結帳</a>
+    <a href="#subscription">§6 目標三：定期購</a>
+    <a href="#results">§7 成果</a>
   </div>
 </nav>
 
 <div class="layout layout--with-sidebar">
   <aside class="toc-sidebar" aria-hidden="true">
-    <div class="toc-sidebar-title">Contents</div>
+    <div class="toc-sidebar-title">目錄</div>
     <ul>
-      <li><a href="#background">§1 Background</a></li>
-      <li><a href="#problem">§2 Problem</a></li>
-      <li><a href="#architecture">§3 Key decision</a></li>
-      <li><a href="#promotion">§4 Goal 1: Campaigns</a></li>
-      <li><a href="#checkout">§5 Goal 2: Checkout</a></li>
-      <li><a href="#subscription">§6 Goal 3: Subscription</a></li>
-      <li><a href="#results">§7 Results</a></li>
+      <li><a href="#background">§1 背景</a></li>
+      <li><a href="#problem">§2 問題</a></li>
+      <li><a href="#architecture">§3 關鍵決策</a></li>
+      <li><a href="#promotion">§4 目標一：活動</a></li>
+      <li><a href="#checkout">§5 目標二：結帳</a></li>
+      <li><a href="#subscription">§6 目標三：定期購</a></li>
+      <li><a href="#results">§7 成果</a></li>
     </ul>
   </aside>
 
   <main>
 
-    <!-- ============================= §1 Background ============================= -->
+    <!-- ============================= §1 背景 ============================= -->
     <section class="section section--light" id="background">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§1</span></div>
-        <div class="section-title"><h2>Background</h2></div>
-        <p>The e-commerce platform had been running for years, with features added one patch at a time and no systematic design behind them. The product team decided to rebuild it from scratch (0 to 1): the storefront shoppers use, and the back office that marketing and operations work in every day.</p>
+        <div class="section-title"><h2>背景</h2></div>
+        <p>這個電商平台已經營運多年，功能一次一次補上去，背後沒有系統性的設計。產品團隊決定從零重建：包含消費者使用的購物前台，以及行銷和營運人員每天操作的後台。</p>
         <figure class="figure">
-          <a href="img/before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/before-after.png" width="1138" height="968" alt="Before and after: the old storefront home page next to the redesigned one."></a>
-          <figcaption>Before and after the rebuild.</figcaption>
+          <a href="img/before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/before-after.png" width="1138" height="968" alt="改版前後對照：舊版購物網站首頁與重新設計後的首頁。"></a>
+          <figcaption>重建前後對照。</figcaption>
         </figure>
         <div class="card-grid card-grid--2" style="margin-top: var(--sp-5);">
           <article class="card summary-card">
-            <span class="label">My role</span>
-            <p>Product Designer / PM. I defined requirements for the storefront and the promotion and subscription back office, wrote PRDs, flow charts and wireframes, and worked with engineers, QA and the marketing team from discovery through acceptance testing.</p>
+            <span class="label">我的角色</span>
+            <p>Product Designer / PM。負責定義購物前台、促銷與定期購後台的需求，撰寫 PRD、流程圖和 Wireframe，並從需求探索到驗收測試，與工程、QA 和行銷團隊合作。</p>
           </article>
           <article class="card summary-card">
-            <span class="label">Results</span>
-            <p>Checkout completion +25%, subscription conversion +20%, bounce rate −30% (see §7).</p>
+            <span class="label">成果</span>
+            <p>結帳完成率 +25%、定期購轉換率 +20%、跳出率 −30%（見 §7）。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================= §2 Problem ============================= -->
+    <!-- ============================= §2 問題 ============================= -->
     <section class="section section--light" id="problem">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§2</span></div>
-        <div class="section-title"><h2>One root cause, felt on both sides</h2></div>
+        <div class="section-title"><h2>同一個根本原因，兩邊都受影響</h2></div>
         <div class="card-grid card-grid--2">
           <article class="card">
-            <h3>Marketing waited on engineering</h3>
+            <h3>行銷要等工程</h3>
             <ul>
-              <li>Every new campaign type (Buy A Get B, tiered discounts, new-product offers) needed engineering work. Launching one took 7 days.</li>
-              <li>Only one discount type was supported, so campaigns couldn’t vary.</li>
-              <li>Nobody outside engineering could check which offers stacked.</li>
+              <li>每一種新的活動類型（買 A 送 B、階梯折扣、新品優惠）都要工程開發，上一檔活動要 7 天。</li>
+              <li>只支援一種折扣類型，活動變不出花樣。</li>
+              <li>哪些優惠可以疊加，只有工程知道。</li>
             </ul>
           </article>
           <article class="card">
-            <h3>Shoppers dropped off before buying</h3>
+            <h3>消費者還沒買就離開</h3>
             <ul>
-              <li>A 10-step, desktop-only checkout with high drop-off.</li>
-              <li>One-time purchases only, with no way to buy on repeat.</li>
+              <li>結帳要 10 步，而且只有桌機版，流失率高。</li>
+              <li>只能單次購買，沒辦法定期回購。</li>
             </ul>
           </article>
         </div>
         <figure class="figure">
-          <a href="img/old-site.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/old-site.jpg" width="1274" height="982" alt="Screens of the old e-commerce site before the rebuild." loading="lazy"></a>
-          <figcaption>The old site: desktop-only, with a long checkout and one discount type.</figcaption>
+          <a href="img/old-site.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/old-site.jpg" width="1274" height="982" alt="重建前的舊版電商網站畫面。" loading="lazy"></a>
+          <figcaption>舊版網站：只有桌機版、結帳流程長、只有一種折扣。</figcaption>
         </figure>
 
-        <h3 style="margin-top: var(--sp-7); margin-bottom: var(--sp-3);">Goals</h3>
+        <h3 style="margin-top: var(--sp-7); margin-bottom: var(--sp-3);">目標</h3>
         <div class="card-grid card-grid--3">
           <article class="card goal-card">
-            <h4>Marketing launches campaigns without engineering</h4>
-            <p class="goal-where"><a href="#promotion">§4 Goal 1: Campaigns</a></p>
+            <h4>行銷不靠工程就能上活動</h4>
+            <p class="goal-where"><a href="#promotion">§4 目標一：活動</a></p>
           </article>
           <article class="card goal-card">
-            <h4>Shoppers see the final price and check out in 3 steps</h4>
-            <p class="goal-where"><a href="#checkout">§5 Goal 2: Checkout</a></p>
+            <h4>消費者先看到最終價格，3 步完成結帳</h4>
+            <p class="goal-where"><a href="#checkout">§5 目標二：結帳</a></p>
           </article>
           <article class="card goal-card">
-            <h4>Shoppers can buy on repeat</h4>
-            <p class="goal-where"><a href="#subscription">§6 Goal 3: Subscription</a></p>
+            <h4>消費者可以定期回購</h4>
+            <p class="goal-where"><a href="#subscription">§6 目標三：定期購</a></p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============================= §3 Architecture ============================= -->
+    <!-- ============================= §3 架構 ============================= -->
     <section class="section section--light" id="architecture">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§3</span></div>
         <div class="section-title">
-          <h2>The key decision: one promotion engine</h2>
-          <p class="section-desc">Fix the root cause once, and both sides benefit.</p>
+          <h2>關鍵決策：一個促銷引擎</h2>
+          <p class="section-desc">根本原因解決一次，兩邊一起受益。</p>
         </div>
-        <p>If the rules live in one place, marketing can change them without a code release, and the storefront always reads the same rules to calculate prices. So before designing any screens, I mapped how the storefront, the back office and the services behind them connect, with the promotion engine at the center.</p>
+        <p>規則集中在同一個地方，行銷就能不經過程式發版直接修改，前台算價格時也永遠讀同一套規則。所以在設計任何畫面之前，我先畫出前台、後台和背後各服務怎麼串接，把促銷引擎放在中心。</p>
         <figure class="figure">
-          <a href="img/system-architecture.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/system-architecture.png" width="2000" height="1112" alt="System architecture: the storefront asks one promotion engine for prices and places orders; the back office saves rules to the engine and sets subscription plans; member tiers feed the engine; orders go out to the payment gateway and logistics. Subscriptions sit apart with their own orders and rewards."></a>
-          <figcaption>Blue marks the rules path: rules are saved in the back office, not written in code. Click to enlarge.</figcaption>
+          <a href="img/system-architecture.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/system-architecture.png" width="2000" height="1112" alt="系統架構：前台向同一個促銷引擎取得價格並建立訂單；後台把規則存進引擎、設定定期購方案；會員等級提供給引擎；訂單送往金流和物流。定期購獨立運作，有自己的訂單和回饋。"></a>
+          <figcaption>藍色是規則的路徑：規則存在後台，不寫在程式裡。點擊可放大。</figcaption>
         </figure>
-        <h4>Key data flows</h4>
+        <h4>主要資料流</h4>
         <ol>
-          <li><strong>Campaign setup:</strong> the back office saves the rules → the promotion engine applies them on the storefront from the start date</li>
-          <li><strong>Checkout:</strong> cart → the promotion engine calculates the final price → order created → the payment gateway confirms → logistics receives the shipment</li>
-          <li><strong>Subscription:</strong> a separate flow with its own orders and its own rewards, outside the promotion engine (§6)</li>
+          <li><strong>建立活動：</strong>後台儲存規則 → 促銷引擎從開始日起套用到前台</li>
+          <li><strong>結帳：</strong>購物車 → 促銷引擎算出最終價格 → 建立訂單 → 金流確認 → 物流出貨</li>
+          <li><strong>定期購：</strong>獨立流程，有自己的訂單和回饋，不經過促銷引擎（§6）</li>
         </ol>
       </div>
     </section>
 
-    <!-- ============================= §4 Promotion engine ============================= -->
+    <!-- ============================= §4 促銷引擎 ============================= -->
     <section class="section section--light" id="promotion">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§4</span></div>
         <div class="section-title">
-          <h2>Goal 1: Marketing launches campaigns without engineering</h2>
-          <p class="section-desc">Turning every promotion into a rule marketing can build, combine and launch.</p>
+          <h2>目標一：行銷不靠工程就能上活動</h2>
+          <p class="section-desc">把每一種促銷都變成行銷能自己建立、組合和上架的規則。</p>
         </div>
-        <p>To take engineering out of the loop, marketing needed to do three things on their own: build a campaign, know how it combines with other offers, and launch it safely.</p>
+        <p>要讓工程不再是必經關卡，行銷必須能自己做到三件事：建立活動、知道它會跟哪些優惠疊加、安全地上線。</p>
 
-        <h3 style="margin-top: var(--sp-6);">1. Build: four blocks for every campaign</h3>
-        <p>Every promotion is built from the same four blocks, so a new campaign type becomes a new combination instead of new code.</p>
+        <h3 style="margin-top: var(--sp-6);">1. 建立：每檔活動都由四個區塊組成</h3>
+        <p>所有促銷都用同樣的四個區塊組成，新的活動類型只是新的組合，不需要寫新的程式。</p>
         <ul>
-          <li><strong>Condition:</strong> cart amount, quantity, specific products, member tier, first purchase</li>
-          <li><strong>Benefit:</strong> amount off, percentage off, free gift, add-on price, free shipping</li>
-          <li><strong>Scope:</strong> all products, a category or specific SKUs, with exclusions</li>
-          <li><strong>Limits:</strong> campaign period, uses per order and per member, total quota</li>
+          <li><strong>條件：</strong>購物車金額、數量、指定商品、會員等級、首購</li>
+          <li><strong>優惠：</strong>折抵金額、打折、贈品、加價購、免運</li>
+          <li><strong>範圍：</strong>全館、分類或指定 SKU，可設定排除</li>
+          <li><strong>限制：</strong>活動期間、每筆訂單和每位會員的使用次數、總名額</li>
         </ul>
         <figure class="figure">
-          <a href="img/wf-rule-builder.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-rule-builder.png" alt="Reconstructed wireframe of the rule builder: a Buy A Get B campaign set up with four blocks (condition, benefit, scope, limits), a plain-language rule summary and a link to the shared stacking rules." loading="lazy"></a>
-          <figcaption>Reconstructed wireframe: the rule builder, set up for Buy A Get B.</figcaption>
+          <a href="img/wf-rule-builder.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-rule-builder.png" alt="重繪的規則設定 Wireframe：以四個區塊（條件、優惠、範圍、限制）設定一檔買 A 送 B 活動，旁邊有白話的規則摘要，以及共用疊加規則的連結。" loading="lazy"></a>
+          <figcaption>重繪 Wireframe：規則設定頁，設定為買 A 送 B。</figcaption>
           <ol class="figure-notes figure-notes--axure">
-            <li>Every campaign type uses the same four blocks. Buy A Get B is one combination: condition “cart contains A”, benefit “B for free”, limit “1 per order”.</li>
-            <li>A plain-language summary updates as fields change, so marketers can check what they built without reading the rule fields one by one.</li>
-            <li>Stacking isn’t set per campaign. Every campaign follows one shared rule table, which keeps the final price predictable.</li>
+            <li>每種活動類型都用同樣的四個區塊。買 A 送 B 是其中一種組合：條件「購物車有 A」、優惠「B 免費」、限制「每筆訂單 1 次」。</li>
+            <li>欄位一改，白話摘要就跟著更新，行銷不用逐一讀規則欄位，就能確認自己設定了什麼。</li>
+            <li>疊加不在每檔活動各自設定。所有活動都遵守同一張規則表，最終價格才可預期。</li>
           </ol>
         </figure>
-        <p>Before designing the builder, I checked that every promotion type marketing asked for fits the four blocks: coupons (cash, product-specific), campaigns (add-on purchase, gift with purchase, Buy A Get B, free shipping) and other incentives (reward coupons, free shipping vouchers).</p>
+        <p>設計規則設定頁之前，我先確認行銷要的每一種促銷類型都能套進這四個區塊：優惠券（現金券、指定商品券）、活動（加價購、滿額贈、買 A 送 B、免運）以及其他回饋（回饋券、免運券）。</p>
         <figure class="figure">
-          <a href="img/promotion-ia.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/promotion-ia.jpg" width="604" height="982" alt="Information architecture map of every promotion type and its rules." loading="lazy"></a>
-          <figcaption>Every promotion type mapped into one structure before any screen was designed.</figcaption>
+          <a href="img/promotion-ia.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/promotion-ia.jpg" width="604" height="982" alt="所有促銷類型與規則的資訊架構圖。" loading="lazy"></a>
+          <figcaption>設計任何畫面之前，先把所有促銷類型整理進同一個架構。</figcaption>
         </figure>
 
-        <h3 style="margin-top: var(--sp-7);">2. Combine: one table for stacking</h3>
-        <p>Instead of deciding stacking campaign by campaign, one rule table defines which promotions combine and a fixed calculation order. Engineering built the engine from it and QA tested against it. The same fixed order is what lets shoppers see a predictable final price (§5).</p>
+        <h3 style="margin-top: var(--sp-7);">2. 組合：一張表決定疊加</h3>
+        <p>不再一檔一檔決定能不能疊加，而是用一張規則表定義哪些促銷可以合併使用，並固定計算順序。工程依照這張表開發引擎，QA 依照它測試。同一個固定順序，也讓消費者看到的最終價格可以預期（§5）。</p>
         <figure class="figure">
-          <a href="img/wf-stacking-rules.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-stacking-rules.png" alt="Reconstructed wireframe of the stacking rules page: a matrix of which promotions combine, how each is applied, a locked calculation order of coupons, campaigns, reward coupons, then shipping, and a minimum order amount." loading="lazy"></a>
-          <figcaption>Reconstructed wireframe: stacking rules and the fixed calculation order.</figcaption>
+          <a href="img/wf-stacking-rules.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-stacking-rules.png" alt="重繪的疊加規則 Wireframe：哪些促銷可以合併使用的矩陣、各自的套用方式、鎖定的計算順序（優惠券、活動、回饋券、運費），以及最低訂單金額。" loading="lazy"></a>
+          <figcaption>重繪 Wireframe：疊加規則與固定的計算順序。</figcaption>
           <ol class="figure-notes figure-notes--axure">
-            <li>One table answers “can these two be used together?” for every pair of promotion types.</li>
-            <li>Campaigns apply on their own; coupons and reward coupons wait for the shopper.</li>
-            <li>The calculation order is fixed: coupons, then campaigns, then reward coupons, then shipping. The same cart always gets the same total.</li>
-            <li>A minimum order amount stops stacked discounts from pushing a total too low.</li>
+            <li>一張表回答每兩種促銷類型「能不能一起用？」</li>
+            <li>活動自動套用；優惠券和回饋券由消費者自己選。</li>
+            <li>計算順序固定：先優惠券，再活動，再回饋券，最後運費。同一台購物車永遠得到同一個總額。</li>
+            <li>最低訂單金額，避免多重折扣把總額壓得太低。</li>
           </ol>
         </figure>
 
-        <h3 style="margin-top: var(--sp-7);">3. Launch safely: checks before and after going live</h3>
-        <p>With engineering no longer reviewing every campaign, the back office has to catch mistakes itself. Before scheduling, the editor warns about overlapping campaigns and lets operators preview a sample cart.</p>
+        <h3 style="margin-top: var(--sp-7);">3. 安全上線：上線前後都有檢查</h3>
+        <p>工程不再逐檔審核活動，錯誤就得由後台自己抓出來。排程之前，編輯器會提醒活動重疊，並讓營運人員用範例購物車預覽價格。</p>
         <figure class="figure">
-          <a href="img/wf-guardrails.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-guardrails.png" alt="Reconstructed wireframe of the campaign review screen: a warning that the campaign overlaps with another on the same product and dates, and a sample-cart preview that shows each discount in the fixed order and checks the minimum order amount." loading="lazy"></a>
-          <figcaption>Reconstructed wireframe: overlap warning and price preview before scheduling.</figcaption>
+          <a href="img/wf-guardrails.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-guardrails.png" alt="重繪的活動檢查 Wireframe：提醒這檔活動與另一檔在同商品、同日期重疊；範例購物車預覽依固定順序列出每一筆折扣，並檢查最低訂單金額。" loading="lazy"></a>
+          <figcaption>重繪 Wireframe：排程前的重疊提醒與價格預覽。</figcaption>
           <ol class="figure-notes figure-notes--axure">
-            <li>The editor checks other campaigns on the same products and dates, and flags any overlap before scheduling.</li>
-            <li>Operators test a sample cart and see each step of the calculation in the fixed order.</li>
-            <li>Every preview is checked against the minimum order amount.</li>
+            <li>編輯器會檢查同商品、同日期的其他活動，排程前就標出重疊。</li>
+            <li>營運人員用範例購物車測試，依固定順序看到每一步的計算。</li>
+            <li>每次預覽都會對照最低訂單金額。</li>
           </ol>
         </figure>
-        <p>After that, every campaign follows the same lifecycle, and each role can only do what its job needs.</p>
+        <p>接著，每檔活動都走同樣的生命週期，每個角色只能做工作需要的事。</p>
         <figure class="figure">
-          <a href="img/campaign-lifecycle.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/campaign-lifecycle.png" alt="Campaign lifecycle: Draft, then Scheduled, then Live on the start date; Live can be paused and resumed; it ends on the end date or when stopped." loading="lazy"></a>
-          <figcaption>Storefront prices only change while a campaign is Live.</figcaption>
+          <a href="img/campaign-lifecycle.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/campaign-lifecycle.png" alt="活動生命週期：草稿，接著排程，開始日變成上線中；上線中可以暫停和恢復；到結束日或被停止時結束。" loading="lazy"></a>
+          <figcaption>只有活動在「上線中」時，前台價格才會改變。</figcaption>
         </figure>
         <figure class="figure">
-          <a href="img/roles-permissions.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/roles-permissions.png" alt="Permission matrix: marketing creates, edits and schedules campaigns and views reports; operations managers pause or stop live campaigns and view reports; customer service issues a coupon to one member within a set limit; admins manage accounts and roles." loading="lazy"></a>
-          <figcaption>Customer service can issue coupons, but only within a set limit.</figcaption>
+          <a href="img/roles-permissions.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/roles-permissions.png" alt="權限矩陣：行銷建立、編輯、排程活動並查看報表；營運主管暫停或停止上線中的活動並查看報表；客服在額度內發券給單一會員；管理員管理帳號與角色。" loading="lazy"></a>
+          <figcaption>客服可以發券，但只能在設定的額度內。</figcaption>
         </figure>
 
-        <h3 style="margin-top: var(--sp-7);">On the storefront</h3>
-        <p>How each promotion type appears to shoppers, annotated for engineering:</p>
+        <h3 style="margin-top: var(--sp-7);">在前台的樣子</h3>
+        <p>每種促銷類型在消費者面前的呈現，附上給工程的註解：</p>
         <figure class="figure">
-          <a href="img/marketing-flows.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/marketing-flows.jpg" width="1126" height="1084" alt="Annotated storefront flows showing how each promotion type appears to shoppers." loading="lazy"></a>
-          <figcaption>How each promotion appears on the storefront, annotated for engineering.</figcaption>
+          <a href="img/marketing-flows.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/marketing-flows.jpg" width="1126" height="1084" alt="附註解的前台流程，呈現每種促銷類型在消費者面前的樣子。" loading="lazy"></a>
+          <figcaption>每種促銷在前台的呈現，附給工程的註解。</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ============================= §5 Checkout ============================= -->
+    <!-- ============================= §5 結帳 ============================= -->
     <section class="section section--light" id="checkout">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§5</span></div>
         <div class="section-title">
-          <h2>Goal 2: Shoppers see the final price and check out in 3 steps</h2>
+          <h2>目標二：消費者先看到最終價格，3 步完成結帳</h2>
         </div>
-        <h4>Before: where shoppers dropped off</h4>
-        <p>The old checkout ran on desktop only and put every form on its own page. Shoppers filled in ten pages before they saw what they would pay.</p>
+        <h4>改版前：消費者在哪裡流失</h4>
+        <p>舊版結帳只有桌機版，每張表單各佔一頁。消費者要填完十頁，才看得到自己要付多少錢。</p>
         <figure class="figure">
-          <a href="img/wf-checkout-before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-checkout-before-after.png" width="2400" height="680" alt="Reconstructed wireframe of the checkout before the rebuild: ten pages, one form each, with the total shown only on the last page." loading="lazy"></a>
-          <figcaption>Reconstructed wireframe: the original screens are no longer available.</figcaption>
+          <a href="img/wf-checkout-before-after.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/wf-checkout-before-after.png" width="2400" height="680" alt="重繪的改版前結帳 Wireframe：十頁、每頁一張表單，總額到最後一頁才出現。" loading="lazy"></a>
+          <figcaption>重繪 Wireframe：原始畫面已無法取得。</figcaption>
           <ol class="figure-notes figure-notes--axure">
-            <li>Only one discount type existed: a single code field, deep in the flow.</li>
-            <li>The total appeared for the first time on page 10, after every form was filled in.</li>
+            <li>只有一種折扣：一個折扣碼欄位，藏在流程深處。</li>
+            <li>總額要到第 10 頁、所有表單都填完才第一次出現。</li>
           </ol>
         </figure>
 
-        <h4 style="margin-top: var(--sp-6);">After: each pain point, fixed</h4>
+        <h4 style="margin-top: var(--sp-6);">改版後：每個痛點各自解決</h4>
         <div class="card-grid card-grid--2">
-          <article class="card"><span class="label">Before: price only on page 10</span><p><strong>After: Price from the start.</strong> The product page shows the price and how much the discount saves. The cart shows the subtotal and how close the order is to free shipping.</p></article>
-          <article class="card"><span class="label">Before: one form per page, 10 pages</span><p><strong>After: Three pages.</strong> Delivery, invoice and contact details share one confirm page.</p></article>
-          <article class="card"><span class="label">Before: one discount code, on page 8</span><p><strong>After: Promotions up front.</strong> Campaigns from the promotion engine (§4) apply automatically and show on the product page, so shoppers don’t hunt for a code.</p></article>
-          <article class="card"><span class="label">Before: options found late, desktop only</span><p><strong>After: Decided on the product page, built for mobile.</strong> Delivery options (home or convenience-store pickup) and payment options (one-time or installments) are shown before the cart.</p></article>
+          <article class="card"><span class="label">改版前：第 10 頁才看到價格</span><p><strong>改版後：一開始就看到價格。</strong>商品頁顯示價格和折扣省下多少；購物車顯示小計，以及離免運還差多少。</p></article>
+          <article class="card"><span class="label">改版前：一頁一張表單，共 10 頁</span><p><strong>改版後：三頁。</strong>配送、發票和聯絡資料放在同一個確認頁。</p></article>
+          <article class="card"><span class="label">改版前：一個折扣碼，在第 8 頁</span><p><strong>改版後：優惠先擺出來。</strong>促銷引擎（§4）的活動自動套用並顯示在商品頁，消費者不用到處找折扣碼。</p></article>
+          <article class="card"><span class="label">改版前：選項很晚才出現，只有桌機版</span><p><strong>改版後：在商品頁就決定，以手機為主設計。</strong>配送方式（宅配或超商取貨）和付款方式（一次付清或分期）在進購物車前就看得到。</p></article>
         </div>
         <figure class="figure">
-          <a href="img/shopping-process.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/shopping-process.png" width="1380" height="624" alt="The redesigned checkout in three steps on mobile: cart, confirm information, payment success." loading="lazy"></a>
-          <figcaption>From product page to payment: cart, confirm order, pay.</figcaption>
+          <a href="img/shopping-process.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/shopping-process.png" width="1380" height="624" alt="重新設計的手機三步驟結帳：購物車、確認資料、付款成功。" loading="lazy"></a>
+          <figcaption>從商品頁到付款：購物車、確認訂單、付款。</figcaption>
         </figure>
         <ol>
-          <li><strong>Cart:</strong> choose which items to buy, change quantities, and see stock notes, the subtotal and progress toward free shipping.</li>
-          <li><strong>Confirm order:</strong> delivery method and pickup store, invoice details and contact details on one page.</li>
-          <li><strong>Pay:</strong> one-time payment or installments, with saved cards, followed by a confirmation page with the order summary.</li>
+          <li><strong>購物車：</strong>勾選要買的商品、調整數量，看到庫存提醒、小計和離免運的進度。</li>
+          <li><strong>確認訂單：</strong>配送方式與取貨門市、發票資料和聯絡資料都在同一頁。</li>
+          <li><strong>付款：</strong>一次付清或分期，可用已儲存的卡片，完成後顯示訂單摘要的確認頁。</li>
         </ol>
       </div>
     </section>
 
-    <!-- ============================= §6 Subscription ============================= -->
+    <!-- ============================= §6 定期購 ============================= -->
     <section class="section section--light" id="subscription">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§6</span></div>
         <div class="section-title">
-          <h2>Goal 3: Shoppers can buy on repeat</h2>
-          <p class="section-desc">A contract with its own orders, rewards and payments.</p>
+          <h2>目標三：消費者可以定期回購</h2>
+          <p class="section-desc">一份合約，有自己的訂單、回饋和付款。</p>
         </div>
-        <p>A subscription (enJoy) is a contract, not a one-time purchase, and it runs on different rules: its own promotions, and a NT$2,000 minimum to ship in Taiwan, where a one-time order ships at any amount with a shipping fee. So I designed it as its own flow with its own orders in the back office, which kept the one-time checkout at 3 steps. Shoppers start from the subscription page on the home page, or with “Join enJoy” on any product page.</p>
+        <p>定期購（enJoy）是一份合約，不是單次購買，規則也不同：有自己的促銷，台灣滿 NT$2,000 才出貨，而單次訂單任何金額都能出貨，只是要付運費。所以我把它設計成獨立流程，後台也有自己的訂單，單次結帳因此維持 3 步。消費者可以從首頁的定期購頁面，或任一商品頁的「加入 enJoy」開始。</p>
 
-        <h3 style="margin-top: var(--sp-6);">1. Contract: set up in 3 steps</h3>
-        <p>A subscription asks for more than a purchase: where to ship, how often, whether to use rewards, and how to pay every cycle. All of it fits into three steps:</p>
+        <h3 style="margin-top: var(--sp-6);">1. 合約：3 步完成設定</h3>
+        <p>定期購要的資訊比單次購買多：寄到哪裡、多久一次、要不要用回饋、每期怎麼付款。全部收進三個步驟：</p>
         <ol>
-          <li>Choose the contract products</li>
-          <li>Fill in the details: shipping address, delivery frequency, whether to apply reward coupons automatically, and payment</li>
-          <li>Confirm the order</li>
+          <li>選擇合約商品</li>
+          <li>填寫資料：收件地址、配送頻率、是否自動套用回饋券、付款方式</li>
+          <li>確認訂單</li>
         </ol>
-        <p>After that, shoppers can pause or cancel at any time.</p>
+        <p>之後隨時可以暫停或取消。</p>
         <figure class="figure">
-          <a href="img/subscription-flow.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/subscription-flow.jpg" width="2704" height="1808" alt="Mobile screens of the subscription flow." loading="lazy"></a>
-          <figcaption>The subscription flow on mobile.</figcaption>
+          <a href="img/subscription-flow.jpg" target="_blank" rel="noopener"><img class="evidence-image" src="img/subscription-flow.jpg" width="2704" height="1808" alt="定期購流程的手機畫面。" loading="lazy"></a>
+          <figcaption>手機上的定期購流程。</figcaption>
         </figure>
 
-        <h3 style="margin-top: var(--sp-6);">2. Wallet: points issued as reward coupons</h3>
-        <p>Each enJoy order earns up to 20% back. It works like loyalty points, but it is issued as reward coupons (called enJoy coupons in the product), and they expire. Shoppers need to know what they have, and use it without thinking about it.</p>
+        <h3 style="margin-top: var(--sp-6);">2. 錢包：點數以回饋券發放</h3>
+        <p>每筆 enJoy 訂單最多回饋 20%。它的作用像會員點數，但以回饋券發放（產品中稱為 enJoy 券），而且會到期。消費者需要知道自己有多少，並且不用多想就能用掉。</p>
         <ul>
-          <li>Reward coupons sit in the same coupon wallet as every other coupon, showing what was earned, used and expired.</li>
-          <li>On a subscription, one checkbox applies them automatically every cycle.</li>
-          <li>In a one-time checkout, shoppers can use them too, picking which coupon to apply.</li>
+          <li>回饋券和其他優惠券放在同一個優惠券錢包，顯示已獲得、已使用和已過期。</li>
+          <li>定期購只要勾一個選項，每期就會自動套用。</li>
+          <li>單次結帳時也能用，由消費者選擇要套用哪一張。</li>
         </ul>
 
-        <h3 style="margin-top: var(--sp-6);">3. Payment: charged every cycle</h3>
-        <p>A subscription is charged every cycle, so asking for card details each time would break it.</p>
+        <h3 style="margin-top: var(--sp-6);">3. 付款：每期自動扣款</h3>
+        <p>定期購每期都要扣款，如果每次都要輸入卡號，這個機制就行不通。</p>
         <ul>
-          <li>Shoppers save their card once (“Remember this card for faster checkout next time”).</li>
-          <li>Each cycle is then charged to the saved card automatically.</li>
+          <li>消費者只要儲存一次卡片（「記住這張卡，下次結帳更快」）。</li>
+          <li>之後每一期都自動從已儲存的卡片扣款。</li>
         </ul>
-        <h3 style="margin-top: var(--sp-6);">4. Milestone rewards: triggered by order history</h3>
-        <p>Handing out loyalty rewards by hand doesn’t scale, and subscribers need a reason to keep going.</p>
+        <h3 style="margin-top: var(--sp-6);">4. 里程碑回饋：依訂購紀錄自動觸發</h3>
+        <p>人工發放會員回饋無法規模化，訂閱者也需要繼續下去的理由。</p>
         <ul>
-          <li>I defined the reward rules as automatic triggers based on each subscriber’s enJoy orders: free shipping on the 3rd order, a gift on the 7th.</li>
-          <li>The rules are built into the system, so routine rewards go out with no manual work from the operations team.</li>
+          <li>我把回饋規則定義成依每位訂閱者的 enJoy 訂單自動觸發：第 3 筆免運、第 7 筆送贈品。</li>
+          <li>規則內建在系統裡，例行回饋不需要營運團隊手動處理。</li>
         </ul>
         <figure class="figure">
-          <a href="img/enjoy-triggers.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/enjoy-triggers.png" width="2000" height="1096" alt="Automatic triggers for enJoy subscribers: every order earns reward coupons, with free shipping on the 3rd order and a gift on the 7th; contract status, fulfilment, and payment and reward events each send the subscriber an in-app message or SMS." loading="lazy"></a>
-          <figcaption>Milestone rewards and the contract events that send automatic notifications.</figcaption>
+          <a href="img/enjoy-triggers.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/enjoy-triggers.png" width="2000" height="1096" alt="enJoy 訂閱者的自動觸發：每筆訂單獲得回饋券，第 3 筆免運、第 7 筆送贈品；合約狀態、出貨、付款與回饋事件都會以 App 內訊息或簡訊通知訂閱者。" loading="lazy"></a>
+          <figcaption>里程碑回饋，以及會自動發送通知的合約事件。</figcaption>
         </figure>
-        <!-- HIDDEN: no matching text yet
-        <figure class="figure">
-          <a href="img/campaign-screens.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/campaign-screens.png" width="1658" height="1034" alt="Mobile screens of the enJoy subscription." loading="lazy"></a>
-          <figcaption>enJoy subscription screens on mobile.</figcaption>
-        </figure>
-        -->
       </div>
     </section>
 
-    <!-- ============================= §7 Results ============================= -->
+    <!-- ============================= §7 成果 ============================= -->
     <section class="section section--light" id="results">
       <div class="section-inner">
         <div class="section-eyebrow"><span class="section-num">§7</span></div>
-        <div class="section-title"><h2>Results &amp; learnings</h2></div>
+        <div class="section-title"><h2>成果與學習</h2></div>
         <div class="card-grid card-grid--3">
           <article class="card goal-card">
-            <span class="label">Goal 1 · Marketing</span>
-            <p>Campaign launch time:<br><strong>7 days → under 30 minutes</strong></p>
-            <p class="goal-where">Plus lower design and development cost for every future campaign</p>
+            <span class="label">目標一 · 行銷</span>
+            <p>活動上線時間：<br><strong>7 天 → 30 分鐘內</strong></p>
+            <p class="goal-where">往後每檔活動的設計與開發成本也跟著降低</p>
           </article>
           <article class="card goal-card">
-            <span class="label">Goal 2 · Checkout</span>
-            <p><strong>+25%</strong> checkout completion<br><strong>−30%</strong> bounce rate</p>
+            <span class="label">目標二 · 結帳</span>
+            <p>結帳完成率 <strong>+25%</strong><br>跳出率 <strong>−30%</strong></p>
           </article>
           <article class="card goal-card">
-            <span class="label">Goal 3 · Subscription</span>
-            <p><strong>+20%</strong> subscription conversion</p>
-            <p class="goal-where">One-time purchases and subscriptions now run in parallel</p>
+            <span class="label">目標三 · 定期購</span>
+            <p>定期購轉換率 <strong>+20%</strong></p>
+            <p class="goal-where">單次購買和定期購現在並行運作</p>
           </article>
         </div>
         <figure class="figure">
-          <a href="img/app-screens.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/app-screens.png" width="1080" height="1080" alt="Five redesigned mobile app screens." loading="lazy"></a>
-          <figcaption>The redesigned mobile experience.</figcaption>
+          <a href="img/app-screens.png" target="_blank" rel="noopener"><img class="evidence-image" src="img/app-screens.png" width="1080" height="1080" alt="重新設計的五個手機 App 畫面。" loading="lazy"></a>
+          <figcaption>重新設計的手機體驗。</figcaption>
         </figure>
-        <h4 style="margin-top: var(--sp-6);">What I learned</h4>
-        <p>Great design is not just about usability; it’s also a lever for business growth. By understanding what users value when they decide to buy, I turned complex loyalty mechanics and marketing strategies into clear, actionable product experiences.</p>
-        <p>I also practiced cross-functional collaboration, balancing user needs, marketing goals and operational constraints while keeping the interface clean.</p>
+        <h4 style="margin-top: var(--sp-6);">我學到的</h4>
+        <p>好的設計不只關乎好不好用，也是推動業務成長的槓桿。理解使用者在決定購買時重視什麼，我把複雜的會員回饋機制和行銷策略，轉化成清楚、可操作的產品體驗。</p>
+        <p>我也練習了跨部門協作，在使用者需求、行銷目標和營運限制之間取得平衡，同時維持介面簡潔。</p>
       </div>
     </section>
 
@@ -377,10 +376,10 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <h2>More work</h2>
+    <h2>更多作品</h2>
     <ul class="footer-list">
-      <li><a href="../en/">All case studies</a></li>
-      <li><a href="../en/paw-diary/">AI Petsitter Agent (毛管家)</a></li>
+      <li><a href="../index.html">所有作品</a></li>
+      <li><a href="../paw-diary/index.html">毛管家 - AI Petsitter Agent</a></li>
     </ul>
   </div>
 </footer>
